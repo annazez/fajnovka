@@ -2,7 +2,7 @@
  * Measures each page with Lighthouse, as a phone and as a desktop computer, and fails if a score is below its limit.
  * The script builds the site first. The pages do not ask for live data in this build, as on a host without the function.
  *
- * Use: `npm run test:lighthouse`
+ * Use: `pnpm run test:lighthouse`
  */
 import { fileURLToPath } from 'node:url';
 

@@ -5,7 +5,7 @@ export const REPOSITORY = 'https://github.com/annazez/fajnovka';
 /**
  * The picture that an app shows for a link to a page (Open Graph): the first slide of the page language.
  * 1200 × 630 pixels is the size that the large previews of the social networks and the chat apps use.
- * `npm run share:image` makes the files.
+ * `pnpm run share:image` makes the files.
  */
 export const SHARE = {
   width: 1200,

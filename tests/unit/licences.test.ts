@@ -1,8 +1,6 @@
-import { readFileSync } from 'node:fs';
-
 import { describe, expect, test } from 'vitest';
 
-import { licenceProblem, problems } from '../../scripts/licences.ts';
+import { installedPackages, licenceProblem, problems } from '../../scripts/licences.ts';
 
 describe('licences of the packages', () => {
   test.each([
@@ -26,6 +24,8 @@ describe('licences of the packages', () => {
     ['MIT AND GPL-3.0-only', 'the full program'],
     ['SSPL-1.0', 'not an open-source licence'],
     ['BUSL-1.1', 'not an open-source licence'],
+    ['FSL-1.1-Apache-2.0', 'not an open-source licence'],
+    ['FSL-1.1-MIT', 'not an open-source licence'],
     ['CC-BY-NC-4.0', 'commercial use'],
     ['MIT AND Commons-Clause', 'commercial use'],
     ['UNLICENSED', 'no permission'],
@@ -44,24 +44,21 @@ describe('licences of the packages', () => {
     expect(licenceProblem('GPL-2.0 OR AGPL-3.0')).toContain('the full program');
   });
 
-  test('the report names the package, its licence and the reason', () => {
-    const lock = {
-      packages: {
-        '': {},
-        'node_modules/good': { license: 'MIT' },
-        'node_modules/a/node_modules/@scope/bad': { license: 'AGPL-3.0' },
-        'node_modules/none': {},
-      },
+  test('the report names the package, its versions, its licence and the reason', () => {
+    const listing = {
+      MIT: [{ name: 'good', versions: ['1.0.0'], license: 'MIT' }],
+      'AGPL-3.0': [{ name: '@scope/bad', versions: ['2.0.0', '2.1.0'], license: 'AGPL-3.0' }],
+      Unknown: [{ name: 'none', versions: ['0.1.0'], license: 'Unknown' }],
     };
-    expect(problems(lock)).toEqual([
-      '@scope/bad (AGPL-3.0): it puts its conditions on a site that people use through a network',
-      'none (no licence): the package names no licence',
+    expect(problems(listing)).toEqual([
+      '@scope/bad@2.0.0, 2.1.0 (AGPL-3.0): it puts its conditions on a site that people use through a network',
+      'none@0.1.0 (Unknown): the package names no licence',
     ]);
   });
 
-  test('each package of this project has an accepted licence', () => {
-    const lock = JSON.parse(readFileSync('package-lock.json', 'utf8')) as Parameters<typeof problems>[0];
-    expect(Object.keys(lock.packages).length).toBeGreaterThan(100);
-    expect(problems(lock)).toEqual([]);
+  test('each installed package of this project has an accepted licence', { timeout: 30_000 }, () => {
+    const listing = installedPackages();
+    expect(Object.values(listing).flat().length).toBeGreaterThan(100);
+    expect(problems(listing)).toEqual([]);
   });
 });

@@ -1,7 +1,7 @@
 /**
  * Makes the PDF of the manual in each language: public/manual/fajnovka-manual-<language>.pdf.
  *
- * Usage: npm run manual:pdf
+ * Usage: pnpm run manual:pdf
  *
  * The PDF is a print of the manual page in Chromium. The script prints each language two times:
  * the first print shows on which page each chapter starts, and the second print has these page numbers in the contents.

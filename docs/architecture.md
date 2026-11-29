@@ -69,7 +69,7 @@ The trams are about as full as the real vehicles of DPO at this minute. The page
 2. The Markdown processor uses `src/lib/markdown.ts`. The plugin sets the typography, draws the charts and puts each table in a frame.
 3. `src/lib/figures.ts` draws a chart as SVG from the data in `src/data/model.ts` and `src/data/numbers.ts`.
 4. `src/components/Manual.astro` builds the page: cover, contents and chapters.
-5. `npm run manual:pdf` prints the page of each language to a PDF in `public/manual/`.
+5. `pnpm run manual:pdf` prints the page of each language to a PDF in `public/manual/`.
 
 The PDF script builds the site again, without the content that Astro stored. Thus a change of a typography rule or of a chart reaches each chapter. The script then prints each language two times. The first print shows on which page each chapter starts. The second print has these page numbers in the contents.
 
@@ -90,7 +90,7 @@ The script also stores a signature of the printed page in `src/data/manual-pdf.j
 
 ## Previews of shared links
 
-Each page gives the data of the Open Graph protocol: the title, the description, the address and a picture. A chat app, an e-mail program or a social network uses this data to show a card for a link. The picture is the first slide in the language of the page, 1200 × 630 pixels (`public/share/`). `npm run share:image` makes it, and a test fails if the first slide changed after the last picture.
+Each page gives the data of the Open Graph protocol: the title, the description, the address and a picture. A chat app, an e-mail program or a social network uses this data to show a card for a link. The picture is the first slide in the language of the page, 1200 × 630 pixels (`public/share/`). `pnpm run share:image` makes it, and a test fails if the first slide changed after the last picture.
 
 ## The server function
 
@@ -112,7 +112,7 @@ The settings of the zone `annazez.eu` at Cloudflare are not in the repository. T
 
 ## Build and deploy
 
-Workers Builds of Cloudflare builds each push to the `main` branch with `npm run build:cloudflare`, and then runs `npm run deploy`. A failed build does not change the live site. `wrangler.json` has the settings of the Worker:
+Workers Builds of Cloudflare builds each push to the `main` branch with `pnpm run build:cloudflare`, and then runs `pnpm run deploy`. A failed build does not change the live site. `wrangler.json` has the settings of the Worker:
 
 | Setting         | Value                        | Why                                                          |
 | --------------- | ---------------------------- | ------------------------------------------------------------ |
@@ -125,4 +125,4 @@ Workers Builds of Cloudflare builds each push to the `main` branch with `npm run
 
 `.env.cloudflare` sets `PUBLIC_LIVE_DATA` for this build, so the deck on the live site asks the server function. A build without this setting makes a deck that uses the stored reading only.
 
-`npm run build:test` makes the site for the browser tests. In that build, the deck asks for live data, and each test gives the answer.
+`pnpm run build:test` makes the site for the browser tests. In that build, the deck asks for live data, and each test gives the answer.

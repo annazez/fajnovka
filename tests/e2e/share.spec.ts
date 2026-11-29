@@ -62,7 +62,7 @@ test.describe('a link to a page shows a preview in an app (Open Graph)', () => {
       await openDeck(page, { locale });
       expect(
         await titleSignature(page),
-        'The first slide changed after the last picture. Run `npm run share:image`, then commit public/share/ and src/data/share-image.json.',
+        'The first slide changed after the last picture. Run `pnpm run share:image`, then commit public/share/ and src/data/share-image.json.',
       ).toBe(record[locale].signature);
     });
   }

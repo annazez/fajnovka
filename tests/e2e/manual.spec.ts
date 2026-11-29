@@ -99,7 +99,7 @@ for (const locale of LOCALES) {
       await page.goto(manual(locale));
       expect(
         await manualSignature(page),
-        'The manual changed after the last print. Run `npm run manual:pdf`, then commit the PDF files and src/data/manual-pdf.json.',
+        'The manual changed after the last print. Run `pnpm run manual:pdf`, then commit the PDF files and src/data/manual-pdf.json.',
       ).toBe(record[locale].signature);
     });
   });

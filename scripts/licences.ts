@@ -1,10 +1,10 @@
 /**
- * Checks the licence of each package in package-lock.json.
+ * Checks the licence of each installed package. pnpm gives the list: `pnpm licenses list --json`.
  * The check fails if a package has no licence, or a licence that this project does not accept.
  *
- * Use: `node scripts/licences.ts`
+ * Use: `pnpm run check:licences`, after `pnpm install`
  */
-import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 
 /** Licences that the project does not accept, each with the reason. */
 export const DENIED: readonly (readonly [pattern: RegExp, reason: string])[] = [
@@ -12,6 +12,7 @@ export const DENIED: readonly (readonly [pattern: RegExp, reason: string])[] = [
   [/(?<![A-Z])GPL/i, 'it puts its conditions on the full program (the LGPL is accepted)'],
   [/\bSSPL/i, 'it is not an open-source licence'],
   [/\b(BUSL|BSL-1\.1)/i, 'it is not an open-source licence'],
+  [/\bFSL\b/i, 'it is not an open-source licence'],
   [/\bCC-BY-NC/i, 'it does not permit commercial use'],
   [/Commons-Clause/i, 'it does not permit commercial use'],
   [/\bUNLICEN[CS]ED\b/i, 'the package gives no permission to use it'],
@@ -31,26 +32,41 @@ export function licenceProblem(licence: string | undefined): string | undefined 
   return reasons.includes(undefined) ? undefined : reasons[0];
 }
 
-interface Lock {
-  packages: Record<string, { license?: string }>;
+/** One package as `pnpm licenses list --json` gives it. pnpm groups the packages by licence. */
+interface Listed {
+  name: string;
+  versions: string[];
+  license?: string;
 }
+export type Listing = Record<string, Listed[]>;
 
-/** The packages of a lock file that have a licence problem, as lines of text. */
-export function problems(lock: Lock): string[] {
-  return Object.entries(lock.packages)
-    .filter(([path]) => path !== '')
-    .flatMap(([path, { license }]) => {
-      const reason = licenceProblem(license);
-      const name = path.replace(/^.*node_modules\//, '');
-      return reason === undefined ? [] : [`${name} (${license ?? 'no licence'}): ${reason}`];
+/** The packages of a listing that have a licence problem, as lines of text. */
+export function problems(listing: Listing): string[] {
+  return Object.values(listing)
+    .flat()
+    .flatMap(({ name, versions, license }) => {
+      // pnpm writes "Unknown" for a package that names no licence.
+      const reason = licenceProblem(license === 'Unknown' ? undefined : license);
+      return reason === undefined ? [] : [`${name}@${versions.join(', ')} (${license ?? 'no licence'}): ${reason}`];
     });
 }
 
+/** The installed packages, by licence. The pnpm that runs this script gives the list. */
+export function installedPackages(): Listing {
+  const args = ['licenses', 'list', '--json'];
+  const pnpm = process.env.npm_execpath;
+  const output =
+    pnpm?.includes('pnpm') === true
+      ? execFileSync(process.execPath, [pnpm, ...args], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+      : execFileSync('pnpm', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  return JSON.parse(output) as Listing;
+}
+
 if (import.meta.main) {
-  const lock = JSON.parse(readFileSync('package-lock.json', 'utf8')) as Lock;
-  const found = problems(lock);
+  const listing = installedPackages();
+  const found = problems(listing);
   for (const line of found) console.error(line);
-  const total = Object.keys(lock.packages).length - 1;
+  const total = Object.values(listing).flat().length;
   console.log(`Licences: ${total} packages, ${found.length === 1 ? '1 problem' : `${found.length} problems`}.`);
   process.exitCode = found.length === 0 ? 0 : 1;
 }

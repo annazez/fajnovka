@@ -44,15 +44,15 @@ A browser gives the tools to its agent only if it has WebMCP (`document.modelCon
 ## Develop
 
 ```sh
-npm install
-npm run dev        # http://localhost:4321
-npm run check      # format, types, code, styles, writing rules and licences
-npm run build      # static site in dist/
-npm run test:unit  # tests of the pure code, the texts and the PDF files
-npm run build:test # the same site for the browser tests: it asks for live data, and each test gives the answer
-npm run test:e2e   # browser tests (Chromium, Firefox, WebKit); run build:test first
-npm run test:lighthouse # Lighthouse scores of each page, as a phone and as a desktop computer
-npm run manual:pdf # print the manual to public/manual/*.pdf
+pnpm install
+pnpm run dev        # http://localhost:4321
+pnpm run check      # format, types, code, styles, writing rules and licences
+pnpm run build      # static site in dist/
+pnpm run test:unit  # tests of the pure code, the texts and the PDF files
+pnpm run build:test # the same site for the browser tests: it asks for live data, and each test gives the answer
+pnpm run test:e2e   # browser tests (Chromium, Firefox, WebKit); run build:test first
+pnpm run test:lighthouse # Lighthouse scores of each page, as a phone and as a desktop computer
+pnpm run manual:pdf # print the manual to public/manual/*.pdf
 ```
 
 Node 22.23.4 or later is necessary (Astro 7).
@@ -94,13 +94,13 @@ tests/e2e/                 Playwright tests
 - **Text:** edit `src/i18n/en.ts` and `src/i18n/cs.ts`. `notes` is the text that the speaker says.
 - **Numbers:** edit `src/data/numbers.ts` only. A text refers to a number as `{key}` or `{key:format}`.
 - **Order:** change the `slides` list in `src/components/Deck.astro`.
-- **First slide:** after a change, run `npm run share:image`, then commit the pictures in `public/share/` and `src/data/share-image.json`. An app shows this picture for a link to the site.
+- **First slide:** after a change, run `pnpm run share:image`, then commit the pictures in `public/share/` and `src/data/share-image.json`. An app shows this picture for a link to the site.
 
 ## Change the manual
 
 - **Text:** edit the chapter in `src/content/manual/en/` and the same chapter in `src/content/manual/cs/`. Keep the same headings, tables, lists and links in the two languages.
 - **Chart:** write `![Caption.](figure:<name>)` on its own line. The charts are in `src/lib/figures.ts`.
-- **PDF:** run `npm run manual:pdf`, then commit the two PDF files and `src/data/manual-pdf.json`.
+- **PDF:** run `pnpm run manual:pdf`, then commit the two PDF files and `src/data/manual-pdf.json`.
 
 ## Design
 
@@ -125,7 +125,7 @@ The rules that keep the deck simple are in [`AGENTS.md`](AGENTS.md).
 
 ## Deploy
 
-Workers Builds of Cloudflare builds each push to `main` (`npm run build:cloudflare`) and serves it at the address above (`npm run deploy`). `wrangler.json` has the settings. The site is static, with one server function near Frankfurt that reads the public vehicle feed of DPO. The site has no analytics and no cookies. People and programs can read each page (`robots.txt` permits all), but each answer of the server tells search engines not to list it (`X-Robots-Tag: noindex, nofollow`).
+Workers Builds of Cloudflare builds each push to `main` (`pnpm run build:cloudflare`) and serves it at the address above (`pnpm run deploy`). `wrangler.json` has the settings. The site is static, with one server function near Frankfurt that reads the public vehicle feed of DPO. The site has no analytics and no cookies. People and programs can read each page (`robots.txt` permits all), but each answer of the server tells search engines not to list it (`X-Robots-Tag: noindex, nofollow`).
 
 ## Licence
 

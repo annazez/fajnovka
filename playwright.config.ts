@@ -4,7 +4,7 @@ const PORT = 4321;
 const stage = { width: 1920, height: 1080 };
 
 /**
- * End-to-end tests run against the test build of the site (`npm run build:test` first).
+ * End-to-end tests run against the test build of the site (`pnpm run build:test` first).
  * The test build asks for the live data of DPO as the production site does, and each test gives the answer itself.
  * Three engines cover Chrome, Firefox and Safari, on a projector-size screen and on a phone.
  */
@@ -25,7 +25,7 @@ export default defineConfig({
   webServer: {
     // `--ignore-lock` keeps the server in the foreground. Without it, Astro starts a background server
     // when an AI agent runs the tests, and Playwright sees that its command has ended.
-    command: `npm run preview -- --host 127.0.0.1 --port ${PORT} --ignore-lock`,
+    command: `pnpm run preview --host 127.0.0.1 --port ${PORT} --ignore-lock`,
     url: `http://127.0.0.1:${PORT}`,
     reuseExistingServer: !process.env.CI,
   },

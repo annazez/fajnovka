@@ -23,9 +23,10 @@ The documents in [`docs/`](docs/) give the details.
 Node 22.23.4 or later is necessary.
 
 ```sh
-npm install
-npx playwright install chromium firefox webkit
-npm run dev
+corepack enable pnpm
+pnpm install
+pnpm exec playwright install chromium firefox webkit
+pnpm run dev
 ```
 
 ## Make a change
@@ -41,14 +42,14 @@ npm run dev
 ## Check your change
 
 ```sh
-npm run check
-npm run test:unit
-npm run build:test
-npm run test:e2e
-npm run test:lighthouse
+pnpm run check
+pnpm run test:unit
+pnpm run build:test
+pnpm run test:e2e
+pnpm run test:lighthouse
 ```
 
-For a visible change, look at a screenshot of the stage at 1920 × 1080 and of a phone. For a change of the manual, run `npm run manual:pdf` and commit the PDF files.
+For a visible change, look at a screenshot of the stage at 1920 × 1080 and of a phone. For a change of the manual, run `pnpm run manual:pdf` and commit the PDF files.
 
 If a check fails, repair the cause. Do not make a check weaker to make it pass.
 

@@ -7,7 +7,7 @@ export const manual = {
   published: '2026-11',
 } as const;
 
-/** Address of the PDF of the manual in one language. `npm run manual:pdf` makes the file. */
+/** Address of the PDF of the manual in one language. `pnpm run manual:pdf` makes the file. */
 export function manualPdf(locale: Locale): string {
   return `/manual/fajnovka-manual-${locale}.pdf`;
 }

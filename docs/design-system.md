@@ -114,7 +114,7 @@ The easing curves and the delay between two elements that enter a slide are toke
 
 | Rule | Test |
 | --- | --- |
-| Colour values only in `tokens.css`; sizes in `rem` | Stylelint (`npm run check:styles`) |
+| Colour values only in `tokens.css`; sizes in `rem` | Stylelint (`pnpm run check:styles`) |
 | Four text sizes at most; text on the screen and apart; one source line | `tests/e2e/design.spec.ts` |
 | Rules of the pictograms; space between the letters of the wordmark | `tests/e2e/design.spec.ts` |
 | Each letter comes from Montserrat, in English and in Czech | `tests/e2e/fonts.spec.ts`, `tests/unit/pdf.test.ts` |

@@ -6,7 +6,7 @@ The rules apply to `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, `SECURITY.md`, t
 
 ## The rules that a program checks
 
-`npm run check:text` runs `scripts/ste.ts`. It reports each problem with its file and line.
+`pnpm run check:text` runs `scripts/ste.ts`. It reports each problem with its file and line.
 
 | Rule                                      | Limit or example                                   |
 | ----------------------------------------- | -------------------------------------------------- |

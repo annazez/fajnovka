@@ -41,7 +41,7 @@ describe('writing rules: sentences', () => {
 
   test('a code term, a link and an address are one word each; a symbol is no word', () => {
     expect(
-      words(plain('Run `npm run check` and read [the long name of the page](https://example.com/a/b) × 2 .')),
+      words(plain('Run `pnpm run check` and read [the long name of the page](https://example.com/a/b) × 2 .')),
     ).toEqual(['Run', 'CODE', 'and', 'read', 'the', 'long', 'name', 'of', 'the', 'page', '2']);
     expect(words(plain('See <https://example.com/one/two> or https://example.com/three now'))).toEqual([
       'See',

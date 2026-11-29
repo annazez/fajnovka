@@ -1,7 +1,7 @@
 /**
  * Makes the picture that an app shows for a link to the site (Open Graph): public/share/fajnovka-<language>.png.
  *
- * Usage: npm run share:image
+ * Usage: pnpm run share:image
  *
  * The picture is a screenshot of the first slide in Chromium, 1200 × 630 pixels, without the language switch
  * and the control bar. It shows the still picture that a person who asks for less motion sees.
