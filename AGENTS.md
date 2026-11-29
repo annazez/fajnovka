@@ -55,7 +55,7 @@ The site also gives its content to programs: `llms.txt`, the manual as Markdown,
 ## Content rules
 
 1. Each number comes from `src/data/numbers.ts`. One number has one value in the full deck. A text refers to it as `{key}`. The numbers of a story on slide 7 are examples: they live in the story.
-2. Label an estimate as an estimate. Do not invent sources, partners or results. The stories on slide 7 are the one invention of the deck. The slide says that the team imagines them, and that no place in them is a partner.
+2. Label an estimate as an estimate. Do not invent sources, partners or results. The stories on slide 7 are the one invention of the deck. The slide says that the team imagines them.
 3. Slide text lives in `src/i18n` in English and Czech. Code, comments and documents are in English.
 4. The deck must stay clear as a static picture, without motion.
 5. Do not type non-breaking spaces. The `typeset` function adds them.
