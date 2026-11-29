@@ -10,7 +10,7 @@ import tseslint from 'typescript-eslint';
  * Prettier owns the layout of the code, so there are no layout rules here.
  */
 export default defineConfig(
-  globalIgnores(['dist/', '.astro/', 'coverage/', 'playwright-report/', 'test-results/', '.vercel/']),
+  globalIgnores(['dist/', '.astro/', 'coverage/', 'playwright-report/', 'test-results/', '.vercel/', '.wrangler/']),
 
   js.configs.recommended,
   tseslint.configs.strictTypeChecked,

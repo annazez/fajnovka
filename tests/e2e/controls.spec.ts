@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
+import { SITE } from '../../src/data/site.ts';
 import { SLIDES, active, deck, expectSlide, home, isPhone, openDeck } from './support.ts';
 
 test.describe('motion switch', () => {
@@ -184,11 +185,7 @@ test.describe('languages', () => {
       const links = await page
         .locator('link[rel="alternate"][hreflang]')
         .evaluateAll((nodes) => nodes.map((node) => `${node.getAttribute('hreflang')} ${node.getAttribute('href')}`));
-      expect(links).toEqual([
-        'en https://fajnovka.zezulka.me/',
-        'cs https://fajnovka.zezulka.me/cs/',
-        'x-default https://fajnovka.zezulka.me/',
-      ]);
+      expect(links).toEqual([`en ${SITE}/`, `cs ${SITE}/cs/`, `x-default ${SITE}/`]);
     }
   });
 

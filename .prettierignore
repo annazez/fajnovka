@@ -6,6 +6,7 @@ playwright-report
 test-results
 package-lock.json
 src/data/manual-pdf.json
+.wrangler
 tests/e2e/__snapshots__
 
 # Files that the browser gets as they are

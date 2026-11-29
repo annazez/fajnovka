@@ -26,7 +26,7 @@ export default defineConfig({
   i18n: { locales: [...locales], defaultLocale },
   build: { inlineStylesheets: 'always' },
   // Each page carries its content policy. The build gives each script and each style of the page a hash,
-  // so the browser runs nothing that the build did not make. `vercel.json` adds the headers that a page cannot set.
+  // so the browser runs nothing that the build did not make. `public/_headers` adds the headers that a page cannot set.
   security: {
     csp: {
       directives: [

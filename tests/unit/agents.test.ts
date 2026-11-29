@@ -146,7 +146,9 @@ describe('catalogue of resources (ARD)', () => {
   test('each entry has a unique name of this site, a title, one address and two to five questions', () => {
     expect(new Set(entries.map(({ identifier }) => identifier)).size).toBe(entries.length);
     for (const entry of entries) {
-      expect(entry.identifier).toMatch(/^urn:air:fajnovka\.zezulka\.me:[a-z]+:[a-z-]+$/);
+      const prefix = `urn:air:${new URL(SITE).hostname}:`;
+      expect(entry.identifier.startsWith(prefix)).toBe(true);
+      expect(entry.identifier.slice(prefix.length)).toMatch(/^[a-z]+:[a-z-]+$/);
       expect(entry.displayName.trim()).not.toBe('');
       expect(entry.description.trim()).not.toBe('');
       expect(exists(entry.url), entry.url).toBe(true);

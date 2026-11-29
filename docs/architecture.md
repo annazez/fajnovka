@@ -90,21 +90,37 @@ The script also stores a signature of the printed page in `src/data/manual-pdf.j
 
 ## The server function
 
-`api/occupancy.ts` runs at Vercel in Frankfurt (`fra1`). It asks the public dashboard of DPO for the list of vehicles and keeps only four sums. It has no parameters, and it reads nothing from the request.
+`api/occupancy.ts` is a Worker of Cloudflare. It asks the public dashboard of DPO for the list of vehicles and keeps only four sums. It has no parameters. It reads only the host from the request.
 
-The content network keeps each answer for one minute, so the dashboard of DPO gets one request in a minute at most. If the dashboard does not answer, the function gives the stored reading from `src/data/occupancy.ts`.
+The Worker runs only for `/api/occupancy`. Cloudflare serves each other file of the site without it. A placement hint in `wrangler.json` keeps the Worker in one data centre near Frankfurt, in the European Union. That data centre keeps each answer for one minute, for each query, so the dashboard of DPO gets one request in a minute at most. If the dashboard does not answer, the Worker gives the stored reading from `src/data/occupancy.ts`.
 
 ## Security and privacy
 
 - The site sets no cookie, has no analytics and loads nothing from another site.
 - Each page has a content policy with a hash for each script and each style of the build. `astro.config.ts` sets it.
-- `vercel.json` adds the headers that a page cannot set: no frames, HTTPS only, no referrer, no access to sensors.
+- `public/_headers` adds the headers that a page cannot set: no frames, HTTPS only, no referrer, no access to sensors.
 - People and programs can read each page, but the server tells search engines not to list the site.
+- Cloudflare keeps a log of each request to the Worker for a few days (Workers Logs, `observability` in `wrangler.json`). The log of a failed reading of DPO tells why it failed. The static files have no such log.
 
 A static host cannot make a header with hashes for each page, so the policy is in the page.
 
+The settings of the zone `annazez.eu` at Cloudflare are not in the repository. The zone always uses HTTPS, with TLS 1.2 at least. Browsers send no network error reports (NEL) to Cloudflare. Cloudflare adds no script to a page: Web Analytics, Bot Fight Mode and Zaraz are off.
+
 ## Build and deploy
 
-Vercel builds each push to the `main` branch and serves the result. `vercel.json` sets `PUBLIC_LIVE_DATA`, so the deck on the live site asks the server function. A build without this setting makes a deck that uses the stored reading only.
+Workers Builds of Cloudflare builds each push to the `main` branch with `npm run build:cloudflare`, and then runs `npm run deploy`. A failed build does not change the live site. `wrangler.json` has the settings of the Worker:
+
+| Setting         | Value                        | Why                                                          |
+| --------------- | ---------------------------- | ------------------------------------------------------------ |
+| `routes`        | `fajnovka.annazez.eu`        | The one address of the site                                  |
+| `workers_dev`   | `false`                      | No second address on `workers.dev`                           |
+| `assets`        | `./dist`, Worker for the API | The static files go out without code                         |
+| `placement`     | `aws:eu-central-1`           | The server function runs near Frankfurt, in the EU           |
+| `observability` | logs on, traces off          | The errors of the server function are visible for a few days |
+| `send_metrics`  | `false`                      | The deploy tool sends no usage data to Cloudflare            |
+
+`.env.cloudflare` sets `PUBLIC_LIVE_DATA` for this build, so the deck on the live site asks the server function. A build without this setting makes a deck that uses the stored reading only.
+
+Vercel served the first address of the site. `vercel.json` now sends each request there to the same path at the new address.
 
 `npm run build:test` makes the site for the browser tests. In that build, the deck asks for live data, and each test gives the answer.

@@ -27,7 +27,7 @@ Vitest runs the files in `tests/unit/`. The coverage limit for `src/lib` is 100 
 | `typeset`                 | A number stays on one line with its unit and its currency                              |
 | `agents`, `tools`         | The files and tools for AI agents                                                      |
 | `occupancy`, `live`       | The reading of DPO: the server function and the page                                   |
-| `headers`                 | The security headers in `vercel.json`                                                  |
+| `headers`                 | The security headers in `public/_headers`, the Worker in `wrangler.json`, the redirect |
 | `ste`, `licences`, `need` | The checkers of the project itself                                                     |
 
 ## Browser tests

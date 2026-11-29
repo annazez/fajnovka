@@ -19,7 +19,7 @@ import Stories from '../slides/07-Stories.astro';
 import Ask from '../slides/08-Ask.astro';
 
 const slides = [Title, Problem, Product, Evidence, Trust, Business, Stories, Ask];
-// PUBLIC_LIVE_DATA is the path of the server function with the live data of DPO. It is set only where the function exists (see vercel.json).
+// PUBLIC_LIVE_DATA is the path of the server function with the live data of DPO. It is set only where the function exists (see .env.cloudflare).
 const locale = toLocale(Astro.currentLocale);
 const { ui } = useDictionary(locale);
 // The link shows only when the PDF exists, so the page never has a dead link.

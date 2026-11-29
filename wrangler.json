@@ -1,0 +1,35 @@
+{
+  "name": "fajnovka",
+  "main": "api/occupancy.ts",
+  "compatibility_date": "2026-11-23",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "routes": [
+    {
+      "pattern": "fajnovka.annazez.eu",
+      "custom_domain": true
+    }
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "placement": {
+    "region": "aws:eu-central-1"
+  },
+  "assets": {
+    "directory": "./dist",
+    "run_worker_first": ["/api/occupancy"]
+  },
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": true,
+      "persist": true
+    },
+    "traces": {
+      "enabled": false,
+      "head_sampling_rate": 1,
+      "persist": true
+    }
+  },
+  "send_metrics": false
+}

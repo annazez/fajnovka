@@ -87,20 +87,37 @@ describe('how busy the scene is', () => {
 describe('GET /api/occupancy', () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  const call = async (answer: () => Promise<Response>) => {
-    const feed = vi.fn(answer);
-    vi.stubGlobal('fetch', feed);
-    const response = await occupancy.fetch();
-    return { feed, response, body: (await response.json()) as unknown };
-  };
+  const ADDRESS = 'https://fajnovka.annazez.eu/api/occupancy';
 
-  test('a good answer of the feed gives a live reading that the CDN keeps for a minute', async () => {
-    const { feed, response, body } = await call(() => Promise.resolve(Response.json({ data: [vehicle(35, 119)] })));
+  /** The Worker with a feed that gives this answer, and with an empty store of Cloudflare. */
+  const worker = (answer: () => Promise<Response>) => {
+    const feed = vi.fn(answer);
+    const stored = new Map<string, Response>();
+    vi.stubGlobal('fetch', feed);
+    vi.stubGlobal('caches', {
+      open: () =>
+        Promise.resolve({
+          match: (key: string) => Promise.resolve(stored.get(key)?.clone()),
+          put: (key: string, response: Response) => Promise.resolve(void stored.set(key, response)),
+        }),
+    });
+    const call = async (address = ADDRESS) => {
+      const response = await occupancy.fetch(new Request(address));
+      return { response, body: (await response.json()) as unknown };
+    };
+    return { feed, stored, call };
+  };
+  const good = () => Promise.resolve(Response.json({ data: [vehicle(35, 119)] }));
+
+  test('a good answer of the feed gives a live reading that Cloudflare keeps for a minute', async () => {
+    const { feed, stored, call } = worker(good);
+    const { response, body } = await call();
     expect(body).toMatchObject({ live: true, vehicles: 1, counted: 1, passengers: 35, places: 119 });
     expect(isOccupancy(body)).toBe(true);
-    expect(response.headers.get('cache-control')).toBe('public, max-age=0, s-maxage=60, stale-while-revalidate=300');
+    expect(response.headers.get('cache-control')).toBe('public, max-age=0, s-maxage=60');
     expect(response.headers.get('content-type')).toContain('application/json');
     expect(response.headers.get('x-content-type-options')).toBe('nosniff');
+    expect([...stored.keys()]).toEqual([ADDRESS]);
 
     const [address, request] = feed.mock.calls[0] as unknown as [string, RequestInit];
     expect(address).toBe('https://dashboard.dpo.cz/api/server');
@@ -108,14 +125,27 @@ describe('GET /api/occupancy', () => {
     expect(request.signal).toBeInstanceOf(AbortSignal);
   });
 
+  test('in the minute, each request gets the stored answer, also with a query', async () => {
+    const { feed, call } = worker(good);
+    const first = await call();
+    const second = await call(`${ADDRESS}?again=${String(Date.now())}`);
+    expect(second.body).toEqual(first.body);
+    expect(feed).toHaveBeenCalledTimes(1);
+  });
+
   test.each([
     ['an error status', () => Promise.resolve(new Response('no', { status: 503 }))],
     ['a network error', () => Promise.reject(new Error('offline'))],
     ['a page that is not JSON', () => Promise.resolve(new Response('<html>'))],
     ['a JSON without vehicles', () => Promise.resolve(Response.json({ status: 'error' }))],
-  ])('%s gives the stored snapshot', async (_, answer) => {
-    const { response, body } = await call(answer);
+  ])('%s gives the stored snapshot, and the log tells why', async (_, answer) => {
+    const log = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const { response, body } = await worker(answer).call();
     expect(response.status).toBe(200);
     expect(body).toEqual(snapshot);
+    expect(log).toHaveBeenCalledWith(
+      expect.stringMatching(/^The feed of DPO failed, so the answer is the snapshot: \S/),
+    );
+    log.mockRestore();
   });
 });

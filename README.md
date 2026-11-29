@@ -2,8 +2,8 @@
 
 Web presentation for the pitch of Fajnovka, a proposed public transport loyalty programme for Ostrava (MSIC LabZero 2026), and the full manual of the proposal.
 
-- Deck: <https://fajnovka.zezulka.me> (English), <https://fajnovka.zezulka.me/cs/> (Czech)
-- Manual: <https://fajnovka.zezulka.me/manual/> (English), <https://fajnovka.zezulka.me/cs/manual/> (Czech), each with a PDF
+- Deck: <https://fajnovka.annazez.eu> (English), <https://fajnovka.annazez.eu/cs/> (Czech)
+- Manual: <https://fajnovka.annazez.eu/manual/> (English), <https://fajnovka.annazez.eu/cs/manual/> (Czech), each with a PDF
 
 This is a proposal by a student team. It is not an official product of the City of Ostrava, DPO or KODIS.
 
@@ -75,7 +75,9 @@ src/
   lib/agents.ts, tools.ts  what the site gives to AI agents: llms.txt, Markdown, catalogue, JSON-LD, tools
   scripts/                 deck engine and the scenes of the slides
   styles/                  design tokens, reset, deck styles, manual styles
-api/occupancy.ts           server function: how full the vehicles of DPO are now
+api/occupancy.ts           server function (a Worker of Cloudflare): how full the vehicles of DPO are now
+wrangler.json              how Cloudflare serves the site and runs the server function
+public/_headers            the security headers of each file of the site
 scripts/manual-pdf.ts      prints the manual to PDF
 scripts/                   the checkers of the project, the Lighthouse run, the settings of the repository
 public/manual/             the PDF files of the manual
@@ -120,7 +122,9 @@ The rules that keep the deck simple are in [`AGENTS.md`](AGENTS.md).
 
 ## Deploy
 
-Vercel builds each push to `main` and serves it at the address above. The site is static, with one server function in Frankfurt (`fra1`) that reads the public vehicle feed of DPO. The site has no analytics and no cookies. People and programs can read each page (`robots.txt` permits all), but each answer of the server tells search engines not to list it (`X-Robots-Tag: noindex, nofollow`).
+Workers Builds of Cloudflare builds each push to `main` (`npm run build:cloudflare`) and serves it at the address above (`npm run deploy`). `wrangler.json` has the settings. The site is static, with one server function near Frankfurt that reads the public vehicle feed of DPO. The site has no analytics and no cookies. People and programs can read each page (`robots.txt` permits all), but each answer of the server tells search engines not to list it (`X-Robots-Tag: noindex, nofollow`).
+
+Vercel served the first address of the site. It now sends each request to the same path at the address above (`vercel.json`), so the old links and QR codes stay good.
 
 ## Licence
 

@@ -1,17 +1,34 @@
+import { readFileSync } from 'node:fs';
+
 import { describe, expect, test } from 'vitest';
 
-import config from '../../vercel.json' with { type: 'json' };
+import { SITE } from '../../src/data/site.ts';
+import redirect from '../../vercel.json' with { type: 'json' };
+import config from '../../wrangler.json' with { type: 'json' };
 
-/** The headers that the host sends with each answer. */
-const sent = new Map(
-  config.headers
-    .filter(({ source }) => source === '/(.*)')
-    .flatMap(({ headers }) => headers)
-    .map(({ key, value }) => [key.toLowerCase(), value]),
-);
+/** The rules of public/_headers: a path on its own line, then indented `Name: value` lines. */
+function rulesOf(text: string): Map<string, Map<string, string>> {
+  const rules = new Map<string, Map<string, string>>();
+  let current = new Map<string, string>();
+  for (const line of text.split('\n')) {
+    if (line.trim() === '' || line.trimStart().startsWith('#')) continue;
+    if (!line.startsWith(' ')) {
+      current = new Map();
+      rules.set(line.trim(), current);
+      continue;
+    }
+    const [name = '', ...value] = line.trim().split(':');
+    current.set(name.toLowerCase(), value.join(':').trim());
+  }
+  return rules;
+}
+
+const rules = rulesOf(readFileSync('public/_headers', 'utf8'));
+/** The headers that Cloudflare sends with each static file. */
+const sent = rules.get('/*') ?? new Map<string, string>();
 const directives = (value = ''): string[] => value.split(';').map((directive) => directive.trim());
 
-describe('the headers of the site (vercel.json)', () => {
+describe('the headers of the site (public/_headers)', () => {
   test('search engines do not list the site', () => {
     expect(sent.get('x-robots-tag')).toBe('noindex, nofollow');
   });
@@ -53,7 +70,37 @@ describe('the headers of the site (vercel.json)', () => {
     expect(sent.get('permissions-policy')).not.toMatch(/fullscreen|screen-wake-lock|tools/);
   });
 
-  test('the server function runs in the European Union', () => {
-    expect(config.regions).toEqual(['fra1']);
+  test('a browser keeps a file of the build for one year, because its name changes with its content', () => {
+    expect([...rules.keys()]).toEqual(['/*', '/_astro/*']);
+    expect(rules.get('/_astro/*')).toEqual(new Map([['cache-control', 'public, max-age=31536000, immutable']]));
   });
+});
+
+describe('the Worker of Cloudflare (wrangler.json)', () => {
+  test('it serves the site at the address of the site, and at no other address', () => {
+    expect(config.routes).toEqual([{ pattern: new URL(SITE).host, custom_domain: true }]);
+    expect(config.workers_dev).toBe(false);
+    expect(config.preview_urls).toBe(false);
+  });
+
+  test('the code runs only for the server function, and the build is the static site', () => {
+    expect(config.main).toBe('api/occupancy.ts');
+    expect(config.assets).toEqual({ directory: './dist', run_worker_first: ['/api/occupancy'] });
+  });
+
+  test('the server function runs in the European Union, near Frankfurt', () => {
+    expect(config.placement).toEqual({ region: 'aws:eu-central-1' });
+  });
+
+  test('Cloudflare keeps a log of each request to the Worker, without traces, and the deploy tool sends no usage data', () => {
+    expect(config.observability).toEqual({
+      logs: { enabled: true, head_sampling_rate: 1, invocation_logs: true, persist: true },
+      traces: { enabled: false, head_sampling_rate: 1, persist: true },
+    });
+    expect(config.send_metrics).toBe(false);
+  });
+});
+
+test('the old address of the site sends each request to the same path at the new address (vercel.json)', () => {
+  expect(redirect.redirects).toEqual([{ source: '/(.*)', destination: `${SITE}/$1`, permanent: true }]);
 });

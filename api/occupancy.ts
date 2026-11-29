@@ -1,10 +1,11 @@
 /**
- * Server function (Vercel, region fra1): one reading of how full the vehicles of DPO are.
+ * Worker of Cloudflare: one reading of how full the vehicles of DPO are.
  *
- * GET /api/occupancy gives a small JSON object (see `Occupancy`). It has no parameters and it reads nothing from the request.
- * The function asks the public dashboard of DPO for its vehicle list and keeps only four sums.
- * The CDN keeps each answer for one minute, so the dashboard gets one request a minute at most.
- * If the dashboard does not answer, the function gives the stored snapshot, marked `live: false`.
+ * GET /api/occupancy gives a small JSON object (see `Occupancy`). It has no parameters.
+ * The Worker runs only for this address (see wrangler.json). Cloudflare serves the other files of the site without it.
+ * The Worker asks the public dashboard of DPO for its vehicle list and keeps only four sums.
+ * It keeps each answer for one minute, and it runs in one place near Frankfurt. So the dashboard gets one request a minute at most.
+ * If the dashboard does not answer, the Worker gives the stored snapshot, marked `live: false`.
  */
 import { snapshot } from '../src/data/occupancy.ts';
 import { summarise, type Occupancy } from '../src/lib/occupancy.ts';
@@ -17,6 +18,8 @@ const QUERY = {
   host: null,
 };
 const TIMEOUT = 5000;
+/** How long Cloudflare keeps an answer, in seconds. */
+const KEEP = 60;
 
 async function read(): Promise<Occupancy> {
   const response = await fetch(FEED, {
@@ -30,13 +33,27 @@ async function read(): Promise<Occupancy> {
 }
 
 export default {
-  async fetch(): Promise<Response> {
-    const reading = await read().catch(() => snapshot);
-    return Response.json(reading, {
+  async fetch(request: Request): Promise<Response> {
+    // The Worker reads only the host from the request. Each query and each method gets the same stored answer,
+    // so a request with a new query cannot get past the store to the dashboard.
+    const key = new URL('/api/occupancy', request.url).href;
+    const store = await caches.open('occupancy');
+    const stored = await store.match(key);
+    if (stored) return stored;
+
+    const reading = await read().catch((error: unknown) => {
+      // The log of Cloudflare keeps this line, so a person can see why the deck shows the snapshot.
+      console.warn(`The feed of DPO failed, so the answer is the snapshot: ${String(error)}`);
+      return snapshot;
+    });
+    const answer = Response.json(reading, {
       headers: {
-        'cache-control': 'public, max-age=0, s-maxage=60, stale-while-revalidate=300',
+        'cache-control': `public, max-age=0, s-maxage=${KEEP}`,
         'x-content-type-options': 'nosniff',
+        'x-robots-tag': 'noindex, nofollow',
       },
     });
+    await store.put(key, answer.clone());
+    return answer;
   },
 };

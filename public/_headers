@@ -1,0 +1,18 @@
+# The headers of each static file of the site. Cloudflare reads this file and does not serve it.
+# A page cannot set these headers itself. The Worker in api/occupancy.ts sets the headers of its own answer.
+# See docs/architecture.md, "Security and privacy". A test reads this file: tests/unit/headers.test.ts.
+
+/*
+  X-Robots-Tag: noindex, nofollow
+  Content-Security-Policy: base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+
+# The name of each file in /_astro/ contains a hash of its content, so a browser can keep it for one year.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
