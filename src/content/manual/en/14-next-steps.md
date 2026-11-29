@@ -11,6 +11,9 @@ order: 14
 - The city as an employer: the benefit for the employees of the City Hall, the city districts and the city organisations.
 - The city and the region: their position on the family pass (step B), on "One car less" and on shared financing (KODIS gets a part of the benefit).
 - DPO: who takes over the support and the analyses (the customer centre, the data team), and which CRM tool DPO already has.
+- Offers for the platform: at least two suppliers of loyalty platforms (software as a service), with the price of the licence and of the connection to the ODIS data. The lean budget stands on this price.
+- The capacity of DPO: which part of the work of marketing, the customer centre and the data team the programme takes over, and which campaigns of DPO it replaces.
+- The evaluation partner: VŠB-TUO or CDV, for the design of the experiment and the analysis of the pilot.
 - Data: households with 2+ cars (census 2021), the occupancy of cultural institutions, the number of users of park and ride.
 - 20 interviews across the archetypes; then adjust the points, the rewards and the messages. Ask drivers: "Would you try a month of public transport if the first reward came within 2 weeks?" Ask parents with two cars: "For what would you give up the second car?"
 

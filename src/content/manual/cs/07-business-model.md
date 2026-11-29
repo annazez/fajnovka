@@ -3,7 +3,7 @@ title: Byznys model
 order: 7
 ---
 
-Celoměstská Fajnovka v integrované verzi (tým v DPO, automatizace) stojí **11,6 mil. Kč ročně**, tedy 0,55 % kompenzace, kterou město platí DPO. V prvním roce se vrátí asi 4,0 mil. Kč na jízdném. Za celou dobu, kdy cestující získaní v jednom roce jezdí, je to asi 19,7 mil. Kč. Program tak stojí hlavně na udržení stálých a návratech odešlých; nových cestujících z aut přivede méně, než jsme původně odhadovali. Všechna čísla kromě tabulky vstupních dat jsou odhad.
+Celoměstská Fajnovka v úsporné verzi stojí **7,2 mil. Kč ročně**, tedy 0,34 % kompenzace, kterou město platí DPO. Program běží jako funkce DPO: jeden manažer programu, lidé, které DPO už má (marketing, zákaznické centrum, datový tým), a pronajatá věrnostní platforma. Peníze jdou hlavně na odměny, kampaně a akce, ne na režii. V prvním roce se vrátí asi 4,0 mil. Kč na jízdném. Za celou dobu, kdy cestující získaní v jednom roce jezdí, je to asi 19,7 mil. Kč. Program tak stojí hlavně na udržení stálých a návratech odešlých. Všechna čísla kromě tabulky vstupních dat jsou odhad.
 
 ### Vstupní data
 
@@ -17,6 +17,8 @@ Celoměstská Fajnovka v integrované verzi (tým v DPO, automatizace) stojí **
 | Tržby MHD celkem | 492,7 mil. Kč, kryjí 19,3 % nákladů | Výroční zpráva DPO 2025 |
 | Kompenzace od města | 2 087 mil. Kč | Výroční zpráva DPO 2025 |
 | Stěhování, okres Ostrava-město 2025 | asi 6 500 přistěhovalých, 7 315 vystěhovalých | [ČSÚ](https://csu.gov.cz/msk/obyvatelstvo-v-moravskoslezskem-kraji-v-roce-2025) |
+| Automobilová doprava v Ostravě, 2010 až 2025 | +38 % na stejných 116 sčítacích úsecích (osobní auta, dodávky, motocykly) | ŘSD, celostátní sčítání dopravy 2010 a 2025; naše srovnání |
+| Osobní auta registrovaná v Ostravě a jejím obvodu | 124 834 (2010), 164 915 (2025) | Informace o dopravě v Ostravě [2010](https://www.ostrava.cz/cs/urad/magistrat/odbory-magistratu/odbor-dopravy/oddeleni-silnic-mostu-rozvoje-a-organizace-dopravy/informace-o-doprave/c-users-adamekri-desktop-doc-sbornak-informaca-sbornak-2010-rocenka2010.pdf) a [2025](https://plesna.ostrava.cz/cs/o-plesne/doprava/informace-o-doprave-v-ostrave-2025/Sbornikdopravaletak_20251.pdf), město Ostrava |
 
 DPO už má věrnostní program 10+2. Fajnovka ho má pohltit, ne s ním soupeřit; jeho dnešní náklad (ušlé tržby za kupóny zdarma) je tak možný zdroj financování.
 
@@ -81,38 +83,52 @@ Ne všechny body a slevy lidé využijí. Podle zprávy Bond Brand Loyalty [zůs
 | Týmové výzvy | 12 výzev | 5 000 na výzvu | 0,06 mil. | 0,01 mil. Kč | 0,00 mil. Kč |
 | **Celkem** |  |  | **11,7 mil.** | **2,7 mil. Kč** | **0,40 mil. Kč** |
 
-Výpočet: vydané body × 70 % × 65 % × 0,5 Kč = sleva u partnerů; z ní město platí 15 %, partneři 85 % jako cenu za zákazníky, kteří doplatí druhou polovinu. Body stojí město necelá 4 % nákladů programu, i se slevami pro držitele úrovní, Fajnovým pasem a firemními body asi 0,8 mil. Kč ročně. Míra čerpání proto mění celkové náklady málo (11,3 mil. Kč při 30 %, 12,6 mil. Kč při 100 %) a slouží hlavně jako **ukazatel zájmu**: pod 30 % znamená, že odměny lidi nelákají.
+Výpočet: vydané body × 70 % × 65 % × 0,5 Kč = sleva u partnerů; z ní město platí 15 %, partneři 85 % jako cenu za zákazníky, kteří doplatí druhou polovinu. Body stojí město asi 6 % nákladů programu, i se slevami pro držitele úrovní, Fajnovým pasem a firemními body asi 0,8 mil. Kč ročně. Míra čerpání proto mění celkové náklady málo (6,9 mil. Kč při 30 %, 8,2 mil. Kč při 100 %) a slouží hlavně jako **ukazatel zájmu**: pod 30 % znamená, že odměny lidi nelákají.
 
-### Jak snížit náklady: integrace do DPO a automatizace
+### Jak udržet náklady nízko: funkce DPO, ne nový tým
 
-V první verzi byl největší položkou samostatný tým 7 lidí (5,5 mil. Kč, třetina nákladů). Většinu jeho práce ale umí stroj nebo ji už dnes dělá DPO:
+První verze měla samostatný tým 7 lidí (celkem 16,2 mil. Kč ročně). Druhá verze měla 3 vlastní lidi (11,6 mil. Kč). Úsporná verze jde dál: většinu práce udělají pravidla nastavená jednou, pronajatá platforma a lidé, které DPO už má. Program nahradí část kampaní, které DPO dělá dnes. Nepřidává nové oddělení.
 
-| Činnost | Původně | Integrovaná verze |
+| Činnost | Verze se 3 lidmi | Úsporná verze |
 | --- | --- | --- |
-| Připisování bodů, úrovně, upozornění, návratové zprávy | ruční správa CRM | automaticky z dat ODIS (pravidla nastavená jednou) |
-| Losování | ruční | automatické, notářsky ověřený algoritmus |
-| Partneři | manažer obvolává | samoobslužný portál: partner sám zadá nabídku a vidí uplatnění |
-| Zákaznická podpora | 2 vlastní lidé | zákaznické centrum DPO (50 % úvazku) a odpovědi na webu |
-| Analýzy | vlastní analytik | datový tým DPO (25 % nákladu) |
-| Reklama | 3,0 mil. Kč placených kampaní | 1,5 mil. Kč; vozy, zastávky a e-shop DPO zdarma |
-| Odznaky | poštou všem | poštou od stříbra výš, bronz digitálně |
-| O auto méně | 200 domácností od startu | 100 domácností, rozšířit, až se ukáže zájem |
+| Připisování bodů, úrovně, upozornění, návratové zprávy | automaticky z dat ODIS, ve vlastním CRM | automaticky z dat ODIS, na pronajaté věrnostní platformě (software jako služba) |
+| Losování | automatické, vlastní algoritmus | funkce platformy, s notářským ověřením |
+| Partneři | manažer partnerů a samoobslužný portál | manažer programu a samoobslužný portál platformy |
+| Marketing a CRM automatizace | vlastní specialista | marketingový tým DPO; placené kampaně zůstávají v rozpočtu akvizice |
+| Zákaznická podpora | zákaznické centrum DPO (50 % úvazku) | zákaznické centrum DPO (25 % úvazku) a odpovědi na webu |
+| Analýzy a evaluace | datový tým DPO a externí evaluace (0,48 mil. Kč) | datový tým DPO a partnerství s VŠB-TUO nebo CDV (závěrečné práce, výzkum) |
+| GDPR | externí dodavatel | pověřenec pro ochranu osobních údajů DPO |
 
-Vlastní lidé zůstávají tři: vedoucí programu, manažer partnerů a specialista na marketing a CRM automatizaci. Tým tak stojí 3,2 mil. Kč místo 5,5 mil. a celkové náklady klesnou z 16,2 na 11,6 mil. Kč ročně. Automatizace přidá 0,3 mil. Kč investice a 0,2 mil. Kč ročně provozu.
+**Vlastní člověk zůstává jeden:** manažer programu, který vede i partnery. Partneři nesou 85 % slev, takže síť potřebuje člověka, který ji buduje a udržuje. Méně než celý úvazek nestačí.
+
+| Společné náklady, mil. Kč ročně | Verze se 3 lidmi                 | Úsporná verze                                  |
+| ------------------------------- | -------------------------------- | ---------------------------------------------- |
+| Tým                             | 3,21 (3 lidé a sdílené role DPO) | 1,10 (1 manažer programu a sdílené role DPO)   |
+| IT, CRM a automatizace          | 1,70                             | 0,60 (licence platformy, provoz rozhraní ODIS) |
+| Odpisy                          | 1,15                             | 0,60                                           |
+| Komunikace programu             | 0,40                             | 0,20                                           |
+| Evaluace                        | 0,48                             | 0,15                                           |
+| GDPR                            | 0,15                             | 0,05                                           |
+| Firemní body                    | 0,03                             | 0,03                                           |
+| **Celkem**                      | **7,12**                         | **2,73**                                       |
+
+Cena platformy (0,6 mil. Kč ročně) a cena napojení na ODIS jsou odhady. Musí je ověřit nabídky nejméně dvou dodavatelů věrnostních platforem a KODIS.
 
 ### Rozpočet podle účelu
 
 | Účel | Co obsahuje (mil. Kč) | Mil. Kč ročně | Podíl |
 | --- | --- | --- | --- |
-| Akvizice: přetahování z aut | body nováčků a okno změny 0,12; body za situace 0,21; kampaně ×2 a rodinné bonusy 0,07; O auto méně (100 domácností) 0,44; Fajnový pas 0,07; reklama 1,50; školy, zaměstnavatelé, vítání nových obyvatel 0,60 | 3,01 | 26 % |
-| Loajalita: udržení stálých | losování 0,80; odměny za přechod na vyšší úroveň 0,26; odznaky 0,15; body za cestu na akci partnera 0,07 | 1,27 | 11 % |
-| Návrat: odešlí a slábnoucí | návratové bonusy 0,02; automatizované kampaně 0,15 | 0,17 | 1 % |
-| Společné | tým 3 lidé a sdílené role DPO 3,21; IT, CRM a automatizace 1,70; komunikace 0,40; odpisy 1,15; evaluace 0,48; GDPR 0,15; firemní body 0,03 | 7,12 | 62 % |
-| **Celkem** |  | **11,57** | **100 %** |
+| Akvizice: přetahování z aut | body nováčků a okno změny 0,12; body za situace 0,21; kampaně ×2 a rodinné bonusy 0,07; O auto méně (100 domácností) 0,44; Fajnový pas 0,07; reklama 1,50; školy, zaměstnavatelé, vítání nových obyvatel 0,60 | 3,01 | 42 % |
+| Loajalita: udržení stálých | losování 0,80; odměny za přechod na vyšší úroveň 0,26; odznaky 0,15; body za cestu na akci partnera 0,07 | 1,27 | 18 % |
+| Návrat: odešlí a slábnoucí | návratové bonusy 0,02; automatizované kampaně 0,15 | 0,17 | 2 % |
+| Společné | tým 1,10; IT a platforma 0,60; odpisy 0,60; komunikace 0,20; evaluace 0,15; GDPR 0,05; firemní body 0,03 | 2,73 | 38 % |
+| **Celkem** |  | **7,18** | **100 %** |
 
 ![Rozpočet programu podle účelu, mil. Kč ročně. Hrubý odhad.](figure:budget)
 
-Investice v roce 1: 4,5 mil. Kč (napojení na ODIS 3,0; losování a portál partnerů 0,5; CRM 0,4; automatizace 0,3; design 0,3). Odpisová doba 3–4 roky je životnost investic, ne horizont plánu: v 10letém plánu je proto obnova IT v letech 2031 a 2035 (po 2 mil. Kč).
+Peníze na odměny, kampaně a akce jsou stejné jako ve verzi se 3 lidmi. Nižší je jen režie: tvořila 62 % rozpočtu, teď tvoří 38 %.
+
+Investice v roce 1: 2,5 mil. Kč (napojení dat ODIS na platformu 2,0; nastavení platformy, losování a portálu partnerů a design 0,5). Odpisová doba 4 roky je životnost investice, ne horizont plánu: v 10letém plánu je proto obnova napojení v letech 2031 a 2035 (po 1 mil. Kč). Aktualizace platformy jsou v ceně licence.
 
 ### Kolik dát kam
 
@@ -126,26 +142,28 @@ Pravidlo: každou korunu tam, kde je nejlevnější **čistý cestující-rok**,
 
 ![Cena jednoho čistého cestujícího-roku podle páky, v Kč. Hrubý odhad.](figure:levers)
 
+Cena cestujícího-roku počítá rozpočet každé páky, ne společné náklady.
+
 - **Fajnovka je hlavně program udržení a návratu.** Návrat a věrnost přinášejí cestující-rok za 95 a 510 Kč, akvizice za 2 220 Kč. Akvizice se pořád vyplatí (cestující přinese 3 300 Kč ročně), ale jen přes levné kanály v okně změny.
 - **Široká reklama na řidiče se nevyplatí.** Řidiči mimo okno změny tvoří jen asi 70 z 410 nových. Peníze patří na úřad, k zaměstnavatelům a do škol.
 - **Věrnost stojí 0,47 % tržeb z dlouhodobých jízdenek,** pod oborovým pravidlem 1–3 % ([supermarkety 1–1,5 %](https://enable3.io/blog/cost-of-a-loyalty-program)).
-- **Rozhodující je odtok.** Když se odtok stálých nezmění, program se nevrátí ani za celou dobu jízdy (viz citlivost). Proto je to první věc, kterou pilot měří.
+- **O přínosu programu rozhoduje odtok.** S úspornými náklady se ročník cestujících vrátí za dobu, kdy jezdí, i když se odtok nezmění (viz citlivost). Bez snížení odtoku se ale nevrátí 10letý plán: to je pesimistický scénář. Proto je odtok první věc, kterou pilot měří.
 
 ### Výsledek a citlivost
 
 | Pohled | Výsledek |
 | --- | --- |
-| Jízdné v roce 1 | 4,03 mil. Kč (1,35 noví + 1,26 udržení + 0,92 vrácení + 0,50 firemní body); čistě −7,5 mil. Kč |
-| Ročník cestujících za celou dobu jízdy | asi 19,7 mil. Kč jízdného proti 11,6 mil. nákladů, tedy +8,1 mil. Kč |
-| Rozpočet města | 11,6 mil. = 0,55 % kompenzace DPO; čistě 7,5 mil. = 0,36 % |
+| Jízdné v roce 1 | 4,03 mil. Kč (1,35 noví + 1,26 udržení + 0,92 vrácení + 0,50 firemní body); čistě −3,2 mil. Kč |
+| Ročník cestujících za celou dobu jízdy | asi 19,7 mil. Kč jízdného proti 7,2 mil. nákladů, tedy +12,5 mil. Kč |
+| Rozpočet města | 7,2 mil. = 0,34 % kompenzace DPO; čistě 3,2 mil. = 0,15 % |
 | Provoz DPO | další cestující jedou ve volné kapacitě, provozní náklad neroste |
 
 **Citlivost** (mil. Kč, rok 1 / ročník za celou dobu jízdy; návraty vždy 540):
 
 | Skutečně noví ročně | Odtok beze změny | Odtok −0,75 bodu | Odtok −1,5 bodu |
 | ------------------- | ---------------- | ---------------- | --------------- |
-| 280                 | −9,2 / −1,8      | −8,0 / +6,7      | −6,7 / +15,0    |
-| 410                 | −8,8 / −0,3      | −7,5 / +8,1      | −6,3 / +16,4    |
-| 600                 | −8,2 / +1,7      | −6,9 / +10,2     | −5,7 / +18,5    |
+| 280                 | −4,8 / +2,6      | −3,6 / +11,1     | −2,3 / +19,4    |
+| 410                 | −4,4 / +4,1      | −3,1 / +12,5     | −1,9 / +20,8    |
+| 600                 | −3,8 / +6,1      | −2,5 / +14,6     | −1,3 / +22,9    |
 
-Počet nových mění výsledek o pár milionů, odtok o desítky. Ročník se vyplatí už při malém snížení odtoku (zhruba 15 udržených lidí ročně), bez něj ne.
+Počet nových mění výsledek o pár milionů, odtok o desítky. S úspornými náklady se každé pole tabulky vrátí za dobu, kdy ročník jezdí.

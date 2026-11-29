@@ -5,7 +5,7 @@
  *
  * kind
  *   fact      a public source gives the value
- *   estimate  the model of the team gives the value (the manual, version 2 with the lean cost, November 2026)
+ *   estimate  the model of the team gives the value (`src/data/model.ts`; the manual explains it)
  *   example   an illustration in a mock-up
  */
 
@@ -35,10 +35,14 @@ export const numbers = {
   carTrafficGrowth: entry(
     38,
     'fact',
-    'ŘSD, national traffic census 2010 and 2025: cars, vans and motorcycles on the same 116 counting sections in Ostrava',
+    'ŘSD, national traffic census 2010 and 2025: cars, vans and motorcycles on the same 116 counting sections in Ostrava (comparison by the team)',
   ),
   ridersLost: entry(14, 'fact', 'DPO annual reports: 106.3 million passengers in 2010, 91.2 million in 2025 (-14.2 %)'),
-  yearlyDecline: entry(1, 'fact', 'DPO annual reports: -14.2 % in 15 years is about -1 % each year on average'),
+  yearlyDecline: entry(
+    1,
+    'fact',
+    'DPO annual reports: -14.2 % in 15 years is about -1 % each year on average. The model uses this trend.',
+  ),
   trendYears: entry(10, 'estimate', 'The horizon of the estimate, as long as the model of the team: ten years'),
   ridersLostNext: entry(
     10,

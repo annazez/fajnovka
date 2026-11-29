@@ -44,7 +44,9 @@ async function layoutOf(pdf: Uint8Array, anchors: readonly string[]): Promise<La
   return { total, starts };
 }
 
-await build({ root, logLevel: 'warn' });
+// `force` drops the stored content. Without it, a change of a typography rule or of a chart does not reach the chapters,
+// because Astro keeps each rendered chapter until its Markdown file changes.
+await build({ root, logLevel: 'warn', force: true });
 const server = await preview({ root, logLevel: 'warn', server: { host: '127.0.0.1', port: PORT } });
 const browser = await chromium.launch();
 const record: Record<string, { pages: number; signature: string }> = {};

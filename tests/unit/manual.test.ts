@@ -3,7 +3,7 @@ import { describe, expect, test } from 'vitest';
 import { numbers } from '../../src/data/numbers.ts';
 import { snapshot } from '../../src/data/occupancy.ts';
 import { locales, type Locale } from '../../src/i18n/locales.ts';
-import { figureIds } from '../../src/lib/figures.ts';
+import { figureIds, paybackYear } from '../../src/lib/figures.ts';
 import { format, formatNumber, type Format } from '../../src/lib/format.ts';
 import { shareOf } from '../../src/lib/occupancy.ts';
 import { chapters, figures, links, shape } from './manual-content.ts';
@@ -62,41 +62,37 @@ describe('chapters of the manual', () => {
 });
 
 describe('numbers of the deck in the manual', () => {
-  type Shared = readonly (readonly [keyof typeof numbers, Format])[];
-  const shared: Shared = [
-    ['costReturn', 'czk'],
-    ['costKeep', 'czk'],
-    ['costAcquire', 'czk'],
-  ];
-  /**
-   * The deck already shows these numbers of version 2 of the manual (the lean cost and the traffic census).
-   * The text of the manual gets version 2 in the next change. These numbers then move to the list above:
-   * the second test fails when the manual gives one of them, so this list cannot stay by mistake.
-   */
-  const waiting: Shared = [
+  const shared: readonly (readonly [keyof typeof numbers, Format])[] = [
     ['carTrafficGrowth', 'percent'],
     ['ridersLost', 'percent'],
     ['programmeCost', 'mczk'],
     ['compensationShare', 'percent'],
+    ['costReturn', 'czk'],
+    ['costKeep', 'czk'],
+    ['costAcquire', 'czk'],
   ];
   const plain = (value: string): string => value.replaceAll('\u00a0', ' ');
-  const shown = (list: Shared, locale: Locale) =>
-    list.map(([key, kind]) => [key, plain(format(numbers[key].value, kind, locale))] as const);
 
   test.each(locales)('%s: the manual gives each number with the same value as the deck', (locale) => {
     const source = plain(text(locale));
-    const missing = shown(shared, locale)
+    const missing = shared
+      .map(([key, kind]) => [key, plain(format(numbers[key].value, kind, locale))] as const)
       .filter(([, value]) => !source.includes(value))
       .map(([key, value]) => `${key}: ${value}`);
     expect(missing).toEqual([]);
   });
 
-  test.each(locales)('%s: a number that waits for version 2 of the manual is not in the manual', (locale) => {
+  test.each(locales)('%s: the manual gives the revenue and the payback of the model', (locale) => {
     const source = plain(text(locale));
-    const arrived = shown(waiting, locale)
-      .filter(([, value]) => source.includes(value))
-      .map(([key, value]) => `${key}: ${value}`);
-    expect(arrived, 'Move these numbers to the list "shared".').toEqual([]);
+    const million = (value: number): string => plain(format(value, 'mczk', locale));
+    // Chapter 8 gives the revenue of the last year without the programme, and how much higher it is with the programme.
+    expect(source).toContain(
+      locale === 'en' ? `to ${million(numbers.revenueWithout.value)}` : `na ${numbers.revenueWithout.value} mil. Kč`,
+    );
+    expect(source).toContain(
+      locale === 'en' ? `${million(numbers.revenueGain.value)} higher` : `o ${numbers.revenueGain.value} mil. Kč vyšší`,
+    );
+    expect(source).toContain(String(paybackYear('base')));
   });
 
   test.each(locales)('%s: the manual gives the share of the capacity of the stored reading', (locale) => {

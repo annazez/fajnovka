@@ -2,9 +2,8 @@
 import { localePath, type Locale } from '../i18n/locales.ts';
 
 export const manual = {
-  team: 'MSIC LabZero',
   authors: ['Anna Zezulka', 'Richard Albrecht', 'Jakub Dedek'],
-  /** Year and month of this edition. */
+  /** Year and month of this edition. The page does not show it. The description of the page for programs has it. */
   published: '2026-11',
 } as const;
 

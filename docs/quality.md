@@ -24,6 +24,7 @@ Vitest runs the files in `tests/unit/`. The coverage limit for `src/lib` is 100 
 | `figures`, `markdown`     | The charts and the Markdown rules of the manual                                        |
 | `revenue`, `tilt`         | The chart of slide 6 comes from the model; the card of slide 3 never turns over        |
 | `manual`, `pdf`           | The two languages have the same chapters, blocks and links; the PDF files are complete |
+| `typeset`                 | A number stays on one line with its unit and its currency                              |
 | `agents`, `tools`         | The files and tools for AI agents                                                      |
 | `occupancy`, `live`       | The reading of DPO: the server function and the page                                   |
 | `headers`                 | The security headers in `vercel.json`                                                  |

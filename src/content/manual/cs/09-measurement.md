@@ -45,4 +45,4 @@ Dnes město zná stav: kolik cestujících DPO za rok přepravil. Nezná toky: k
 | Které akce a partneři vozí lidi MHD | uplatnění odměn u partnerů | plánování spojů na velké akce |
 | Co udělá domácnost, která se vzdá auta | členové O auto méně, se souhlasem | podklad pro parkovací a bytovou politiku města |
 
-Pravidla zůstávají stejná jako výše: souhlas, žádná poloha, žádný prodej a výsledky jen souhrnně. Volitelná aplikace může členovi ukázat úroveň a odměny, ale karta stačí a aplikace nesmí sbírat víc dat než karta. Město získá lepší mobilitní analytiku pro svá rozhodnutí (nové linky, parkování, plán udržitelné městské mobility) a člen lepší službu. Tento přínos model nákladů nepočítá.
+Pravidla zůstávají stejná jako výše: souhlas, žádná poloha, žádný prodej a výsledky jen souhrnně. Volitelná aplikace Fajnappka může členovi ukázat úroveň, body a nabídky a akce partnerů. Karta ale stačí a aplikace nesmí sbírat víc dat než karta. Město získá lepší mobilitní analytiku pro svá rozhodnutí (nové linky, parkování, plán udržitelné městské mobility) a člen lepší službu. Tento přínos model nákladů nepočítá.

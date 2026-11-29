@@ -71,7 +71,7 @@ The trams are about as full as the real vehicles of DPO at this minute. The page
 4. `src/components/Manual.astro` builds the page: cover, contents and chapters.
 5. `npm run manual:pdf` prints the page of each language to a PDF in `public/manual/`.
 
-The PDF script prints each language two times. The first print shows on which page each chapter starts. The second print has these page numbers in the contents.
+The PDF script builds the site again, without the content that Astro stored. Thus a change of a typography rule or of a chart reaches each chapter. The script then prints each language two times. The first print shows on which page each chapter starts. The second print has these page numbers in the contents.
 
 The script also stores a signature of the printed page in `src/data/manual-pdf.json`. A browser test compares the signature with the page of today. Thus nobody can change the manual and forget the PDF.
 

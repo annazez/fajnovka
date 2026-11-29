@@ -15,6 +15,8 @@ Today we know only the state: the number of passengers fell from 106.3 million (
 
 ![Passengers carried by DPO each year, 2010–2025, in millions. Source: DPO annual reports.](figure:passengers)
 
+Cars went the other way. We compared the national traffic census of 2010 with that of 2025 (ŘSD). On the same 116 counting sections of roads in Ostrava, the traffic of cars, vans and motorcycles grew by 38%. The number of passenger cars registered in Ostrava and its administrative district grew by 32%, from [124,834 in 2010](https://www.ostrava.cz/cs/urad/magistrat/odbory-magistratu/odbor-dopravy/oddeleni-silnic-mostu-rozvoje-a-organizace-dopravy/informace-o-doprave/c-users-adamekri-desktop-doc-sbornak-informaca-sbornak-2010-rocenka2010.pdf) to [164,915 in 2025](https://plesna.ostrava.cz/cs/o-plesne/doprava/informace-o-doprave-v-ostrave-2025/Sbornikdopravaletak_20251.pdf), although the city lost people. In the same 15 years, public transport carried 14% fewer passengers.
+
 We do not know the flows. The first data request to KODIS is therefore: how many holders of a long-term pass do not renew it each year, and how many new holders come.
 
 Public transport has spare capacity. In the Friday afternoon rush hour (13 November 2026, 16:38, DPO API), about 12% of the technical capacity of the vehicles was in use, and 258,764 residents live within a 5-minute walk of a stop ([MAPPA](https://experience.arcgis.com/experience/34a6b27c62464bcc8b03a1eae85c05c2/)). The barrier is not distance. It is habit.

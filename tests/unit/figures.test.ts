@@ -1,6 +1,16 @@
 import { describe, expect, test } from 'vitest';
 
-import { passengersCarried, scenarios, tenYears } from '../../src/data/model.ts';
+import {
+  budget,
+  compensation,
+  costs,
+  passRevenue,
+  passengersCarried,
+  revenueWithout,
+  scenarios,
+  tenYears,
+  trend,
+} from '../../src/data/model.ts';
 import { numbers } from '../../src/data/numbers.ts';
 import { locales } from '../../src/i18n/locales.ts';
 import {
@@ -80,17 +90,49 @@ describe('ten-year model', () => {
   });
 
   test('the years of payback are the years in the text of the manual', () => {
-    expect(paybackYear('base')).toBe(2034);
-    expect(paybackYear('better')).toBe(2030);
+    expect(paybackYear('base')).toBe(2031);
+    expect(paybackYear('better')).toBe(2029);
     expect(paybackYear('worse')).toBeUndefined();
   });
 
   test('the sums of ten years are the sums in the text of the manual', () => {
     const rounded = (scenario: (typeof scenarios)[number]) =>
       Object.fromEntries(Object.entries(regionBenefit(scenario)).map(([key, value]) => [key, Math.round(value)]));
-    expect(rounded('worse')).toEqual({ city: -70, kodis: 21, partners: 34, cars: 72, total: 56 });
-    expect(rounded('base')).toEqual({ city: 18, kodis: 42, partners: 34, cars: 162, total: 256 });
-    expect(rounded('better')).toEqual({ city: 102, kodis: 74, partners: 34, cars: 257, total: 468 });
+    expect(rounded('worse')).toEqual({ city: -24, kodis: 21, partners: 34, cars: 72, total: 103 });
+    expect(rounded('base')).toEqual({ city: 61, kodis: 42, partners: 34, cars: 162, total: 299 });
+    expect(rounded('better')).toEqual({ city: 145, kodis: 74, partners: 34, cars: 257, total: 510 });
+  });
+
+  test('the cost of a year is the budget without the depreciation, and the pessimistic cost is 10 % higher', () => {
+    const DEPRECIATION = 0.6;
+    const total = Object.values(budget).reduce((sum, value) => sum + value, 0);
+    expect(costs.operating.base / 1_000_000).toBeCloseTo(total - DEPRECIATION, 6);
+    expect(costs.operating.better).toBe(costs.operating.base);
+    expect(costs.operating.worse).toBeCloseTo(costs.operating.base * 1.1, 6);
+  });
+
+  test('a year with an investment costs more, and each other year costs the same', () => {
+    const byYear = Object.fromEntries(tenYears.base.map(({ year, cost }) => [year, cost]));
+    expect(byYear[2027]).toBe(costs.operating.base + costs.investment[2027]);
+    expect(byYear[2031]).toBe(costs.operating.base + costs.investment[2031]);
+    expect(byYear[2035]).toBe(costs.operating.base + costs.investment[2035]);
+    expect(byYear[2028]).toBe(costs.operating.base);
+    expect(byYear[2036]).toBe(costs.operating.base);
+  });
+
+  test('without the programme, the revenue stays for one year and then decreases by the trend', () => {
+    expect(revenueWithout(passRevenue.year)).toBe(passRevenue.value);
+    expect(revenueWithout(trend.from)).toBe(passRevenue.value);
+    expect(revenueWithout(trend.from + 1)).toBeCloseTo(passRevenue.value * (1 - trend.decline), 6);
+    expect(revenueWithout(2036) / 1_000_000).toBeCloseTo(246.3, 1);
+    expect(tenYears.worse.map((row) => row.revenueWithout)).toEqual(tenYears.base.map((row) => row.revenueWithout));
+  });
+
+  test('the deck gives the cost, its share of the compensation and the trend of the model', () => {
+    const total = Object.values(budget).reduce((sum, value) => sum + value, 0);
+    expect(Math.round(total * 10) / 10).toBe(numbers.programmeCost.value);
+    expect(Math.round(((total * 1_000_000) / compensation.value) * 10_000) / 100).toBe(numbers.compensationShare.value);
+    expect(trend.decline * 100).toBe(numbers.yearlyDecline.value);
   });
 
   test('the cumulative benefit ends at the net benefit of ten years', () => {

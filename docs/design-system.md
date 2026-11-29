@@ -112,15 +112,15 @@ The easing curves and the delay between two elements that enter a slide are toke
 
 ## The tests that keep the rules
 
-| Rule                                                                   | Test                               |
-| ---------------------------------------------------------------------- | ---------------------------------- |
-| Colour values only in `tokens.css`; sizes in `rem`                     | Stylelint (`npm run check:styles`) |
-| Four text sizes at most; text on the screen and apart; one source line | `tests/e2e/design.spec.ts`         |
-| Rules of the pictograms; space between the letters of the wordmark     | `tests/e2e/design.spec.ts`         |
-| Each letter comes from Montserrat, in English and in Czech             | `tests/e2e/fonts.spec.ts`          |
-| The card on slide 3 leans a few degrees and never turns over           | `tests/unit/tilt.test.ts`          |
-| The ring of the trams; passengers move one at a time                   | `tests/e2e/scene.spec.ts`          |
-| No transition with reduced motion; the pause button                    | `tests/e2e/controls.spec.ts`       |
-| Contrast, names, size of controls (WCAG 2.2 AA)                        | `tests/e2e/accessibility.spec.ts`  |
-| The picture of each slide                                              | `tests/e2e/visual.spec.ts`         |
-| Each number of the deck is in `numbers.ts`                             | `tests/unit/texts.test.ts`         |
+| Rule | Test |
+| --- | --- |
+| Colour values only in `tokens.css`; sizes in `rem` | Stylelint (`npm run check:styles`) |
+| Four text sizes at most; text on the screen and apart; one source line | `tests/e2e/design.spec.ts` |
+| Rules of the pictograms; space between the letters of the wordmark | `tests/e2e/design.spec.ts` |
+| Each letter comes from Montserrat, in English and in Czech | `tests/e2e/fonts.spec.ts`, `tests/unit/pdf.test.ts` |
+| The card on slide 3 leans a few degrees and never turns over | `tests/unit/tilt.test.ts` |
+| The ring of the trams; passengers move one at a time | `tests/e2e/scene.spec.ts` |
+| No transition with reduced motion; the pause button | `tests/e2e/controls.spec.ts` |
+| Contrast, names, size of controls (WCAG 2.2 AA) | `tests/e2e/accessibility.spec.ts` |
+| The picture of each slide | `tests/e2e/visual.spec.ts` |
+| Each number of the deck is in `numbers.ts` | `tests/unit/texts.test.ts` |

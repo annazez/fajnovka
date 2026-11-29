@@ -38,6 +38,8 @@ order: 15
 
 - DPO annual reports 2010–2025 (passengers carried, revenue, compensation, long-term passes sold).
 - DPO dashboard API: a snapshot of vehicle occupancy on 13 November 2026 at 16:38.
+- ŘSD: the national traffic census of 2010 and of 2025 (the counting sections on the territory of Ostrava; the comparison is the work of the authors).
+- City of Ostrava: Information about transport in Ostrava, [2010](https://www.ostrava.cz/cs/urad/magistrat/odbory-magistratu/odbor-dopravy/oddeleni-silnic-mostu-rozvoje-a-organizace-dopravy/informace-o-doprave/c-users-adamekri-desktop-doc-sbornak-informaca-sbornak-2010-rocenka2010.pdf) and [2025](https://plesna.ostrava.cz/cs/o-plesne/doprava/informace-o-doprave-v-ostrave-2025/Sbornikdopravaletak_20251.pdf) (passenger cars registered).
 - [MAPPA: Transport in Ostrava](https://experience.arcgis.com/experience/34a6b27c62464bcc8b03a1eae85c05c2/) (stops, residents within a walk of a stop, parking places).
 - [fajnOVA: results of the survey of satisfaction with life in Ostrava, 2023](https://fajnova.cz/wp-content/uploads/2023/11/Vysledky-dotaznikoveho-setreni-spokojenosti-s-zivotem-v-Ostrave_2023_fajnOVA.pdf), City of Ostrava.
 - [PwC: CEE Smart Cities Mobility Index](https://www.pwc.com/ee/en/publications/CEE_Smart_Cities_Mobility_Index.pdf) (2024).
@@ -46,4 +48,4 @@ order: 15
 - [DPO festival ticket and park and ride](https://www.colours.cz/practical/our-way-of-responsibility), Colours of Ostrava.
 - [Unused points (breakage)](https://www.leat.com/resources/insights/loyalty-program-breakage), Leat; [the cost of loyalty programmes](https://enable3.io/blog/cost-of-a-loyalty-program), Enable3; [win-back rates](https://opensend.com/post/win-back-campaign-success-rate-statistics), Opensend. These three are industry overviews, not research.
 
-**Models of the team:** the financial model (Finance Canvas), the register of assumptions and the Monte Carlo simulation are the work of the authors. The data behind the charts in this manual are in the repository of the project.
+**Models of the team:** the financial model (Finance Canvas), the register of assumptions and the Monte Carlo simulation are the work of the authors. The costs in this manual are those of the lean version of November 2026. The data behind the charts in this manual are in the repository of the project.

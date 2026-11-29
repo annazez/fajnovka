@@ -85,13 +85,7 @@ function figureText(caption: string, name: string, locale: Locale): string {
 /** The full manual of one language as one Markdown text. */
 export function manualText(locale: Locale, chapters: readonly ChapterText[]): string {
   const t = useDictionary(locale).manual;
-  const head = [
-    `# Fajnovka: ${plain(t.title)}`,
-    '',
-    `> ${plain(t.lead)}`,
-    '',
-    `${manual.authors.join(', ')} · ${manual.team} · ${manual.published}`,
-  ];
+  const head = [`# Fajnovka: ${plain(t.title)}`, '', `> ${plain(t.lead)}`, '', manual.authors.join(', ')];
   const parts = chapters.map(({ number, title, body }) => {
     const text = body
       .trim()

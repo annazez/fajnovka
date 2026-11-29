@@ -38,6 +38,8 @@ order: 15
 
 - Výroční zprávy DPO 2010–2025 (přepravení cestující, tržby, kompenzace, prodané dlouhodobé jízdenky).
 - API dashboardu DPO: snímek obsazenosti vozů 13. 11. 2026 v 16:38.
+- ŘSD: celostátní sčítání dopravy 2010 a 2025 (sčítací úseky na území Ostravy; srovnání je práce autorů).
+- Město Ostrava: Informace o dopravě v Ostravě, [2010](https://www.ostrava.cz/cs/urad/magistrat/odbory-magistratu/odbor-dopravy/oddeleni-silnic-mostu-rozvoje-a-organizace-dopravy/informace-o-doprave/c-users-adamekri-desktop-doc-sbornak-informaca-sbornak-2010-rocenka2010.pdf) a [2025](https://plesna.ostrava.cz/cs/o-plesne/doprava/informace-o-doprave-v-ostrave-2025/Sbornikdopravaletak_20251.pdf) (registrovaná osobní auta).
 - [MAPPA: Doprava v Ostravě](https://experience.arcgis.com/experience/34a6b27c62464bcc8b03a1eae85c05c2/) (zastávky, obyvatelé v docházkové vzdálenosti, parkovací místa).
 - [fajnOVA: výsledky dotazníkového šetření spokojenosti s životem v Ostravě, 2023](https://fajnova.cz/wp-content/uploads/2023/11/Vysledky-dotaznikoveho-setreni-spokojenosti-s-zivotem-v-Ostrave_2023_fajnOVA.pdf), Město Ostrava.
 - [PwC: CEE Smart Cities Mobility Index](https://www.pwc.com/ee/en/publications/CEE_Smart_Cities_Mobility_Index.pdf) (2024).
@@ -46,4 +48,4 @@ order: 15
 - [Festivalová jízdenka DPO a P+R](https://www.colours.cz/practical/our-way-of-responsibility), Colours of Ostrava.
 - [Nevyužité body (breakage)](https://www.leat.com/resources/insights/loyalty-program-breakage), Leat; [náklady věrnostních programů](https://enable3.io/blog/cost-of-a-loyalty-program), Enable3; [míra návratů](https://opensend.com/post/win-back-campaign-success-rate-statistics), Opensend. Tyto tři zdroje jsou oborové přehledy, ne výzkum.
 
-**Modely týmu:** finanční model (Finance Canvas), registr předpokladů a simulace Monte Carlo jsou práce autorů. Data ke grafům v tomto manuálu jsou v repozitáři projektu.
+**Modely týmu:** finanční model (Finance Canvas), registr předpokladů a simulace Monte Carlo jsou práce autorů. Náklady v tomto manuálu jsou náklady úsporné verze z listopadu 2026. Data ke grafům v tomto manuálu jsou v repozitáři projektu.

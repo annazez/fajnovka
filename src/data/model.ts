@@ -1,8 +1,9 @@
 /**
- * Data behind the charts of the manual.
+ * Data behind the charts of the manual and the chart of slide 6.
  * Sources: DPO annual reports 2010–2025 (history) and the financial model of the team
  * (Finance Canvas, sheet 8 "10-year plan"; Monte Carlo simulation; budget of year 1).
- * Everything except `passengersCarried` is a rough estimate.
+ * The costs are those of version 2 of the manual (November 2026): the programme runs as a function of DPO.
+ * Everything except `passengersCarried`, `passRevenue` and `compensation` is a rough estimate.
  */
 
 /** Passengers carried by DPO in a year, in thousands. Source: DPO annual reports. */
@@ -28,6 +29,9 @@ export const passengersCarried: readonly (readonly [year: number, thousands: num
 /** Revenue of DPO from long-term passes in the last annual report, in CZK. Source: DPO annual report 2025 (272 256 thousand). */
 export const passRevenue = { year: 2025, value: 272_300_000 } as const;
 
+/** The compensation that the city pays to DPO for a year, in CZK. Source: DPO annual report 2025. */
+export const compensation = { year: 2025, value: 2_087_000_000 } as const;
+
 export const scenarios = ['worse', 'base', 'better'] as const;
 export type Scenario = (typeof scenarios)[number];
 
@@ -50,71 +54,88 @@ export interface ModelYear {
   externalities: number;
 }
 
-type Row = readonly [number, number, number, number, number, number, number, number];
+/** year, extra passengers, extra revenue, KODIS, partners, external costs of cars */
+type Row = readonly [number, number, number, number, number, number];
+
+/**
+ * Without the programme, the revenue from long-term passes decreases by this share each year.
+ * It is the average decrease of the passengers carried from 2010 to 2025, as a round number.
+ * The first year with a decrease is the year after `from`.
+ */
+export const trend = { decline: 0.01, from: 2026 } as const;
+
+/** Revenue of DPO from long-term passes in a year without the programme, in CZK. */
+export const revenueWithout = (year: number): number =>
+  passRevenue.value * (1 - trend.decline) ** Math.max(0, year - trend.from);
+
+/**
+ * The cost of the programme, in CZK.
+ * operating: a year of operation without depreciation. The pessimistic scenario has a cost that is 10 % higher.
+ * investment: the connection of the ODIS data and the set-up in the first year, and two renewals of the connection.
+ */
+export const costs = {
+  operating: { worse: 7_238_000, base: 6_580_000, better: 6_580_000 },
+  investment: { 2027: 2_500_000, 2031: 1_000_000, 2035: 1_000_000 },
+} as const satisfies { operating: Record<Scenario, number>; investment: Record<number, number> };
+
+const investmentIn = (year: number): number => (costs.investment as Record<number, number>)[year] ?? 0;
 
 const rows: Record<Scenario, readonly Row[]> = {
   worse: [
-    [2027, 448, 269478989, 1075200, 15962000, 490000, 2420600, 1932000],
-    [2028, 954, 266730303, 2588520, 11462000, 1043000, 3458000, 4112400],
-    [2029, 1327, 264009654, 3841842, 11462000, 1481550, 3458000, 5673540],
-    [2030, 1623, 261316756, 4837866, 11462000, 1854318, 3458000, 6874509],
-    [2031, 1855, 258651325, 5622116, 13462000, 2171170, 3458000, 7781933],
-    [2032, 2036, 256013081, 6232595, 11462000, 2440494, 3458000, 8451183],
-    [2033, 2174, 253401748, 6700983, 11462000, 2669420, 3458000, 8928191],
-    [2034, 2278, 250817050, 7053646, 11462000, 2864007, 3458000, 9250980],
-    [2035, 2354, 248258716, 7312487, 13462000, 3029406, 3458000, 9450949],
-    [2036, 2407, 245726477, 7495674, 11462000, 3169995, 3458000, 9553960],
+    [2027, 448, 1075200, 490000, 2420600, 1932000],
+    [2028, 954, 2588520, 1043000, 3458000, 4112400],
+    [2029, 1327, 3841842, 1481550, 3458000, 5673540],
+    [2030, 1623, 4837866, 1854318, 3458000, 6874509],
+    [2031, 1855, 5622116, 2171170, 3458000, 7781933],
+    [2032, 2036, 6232595, 2440494, 3458000, 8451183],
+    [2033, 2174, 6700983, 2669420, 3458000, 8928191],
+    [2034, 2278, 7053646, 2864007, 3458000, 9250980],
+    [2035, 2354, 7312487, 3029406, 3458000, 9450949],
+    [2036, 2407, 7495674, 3169995, 3458000, 9553960],
   ],
   base: [
-    [2027, 922, 269478989, 2464350, 14920000, 980000, 2420600, 3627750],
-    [2028, 2002, 266730303, 5826562, 10420000, 2086000, 3458000, 7837688],
-    [2029, 2876, 264009654, 8775028, 10420000, 2963100, 3458000, 11232534],
-    [2030, 3620, 261316756, 11281224, 10420000, 3708635, 3458000, 14118154],
-    [2031, 4252, 258651325, 13411490, 12420000, 4342340, 3458000, 16570931],
-    [2032, 4789, 256013081, 15222217, 10420000, 4880989, 3458000, 18655791],
-    [2033, 5246, 253401748, 16761334, 10420000, 5338840, 3458000, 20427923],
-    [2034, 5634, 250817050, 18069584, 10420000, 5728014, 3458000, 21934234],
-    [2035, 5964, 248258716, 19181597, 12420000, 6058812, 3458000, 23214599],
-    [2036, 6244, 245726477, 20126807, 10420000, 6339990, 3458000, 24302909],
+    [2027, 922, 2464350, 980000, 2420600, 3627750],
+    [2028, 2002, 5826562, 2086000, 3458000, 7837688],
+    [2029, 2876, 8775028, 2963100, 3458000, 11232534],
+    [2030, 3620, 11281224, 3708635, 3458000, 14118154],
+    [2031, 4252, 13411490, 4342340, 3458000, 16570931],
+    [2032, 4789, 15222217, 4880989, 3458000, 18655791],
+    [2033, 5246, 16761334, 5338840, 3458000, 20427923],
+    [2034, 5634, 18069584, 5728014, 3458000, 21934234],
+    [2035, 5964, 19181597, 6058812, 3458000, 23214599],
+    [2036, 6244, 20126807, 6339990, 3458000, 24302909],
   ],
   better: [
-    [2027, 1488, 269478989, 4075400, 14920000, 1715000, 2420600, 5722500],
-    [2028, 3243, 266730303, 9595245, 10420000, 3650500, 3458000, 12412275],
-    [2029, 4673, 264009654, 14419608, 10420000, 5185425, 3458000, 17829934],
-    [2030, 5889, 261316756, 18520317, 10420000, 6490111, 3458000, 22434944],
-    [2031, 6922, 258651325, 22005919, 12420000, 7599095, 3458000, 26349202],
-    [2032, 7800, 256013081, 24968682, 10420000, 8541730, 3458000, 29676322],
-    [2033, 8547, 253401748, 27487029, 10420000, 9342971, 3458000, 32504374],
-    [2034, 9181, 250817050, 29627625, 10420000, 10024025, 3458000, 34908218],
-    [2035, 9721, 248258716, 31447131, 12420000, 10602921, 3458000, 36951485],
-    [2036, 10179, 245726477, 32993712, 10420000, 11094983, 3458000, 38688262],
+    [2027, 1488, 4075400, 1715000, 2420600, 5722500],
+    [2028, 3243, 9595245, 3650500, 3458000, 12412275],
+    [2029, 4673, 14419608, 5185425, 3458000, 17829934],
+    [2030, 5889, 18520317, 6490111, 3458000, 22434944],
+    [2031, 6922, 22005919, 7599095, 3458000, 26349202],
+    [2032, 7800, 24968682, 8541730, 3458000, 29676322],
+    [2033, 8547, 27487029, 9342971, 3458000, 32504374],
+    [2034, 9181, 29627625, 10024025, 3458000, 34908218],
+    [2035, 9721, 31447131, 10602921, 3458000, 36951485],
+    [2036, 10179, 32993712, 11094983, 3458000, 38688262],
   ],
 };
 
-const toYear = ([
-  year,
-  extraPassengers,
-  revenueWithout,
-  extraRevenue,
-  cost,
-  kodis,
-  partners,
-  externalities,
-]: Row): ModelYear => ({
-  year,
-  extraPassengers,
-  revenueWithout,
-  extraRevenue,
-  cost,
-  kodis,
-  partners,
-  externalities,
-});
+const toYear =
+  (scenario: Scenario) =>
+  ([year, extraPassengers, extraRevenue, kodis, partners, externalities]: Row): ModelYear => ({
+    year,
+    extraPassengers,
+    revenueWithout: revenueWithout(year),
+    extraRevenue,
+    cost: costs.operating[scenario] + investmentIn(year),
+    kodis,
+    partners,
+    externalities,
+  });
 
 export const tenYears: Record<Scenario, readonly ModelYear[]> = {
-  worse: rows.worse.map(toYear),
-  base: rows.base.map(toYear),
-  better: rows.better.map(toYear),
+  worse: rows.worse.map(toYear('worse')),
+  base: rows.base.map(toYear('base')),
+  better: rows.better.map(toYear('better')),
 };
 
 /** A range of an estimate: 10th percentile, median, 90th percentile. */
@@ -131,10 +152,13 @@ export const yearlyEffect = {
   returned: { low: 360, mid: 540, high: 790 },
 } as const satisfies Record<string, Range>;
 
-/** Budget of the programme by purpose, CZK million a year. */
+/**
+ * Budget of the programme by purpose, CZK million a year.
+ * The shared costs have CZK 0.60 million of depreciation, so a year of operation costs CZK 6.58 million.
+ */
 export const budget = {
-  shared: 7.12,
   acquisition: 3.01,
+  shared: 2.73,
   loyalty: 1.27,
   winBack: 0.17,
 } as const;

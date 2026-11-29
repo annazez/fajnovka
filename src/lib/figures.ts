@@ -320,8 +320,8 @@ function budgetByPurpose(locale: Locale): Figure {
     shown: `${formatNumber(value, locale)} · ${format(Math.round((value / total) * 100), 'percent', locale)}`,
   });
   return ranked(dictionary.manual.chart, [
-    item(dictionary.manual.chart.budget.shared, budget.shared),
     item(names.acquire, budget.acquisition),
+    item(dictionary.manual.chart.budget.shared, budget.shared),
     item(names.keep, budget.loyalty),
     item(names.return, budget.winBack),
   ]);
@@ -495,8 +495,8 @@ function payback(locale: Locale): Figure {
   return byScenario(
     locale,
     320,
-    [-80, 120],
-    [-50, 0, 50, 100],
+    [-50, 160],
+    [-50, 0, 50, 100, 150],
     t.units.mczk,
     cumulativeBenefit,
     (value) => (Math.round(value) === 0 ? '0' : signed(Math.round(value), locale)),
@@ -529,7 +529,7 @@ export function regionBenefit(scenario: Scenario): {
 function region(locale: Locale): Figure {
   const t = useDictionary(locale).manual.chart;
   const left = 240;
-  const x = linear([-80, 270], [left, 610]);
+  const x = linear([-40, 270], [left, 610]);
   const pitch = 22;
   const group = 130;
   const show = (value: number): string => signed(Math.round(value), locale);
