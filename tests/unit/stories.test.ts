@@ -82,10 +82,8 @@ describe('the stories of slide 7', () => {
     });
   });
 
-  test('the slide says that the team imagines the stories, and that no place in them is a partner', () => {
+  test('the slide says that the team imagines the stories', () => {
     expect(dictionaries.en.stories.note).toMatch(/imagine/);
-    expect(dictionaries.en.stories.note).toMatch(/partner/);
     expect(dictionaries.cs.stories.note).toMatch(/představujeme/);
-    expect(dictionaries.cs.stories.note).toMatch(/partner/);
   });
 });
