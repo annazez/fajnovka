@@ -62,7 +62,7 @@ The audit for search engines does not count, because the site asks search engine
 
 ## Reference pictures
 
-`tests/e2e/visual.spec.ts` compares each slide with a reference picture. The comparison runs only in CI, because each machine draws letters a little differently.
+`tests/e2e/visual.spec.ts` compares each slide with a reference picture. The comparison runs only in CI, because each machine draws letters a little differently. The comparison accepts a small number of different pixels, so the workflow draws each picture again, not only the pictures that fail.
 
 After a change of the design, draw the pictures again.
 

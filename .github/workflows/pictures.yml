@@ -31,8 +31,10 @@ jobs:
       - name: Install the browser
         run: pnpm exec playwright install --with-deps chromium
       - run: pnpm run build:test
+      # The job draws each picture again, not only the pictures that fail the comparison. A small change, as a new
+      # word in the source line, can stay under the tolerance of the comparison. Then its old picture stays.
       - name: Draw each slide
-        run: pnpm exec playwright test tests/e2e/visual.spec.ts --update-snapshots
+        run: pnpm exec playwright test tests/e2e/visual.spec.ts --update-snapshots=all
       - name: Put the pictures that changed on a branch
         run: |
           if [ -z "$(git status --porcelain -- tests/e2e/__snapshots__)" ]; then
