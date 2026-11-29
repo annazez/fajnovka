@@ -159,7 +159,8 @@ test.describe('numbers', () => {
     await expect(active(page).locator('.t-hero').first()).toHaveText('+38\u00a0%');
     await expect(active(page).locator('.t-hero').nth(1)).toHaveText('−14\u00a0%');
     await page.keyboard.press('6');
-    await expect(active(page).locator('.t-hero').nth(1)).toHaveText('7,2\u00a0mil.\u00a0Kč');
+    await expect(active(page).locator('.t-hero').first()).toHaveText('+20\u00a0mil.\u00a0Kč');
+    await expect(active(page).locator('.t-hero').nth(2)).toHaveText('7,2\u00a0mil.\u00a0Kč');
     await expect(active(page).locator('.business__facts .t-body').last()).toHaveText(/^0,34\u00a0% toho/);
   });
 });
