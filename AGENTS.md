@@ -67,7 +67,7 @@ The site also gives its content to programs: `llms.txt`, the manual as Markdown,
 3. A chart is an image with the address `figure:<name>`: `![Caption.](figure:payback)`. The charts are in `src/lib/figures.ts`, and their data is in `src/data/model.ts` and `src/data/numbers.ts`.
 4. A chart uses one ink colour and direct labels. It has no legend box. The accent colour fills a stop or a wash only.
 5. Do not type arrows, subscripts or comparison signs. The font does not have them. Write the words.
-6. After each change of the manual, run `npm run manual:pdf`. Commit the two PDF files and `src/data/manual-pdf.json` with your change. A test fails if the PDF is older than the page.
+6. After each change of the manual, run `pnpm run manual:pdf`. Commit the two PDF files and `src/data/manual-pdf.json` with your change. A test fails if the PDF is older than the page.
 
 ## Work rules
 
@@ -77,15 +77,15 @@ The site also gives its content to programs: `llms.txt`, the manual as Markdown,
 4. Use only packages with a licence that `scripts/licences.ts` accepts.
 5. Give each GitHub action a full commit hash. Give each job only the permissions that it needs.
 6. After a change of the design, draw the reference pictures again with the workflow "Update the pictures".
-7. After a change of a slide, run `npm run deck:pdf`. Commit the two PDF files and `src/data/deck-pdf.json` with your change. A test fails if the PDF is older than the deck.
+7. After a change of a slide, run `pnpm run deck:pdf`. Commit the two PDF files and `src/data/deck-pdf.json` with your change. A test fails if the PDF is older than the deck.
 
 ## Checks before you finish
 
-- `npm run check`, `npm run build` and `npm run test:unit` are successful.
+- `pnpm run check`, `pnpm run build` and `pnpm run test:unit` are successful.
 - Each slide is correct at 1920 × 1080 and on a phone of 390 × 844, in English and in Czech. Look at a screenshot, not only at the code.
 - Each page of the print form is correct. Look at the PDF.
-- `npm run build:test` and then `npm run test:e2e` are successful in all three browser engines.
-- `npm run test:lighthouse` is successful after a change of a page, a style or a script.
+- `pnpm run build:test` and then `pnpm run test:e2e` are successful in all three browser engines.
+- `pnpm run test:lighthouse` is successful after a change of a page, a style or a script.
 - The browser console shows no errors.
 - Commit messages follow Conventional Commits.
 
