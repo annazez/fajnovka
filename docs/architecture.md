@@ -96,7 +96,7 @@ Each page gives the data of the Open Graph protocol: the title, the description,
 
 `api/occupancy.ts` is a Worker of Cloudflare. It asks the public dashboard of DPO for the list of vehicles and keeps only four sums. It has no parameters. It reads only the host from the request.
 
-The Worker runs only for `/api/occupancy`. Cloudflare serves each other file of the site without it. A placement hint in `wrangler.json` keeps the Worker in one data centre near Frankfurt, in the European Union. That data centre keeps each answer for one minute, for each query, so the dashboard of DPO gets one request in a minute at most. If the dashboard does not answer, the Worker gives the stored reading from `src/data/occupancy.ts`.
+The Worker runs only for `/api/occupancy` and for an address with no file, which gets 404. Cloudflare serves each file of the site without it. A placement hint in `wrangler.json` keeps the Worker in one data centre near Frankfurt, in the European Union. That data centre keeps each answer for one minute, for each query, so the dashboard of DPO gets one request in a minute at most. If the dashboard does not answer, the Worker gives the stored reading from `src/data/occupancy.ts`.
 
 ## Security and privacy
 
@@ -108,7 +108,7 @@ The Worker runs only for `/api/occupancy`. Cloudflare serves each other file of 
 
 A static host cannot make a header with hashes for each page, so the policy is in the page.
 
-The settings of the zone `annazez.eu` at Cloudflare are not in the repository. The zone always uses HTTPS, with TLS 1.2 at least. Browsers send no network error reports (NEL) to Cloudflare. Cloudflare adds no script to a page: Web Analytics, Bot Fight Mode and Zaraz are off.
+The settings of the zone `annazez.eu` at Cloudflare are not in the repository. The zone always uses HTTPS, with TLS 1.2 at least. Browsers send no network error reports (NEL) to Cloudflare. Cloudflare adds no script to a page: Web Analytics, Bot Fight Mode and Zaraz are off. A browser keeps a file only as long as its own header permits (Browser Cache TTL: respect existing headers). The build of Cloudflare sets `WRANGLER_SEND_METRICS=false`.
 
 ## Build and deploy
 

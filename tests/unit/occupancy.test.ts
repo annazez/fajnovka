@@ -125,6 +125,17 @@ describe('GET /api/occupancy', () => {
     expect(request.signal).toBeInstanceOf(AbortSignal);
   });
 
+  test.each(['/_headers', '/no-page/', '/api/occupancy/'])(
+    '%s has no file and gets 404 without a request to the feed',
+    async (path) => {
+      const { feed } = worker(good);
+      const response = await occupancy.fetch(new Request(`https://fajnovka.annazez.eu${path}`));
+      expect(response.status).toBe(404);
+      expect(response.headers.get('content-type')).toContain('text/plain');
+      expect(feed).not.toHaveBeenCalled();
+    },
+  );
+
   test('in the minute, each request gets the stored answer, also with a query', async () => {
     const { feed, call } = worker(good);
     const first = await call();

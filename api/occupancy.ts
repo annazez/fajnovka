@@ -2,7 +2,8 @@
  * Worker of Cloudflare: one reading of how full the vehicles of DPO are.
  *
  * GET /api/occupancy gives a small JSON object (see `Occupancy`). It has no parameters.
- * The Worker runs only for this address (see wrangler.json). Cloudflare serves the other files of the site without it.
+ * Cloudflare serves the files of the site without the Worker (see wrangler.json). It calls the Worker for this address,
+ * and for an address with no file. Such an address gets 404.
  * The Worker asks the public dashboard of DPO for its vehicle list and keeps only four sums.
  * It keeps each answer for one minute, and it runs in one place near Frankfurt. So the dashboard gets one request a minute at most.
  * If the dashboard does not answer, the Worker gives the stored snapshot, marked `live: false`.
@@ -18,6 +19,8 @@ const QUERY = {
   host: null,
 };
 const TIMEOUT = 5000;
+/** The one address of the Worker. */
+const PATH = '/api/occupancy';
 /** How long Cloudflare keeps an answer, in seconds. */
 const KEEP = 60;
 
@@ -34,9 +37,16 @@ async function read(): Promise<Occupancy> {
 
 export default {
   async fetch(request: Request): Promise<Response> {
-    // The Worker reads only the host from the request. Each query and each method gets the same stored answer,
-    // so a request with a new query cannot get past the store to the dashboard.
-    const key = new URL('/api/occupancy', request.url).href;
+    const address = new URL(request.url);
+    if (address.pathname !== PATH) {
+      return new Response('Not found.', {
+        status: 404,
+        headers: { 'content-type': 'text/plain; charset=utf-8', 'x-content-type-options': 'nosniff' },
+      });
+    }
+    // The Worker reads only the host and the path from the request. Each query and each method gets the same stored
+    // answer, so a request with a new query cannot get past the store to the dashboard.
+    const key = new URL(PATH, address).href;
     const store = await caches.open('occupancy');
     const stored = await store.match(key);
     if (stored) return stored;
