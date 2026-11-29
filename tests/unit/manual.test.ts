@@ -64,13 +64,20 @@ describe('chapters of the manual', () => {
 describe('numbers of the deck in the manual', () => {
   type Shared = readonly (readonly [keyof typeof numbers, Format])[];
   const shared: Shared = [
+    ['costReturn', 'czk'],
+    ['costKeep', 'czk'],
+    ['costAcquire', 'czk'],
+  ];
+  /**
+   * The deck already shows these numbers of version 2 of the manual (the lean cost and the traffic census).
+   * The text of the manual gets version 2 in the next change. These numbers then move to the list above:
+   * the second test fails when the manual gives one of them, so this list cannot stay by mistake.
+   */
+  const waiting: Shared = [
     ['carTrafficGrowth', 'percent'],
     ['ridersLost', 'percent'],
     ['programmeCost', 'mczk'],
     ['compensationShare', 'percent'],
-    ['costReturn', 'czk'],
-    ['costKeep', 'czk'],
-    ['costAcquire', 'czk'],
   ];
   const plain = (value: string): string => value.replaceAll('\u00a0', ' ');
   const shown = (list: Shared, locale: Locale) =>
@@ -82,6 +89,14 @@ describe('numbers of the deck in the manual', () => {
       .filter(([, value]) => !source.includes(value))
       .map(([key, value]) => `${key}: ${value}`);
     expect(missing).toEqual([]);
+  });
+
+  test.each(locales)('%s: a number that waits for version 2 of the manual is not in the manual', (locale) => {
+    const source = plain(text(locale));
+    const arrived = shown(waiting, locale)
+      .filter(([, value]) => source.includes(value))
+      .map(([key, value]) => `${key}: ${value}`);
+    expect(arrived, 'Move these numbers to the list "shared".').toEqual([]);
   });
 
   test.each(locales)('%s: the manual gives the share of the capacity of the stored reading', (locale) => {
