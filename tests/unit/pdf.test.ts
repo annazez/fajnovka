@@ -54,4 +54,27 @@ describe.each(locales)('PDF of the manual (%s)', (locale) => {
     expect(printed).toContain(expected.join(''));
     await task.destroy();
   });
+
+  test('each letter comes from the font of the project', async () => {
+    // The first PDF had Czech letters in a font of the system. The text of the PDF cannot show this fault.
+    const data = new Uint8Array(readFileSync(join(process.cwd(), 'public', manualPdf(locale))));
+    const task = getDocument({ data, useSystemFonts: true, fontExtraProperties: true });
+    const document = await task.promise;
+    const fonts = new Set<string>();
+    for (let number = 1; number <= document.numPages; number += 1) {
+      const page = await document.getPage(number);
+      // The operator list loads the fonts of the page.
+      await page.getOperatorList();
+      const { items } = await page.getTextContent();
+      for (const item of items) {
+        if (!('fontName' in item) || item.str.trim() === '') continue;
+        const font = page.commonObjs.get(item.fontName) as { name?: string } | undefined;
+        fonts.add(font?.name ?? `no name for ${item.fontName}`);
+      }
+    }
+    await task.destroy();
+
+    expect(fonts.size).toBeGreaterThan(0);
+    expect([...fonts].filter((name) => !name.includes('Montserrat'))).toEqual([]);
+  });
 });
