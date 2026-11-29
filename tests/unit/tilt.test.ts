@@ -7,13 +7,12 @@ const centre = { x: 300, y: 325 };
 
 describe('tilt of the card', () => {
   test('a pointer in the centre of the box gives no lean', () => {
-    expect(tilt(centre, box)).toEqual({ x: 0, y: 0, shine: 50 });
+    expect(tilt(centre, box)).toEqual({ x: 0, y: 0 });
   });
 
   test('the card leans towards the pointer', () => {
     const right = tilt({ x: 400, y: centre.y }, box);
     expect(right.y).toBe(TILT_LIMIT.y / 2);
-    expect(right.shine).toBe(65);
     expect(right.x).toBe(0);
 
     // A pointer above the centre turns the top edge away from the viewer.
@@ -30,16 +29,14 @@ describe('tilt of the card', () => {
       const lean = tilt(pointer, box);
       expect(Math.abs(lean.x)).toBe(TILT_LIMIT.x);
       expect(Math.abs(lean.y)).toBe(TILT_LIMIT.y);
-      expect(lean.shine).toBeGreaterThanOrEqual(20);
-      expect(lean.shine).toBeLessThanOrEqual(80);
     }
   });
 
   test('a box that is not a real area, or a position that is not a number, gives no lean', () => {
     // The first version divided by the width of the turned card: a card on its edge has no width.
-    expect(tilt(centre, { ...box, width: 0, height: 0 })).toEqual({ x: 0, y: 0, shine: 50 });
-    expect(tilt(centre, { ...box, width: -400, height: Infinity })).toEqual({ x: 0, y: 0, shine: 50 });
-    expect(tilt({ x: Number.NaN, y: Number.NaN }, box)).toEqual({ x: 0, y: 0, shine: 50 });
-    expect(tilt(centre, { ...box, left: Number.NaN, top: Infinity })).toEqual({ x: 0, y: 0, shine: 50 });
+    expect(tilt(centre, { ...box, width: 0, height: 0 })).toEqual({ x: 0, y: 0 });
+    expect(tilt(centre, { ...box, width: -400, height: Infinity })).toEqual({ x: 0, y: 0 });
+    expect(tilt({ x: Number.NaN, y: Number.NaN }, box)).toEqual({ x: 0, y: 0 });
+    expect(tilt(centre, { ...box, left: Number.NaN, top: Infinity })).toEqual({ x: 0, y: 0 });
   });
 });

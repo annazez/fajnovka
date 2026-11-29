@@ -3,6 +3,7 @@
  * The pointer is measured against a box that does not turn. The first version measured the card itself:
  * a card that turns gets narrower on the screen, the same pointer then counts as further away, and the card turned over.
  * The angles have a limit, so no position of the pointer can turn the card over.
+ * The light on the card does not move: it is a part of the card, and it turns with the card.
  */
 
 /** The largest lean in degrees: `x` is the turn around the horizontal axis, `y` around the vertical axis. */
@@ -13,8 +14,6 @@ export interface Tilt {
   x: number;
   /** Turn around the vertical axis, in degrees. */
   y: number;
-  /** Where the light falls on the card, in per cent of its width. */
-  shine: number;
 }
 
 interface Point {
@@ -42,5 +41,5 @@ export function tilt(pointer: Point, box: Box): Tilt {
   const across = share(pointer.x, box.left, box.width);
   const down = share(pointer.y, box.top, box.height);
   // `+ 0` makes a negative zero a plain zero.
-  return { x: -down * TILT_LIMIT.x + 0, y: across * TILT_LIMIT.y + 0, shine: 50 + across * 30 };
+  return { x: -down * TILT_LIMIT.x + 0, y: across * TILT_LIMIT.y + 0 };
 }
