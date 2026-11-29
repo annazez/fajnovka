@@ -9,8 +9,8 @@
   --navy: #003c69; /* Ostrava dark blue, RGB 0 60 105 */
   --white: #fff;
 
-  /* Type: Montserrat replaces Gotham. The second family holds the Latin Extended subset (Czech letters). */
-  --font: var(--font-montserrat), var(--font-montserrat-ext), system-ui, sans-serif;
+  /* Type: Montserrat replaces Gotham. The family has two files: basic Latin, and Latin Extended (Czech letters). */
+  --font: var(--font-montserrat), system-ui, sans-serif;
 
   /* Motion */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);

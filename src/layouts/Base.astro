@@ -5,7 +5,7 @@
  * data: what the page is, in the words of schema.org (JSON-LD), for search engines and AI agents.
  * markdown: the address of the same content as Markdown, if the page has one.
  */
-import { Font } from 'astro:assets';
+import { Font, fontData } from 'astro:assets';
 
 import { defaultLocale, localePath, locales, type Locale } from '../i18n/locales.ts';
 
@@ -20,6 +20,10 @@ interface Props {
 
 const { locale, title, description, path, data, markdown } = Astro.props;
 const address = (target: Locale): string => new URL(localePath(target, path), Astro.site).href;
+// The font has two files: basic Latin, and Latin Extended with the Czech letters. A page loads the first file at once.
+// A Czech page needs the second file for its first words, an English page only for a Czech name on a later slide.
+const files = (fontData['--font-montserrat'] ?? []).map(({ src }) => src[0]?.url ?? '');
+const preloads = files.slice(0, locale === 'cs' ? 2 : 1).filter(Boolean);
 // The data is text in a script element. `<` as an escape keeps a text of the site from ending that element.
 const structuredData = JSON.stringify(data).replaceAll('<', '\\u003c');
 ---
@@ -43,8 +47,10 @@ const structuredData = JSON.stringify(data).replaceAll('<', '\\u003c');
     <link rel="ard" href="/.well-known/ard.json" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script type="application/ld+json" is:inline set:html={structuredData} />
-    <Font cssVariable="--font-montserrat" preload />
-    <Font cssVariable="--font-montserrat-ext" preload={locale === 'cs'} />
+    <Font cssVariable="--font-montserrat" />
+    {preloads.map((url) => (
+      <link rel="preload" href={url} as="font" type="font/woff2" crossorigin />
+    ))}
     <slot name="head" />
   </head>
 
