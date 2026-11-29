@@ -1,17 +1,7 @@
 /** Shared helpers of the end-to-end tests. */
 import { expect, type Locator, type Page, type TestInfo } from '@playwright/test';
 
-export const SLIDES = [
-  'title',
-  'paradox',
-  'leak',
-  'product',
-  'journey',
-  'evidence',
-  'spread',
-  'economics',
-  'ask',
-] as const;
+export const SLIDES = ['title', 'problem', 'product', 'evidence', 'trust', 'business', 'stories', 'ask'] as const;
 export const LOCALES = ['en', 'cs'] as const;
 export type Locale = (typeof LOCALES)[number];
 

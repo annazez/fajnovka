@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { active, deck, expectSlide, home, isPhone, openDeck } from './support.ts';
+import { SLIDES, active, deck, expectSlide, home, isPhone, openDeck } from './support.ts';
 
 test.describe('motion switch', () => {
   test('the button and the key P pause and resume the animations', async ({ page }, info) => {
@@ -115,7 +115,7 @@ test.describe('speaker notes', () => {
 
     // The timer starts when the speaker leaves the first slide.
     await page.keyboard.press('ArrowRight');
-    await expect(panel.locator('[data-notes-text]')).toHaveText(/258,764 people live within a 5-minute walk/);
+    await expect(panel.locator('[data-notes-text]')).toHaveText(/car traffic has grown by 38%/);
     await expect(panel.locator('[data-notes-time]')).toHaveText('0:01', { timeout: 4000 });
 
     await page.keyboard.press('r');
@@ -130,7 +130,7 @@ test.describe('speaker notes', () => {
     const notes = await page
       .locator('[data-slide]')
       .evaluateAll((slides) => slides.map((slide) => slide.getAttribute('data-notes') ?? ''));
-    expect(notes).toHaveLength(9);
+    expect(notes).toHaveLength(SLIDES.length);
     for (const text of notes) expect(text.length).toBeGreaterThan(40);
     // A calm speaker says about 140 words in a minute.
     const words = notes.join(' ').split(/\s+/).length;
@@ -143,60 +143,23 @@ test.describe('numbers', () => {
     await openDeck(page, { motion: true });
     await page.keyboard.press('2');
     const number = active(page).locator('[data-count]').first();
-    await expect(number).not.toHaveText('258,764', { timeout: 1000 });
-    await expect(number).toHaveText('258,764', { timeout: 6000 });
+    await expect(number).not.toHaveText('38', { timeout: 1000 });
+    await expect(number).toHaveText('38', { timeout: 6000 });
   });
 
   test('with reduced motion a number shows its value at once', async ({ page }) => {
     await openDeck(page);
     await page.keyboard.press('2');
-    await expect(active(page).locator('[data-count]').first()).toHaveText('258,764', { timeout: 300 });
+    await expect(active(page).locator('[data-count]').first()).toHaveText('38', { timeout: 300 });
   });
 
   test('numbers use the format of the language', async ({ page }) => {
     await openDeck(page, { locale: 'cs', slide: 2 });
-    await expect(active(page).locator('.t-hero').first()).toHaveText('258\u00a0764');
-    await expect(active(page).locator('.t-hero').nth(1)).toHaveText('12\u00a0%');
-    await page.keyboard.press('8');
-    await expect(active(page).locator('.t-hero').first()).toHaveText('0,55\u00a0%');
-    await expect(active(page).locator('dd strong').last()).toHaveText('2\u00a0220\u00a0Kč');
-  });
-});
-
-test.describe('scenarios on the economics slide', () => {
-  const figure = '[data-scenario]';
-
-  test('the scenarios change by themselves until the first click', async ({ page }, info) => {
-    await openDeck(page, { slide: 8, motion: true });
-    await expect(page.locator(figure)).toHaveAttribute('data-scenario', 'base');
-    await expect(page.locator(figure).locator('[data-year]:visible')).toHaveText('2034');
-
-    await expect(page.locator(figure)).toHaveAttribute('data-scenario', 'better', { timeout: 6000 });
-    await expect(page.locator(figure).locator('[data-year]:visible')).toHaveText('2030');
-    await expect(page.locator(figure)).toHaveAttribute('data-scenario', 'worse', { timeout: 4000 });
-    await expect(page.locator(figure).locator('[data-year]:visible')).toHaveText('2036+');
-
-    const choose = page.locator('[data-choose="better"]');
-    if (isPhone(info)) await choose.tap();
-    else await choose.click();
-    await expect(choose).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('[data-choose][aria-pressed="true"]')).toHaveCount(1);
-    await page.waitForTimeout(3600);
-    await expect(page.locator(figure)).toHaveAttribute('data-scenario', 'better');
-  });
-
-  test('the scenarios do not change while motion is paused', async ({ page }) => {
-    await openDeck(page, { slide: 8, motion: false });
-    await page.waitForTimeout(5200);
-    await expect(page.locator(figure)).toHaveAttribute('data-scenario', 'base');
-  });
-
-  test('the arrow keys leave the slide even when a scenario button has focus', async ({ page }, info) => {
-    test.skip(isPhone(info), 'A phone has no keyboard.');
-    await openDeck(page, { slide: 8 });
-    await page.locator('[data-choose="worse"]').focus();
-    await page.keyboard.press('ArrowRight');
-    await expectSlide(page, 9);
+    await expect(active(page).locator('.t-hero').first()).toHaveText('+38\u00a0%');
+    await expect(active(page).locator('.t-hero').nth(1)).toHaveText('−14\u00a0%');
+    await page.keyboard.press('6');
+    await expect(active(page).locator('.t-hero').nth(1)).toHaveText('7,2\u00a0mil.\u00a0Kč');
+    await expect(active(page).locator('.business__facts .t-body').last()).toHaveText(/^0,34\u00a0% toho/);
   });
 });
 

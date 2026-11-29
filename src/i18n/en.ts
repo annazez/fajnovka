@@ -31,43 +31,30 @@ export const en = {
     slogan: 'Ride well. Live Ostrava.',
     notes: 'Good afternoon. We are the Fajnovka team. Fajnovka is a loyalty programme for public transport in Ostrava.',
   },
-  paradox: {
-    title: lines('The stop is near.', 'The seats are free.', 'Still, the car wins.'),
-    residents: 'people live within a {walkMinutes}-minute walk of a stop',
-    occupancy: 'of capacity used in rush hour',
-    source: 'MAPPA · DPO API',
+  problem: {
+    title: lines('The stop is near.', 'Still, the car wins.'),
+    cars: 'car traffic since {reportFrom:year}',
+    riders: 'public transport riders since {reportFrom:year}',
+    trend:
+      'If this continues, DPO loses another {ridersLostNext:percent} of riders in {trendYears} years: about {fareLoss:mczk} a year in fares.',
+    source:
+      'ŘSD traffic census {reportFrom:year} and {reportTo:year} · DPO annual reports {reportFrom:year}–{reportTo:year} · estimate in prices of {reportTo:year}',
     notes:
-      'Ostrava has good public transport. {residentsNearStop} people live within a {walkMinutes}-minute walk of a stop. In the Friday rush hour, only {peakOccupancy:percent} of the capacity was in use. The stop is near, the seats are free, and still, the car wins.',
-  },
-  leak: {
-    title: lines('Each year, about {yearlyDecline:percent} of riders leave.', 'Small steps, big changes.'),
-    caption: 'holders of a long-term pass leave each year',
-    source: 'DPO annual reports {reportFrom:year}–{reportTo:year} · estimate from DPO ticket sales',
-    notes:
-      'Since {reportFrom:year}, public transport in Ostrava has lost about {yearlyDecline:percent} of its riders each year. We estimate that about {nonRenewals} holders of a long-term pass do not renew it each year. To stop this, small steps are enough.',
+      'Ostrava has good public transport, and the stop is near. Still, the car wins. Since {reportFrom:year}, car traffic has grown by {carTrafficGrowth:percent}, and public transport has lost {ridersLost:percent} of its riders. If this continues, DPO loses another {ridersLostNext:percent} of riders in {trendYears} years. That is about {fareLoss:mczk} a year in fares.',
   },
   product: {
-    title: lines('A city loyalty programme', 'on the card you already have.'),
+    title: lines('Fajnovka is the answer.'),
     points: {
-      levels: 'Levels for your years with a pass',
-      rewards: 'Rewards for fajnpoints',
-      discounts: 'Experiences and events at a discount',
-      resume: 'After a break, you continue where you stopped',
+      card: 'ODISka with a new design',
+      loyalty: 'Loyalty programme',
+      points: 'Fajnpoints for using public transport',
+      app: 'Experiences and events with Fajnappka',
     },
-    card: { points: 'fajnpoints', level: 'Diamond level' },
     notes:
-      'Fajnovka is a city loyalty programme on the ODISka card that people already have. You get a higher level for each year with a pass. You collect fajnpoints and exchange them for rewards: experiences and events in the city at a discount. After a break, you continue where you stopped.',
-  },
-  journey: {
-    title: lines('A perk brings you in.', 'Progress keeps you.', 'Pride ties you to the city.'),
-    jakub: ['Moves to Ostrava', 'Trial month', 'ZOO at half price', 'Annual pass'],
-    pavla: ['{pavlaYears} years with a pass', 'Diamond level', 'Changes her job', 'Pauses the pass, keeps the level'],
-    end: 'Keep riding',
-    notes:
-      'Jakub moves to Ostrava. He gets a trial month, then the zoo at half price, and he buys an annual pass. Pavla has had a pass for {pavlaYears} years and has the Diamond level. When she changes her job, she pauses her pass and keeps her level. They both keep riding.',
+      'Fajnovka is the answer. It gives the ODISka card a new design and makes it a loyalty programme. You collect fajnpoints for using public transport. In the Fajnappka application, you exchange them for experiences and events in the city.',
   },
   evidence: {
-    title: lines('The principles are proven.', 'The pilot in Ostrava will test them.'),
+    title: lines('Why Fajnovka makes sense.'),
     items: {
       donors: {
         lead: 'Blood donors',
@@ -81,65 +68,70 @@ export const en = {
       },
       loyalty: {
         lead: '{loyaltyYears} years of loyalty programmes',
-        text: 'show a small but positive effect.',
+        text: 'show a positive effect. Banks and supermarkets rely on them.',
         source: 'Belli et al. 2022',
-      },
-      odiska: {
-        lead: 'The ODISka card',
-        text: 'already cut the entry price of castles in the region by up to half.',
-        source: 'S ODISkou na hrad, KODIS',
       },
     },
     notes:
-      'These principles work. Blood donors give more often when the next medal is near. In Copenhagen and Stuttgart, a free ticket worked for people who had just moved. {loyaltyYears} years of loyalty programmes show a small but positive effect. The pilot in Ostrava will test them.',
+      'Why does Fajnovka make sense? Blood donors give more often when the next medal is near. In Copenhagen and Stuttgart, a free ticket worked for people who had just moved. And {loyaltyYears} years of loyalty programmes show a positive effect. Banks and supermarkets rely on them.',
   },
-  spread: {
-    title: lines('Fajnovka reaches people', 'through people they trust.'),
+  trust: {
+    title: lines('People follow people they trust.'),
     items: {
+      ambassadors: {
+        lead: 'Ambassadors',
+        text: 'are well-known people of Ostrava who ride too: athletes, actors, musicians. They make public transport visible and trusted.',
+      },
       employers: {
         lead: 'Employers',
-        text: 'can give Fajnovka as a benefit. We propose to start with the employees of the city.',
+        text: 'give Fajnovka as a benefit. When colleagues ride, public transport is the normal way to work.',
       },
       groups: {
         lead: 'Groups',
-        text: 'share one Fajnovka: a family or friends.',
-      },
-      ambassadors: {
-        lead: 'Ambassadors',
-        text: 'are well-known people from Ostrava. They make public transport a proud choice.',
+        text: 'collect fajnpoints together and motivate each other: a family, friends or colleagues.',
       },
     },
     notes:
-      'People change because of people they trust. Employers can give Fajnovka as a benefit, and we propose to start with the employees of the city. A family or friends can share a group Fajnovka. Ambassadors, well-known people from Ostrava, can make public transport a proud choice.',
+      'People follow people they trust. Ambassadors are well-known people of Ostrava who ride too. They make public transport visible and trusted. Employers give Fajnovka as a benefit, so colleagues ride together. And groups of family, friends or colleagues collect fajnpoints together.',
   },
-  economics: {
-    title: lines('A small cost', 'that pays back by {paybackBase:year}.'),
-    share: 'of what the city pays DPO each year: {programmeCost:mczk}',
-    chart: 'Cost per passenger per year',
-    rows: {
-      return: 'Win back a former rider',
-      keep: 'Keep a regular rider',
-      acquire: 'Win a new rider from a car',
+  business: {
+    title: lines('Stop the leak.', 'Win new riders.'),
+    axis: 'Pass revenue, CZK million a year',
+    with: 'With Fajnovka',
+    without: 'Without Fajnovka',
+    gain: { value: '+{revenueGain:short}', unit: 'a year' },
+    summary:
+      'Line chart of the pass revenue of DPO from {reportTo:year} to {revenueTo:year}. Without Fajnovka, it falls to {revenueWithout} million crowns a year. With Fajnovka, it stays at {revenueWith} million.',
+    breakEven: { value: '{breakEvenYear:year}', text: 'from this year, Fajnovka earns more than it costs' },
+    cost: {
+      value: '{programmeCost:short}',
+      unit: 'a year',
+      text: '{compensationShare:percent} of what the city pays DPO',
     },
-    payback: 'year of payback',
-    scenario: 'Scenario',
-    scenarios: { worse: 'worse', base: 'base', better: 'better' },
-    source: 'Estimate · DPO annual report {reportTo:year}',
+    source:
+      'Base scenario, rough estimate. DPO annual report {reportTo:year}; Fajnovka manual, chapter {modelChapter}.',
     notes:
-      'The programme costs {programmeCost:mczk} a year. That is {compensationShare:percent} of what the city pays DPO each year. To win back a former rider costs {costReturn:czk} a year. To win a new rider from a car costs {costAcquire:czk}. In the base scenario, the programme pays back by {paybackBase:year}.',
+      'On the trend since {reportFrom:year}, DPO loses about {yearlyDecline:percent} of its riders a year, and the revenue with them. With Fajnovka, the pass revenue stays near the level of today: in {revenueTo:year}, it is {revenueGain:mczk} a year higher than without it. The programme costs {compensationShare:percent} of what the city already pays DPO, and from {breakEvenYear:year} it earns more than it costs.',
+  },
+  stories: {
+    title: lines('How we see Fajnovka', 'in a few years.'),
+    note: 'Stories that we imagine. The people are not real. The places are real, and none of them is a partner yet.',
+    list: 'Stories of riders',
+    app: {
+      name: 'Fajnappka',
+      label: 'Sketch of the Fajnappka application',
+      points: 'fajnpoints',
+      use: 'Use',
+      tabs: { card: 'My Fajnovka', offers: 'Offers', events: 'Events', community: 'Community' },
+    },
+    notes:
+      'This is how we see Fajnovka in a few years. Michael takes his children to Landek, because Fajnappka offers him a discount for his fajnpoints. Anna saves money on Colours of Ostrava. Fajnappka shows people what happens in Ostrava, and public transport takes them there.',
   },
   ask: {
-    title: lines('Data and one district are enough.'),
-    lead: 'Six months will show if Fajnovka brings passengers and keeps them.',
-    steps: [
-      { when: 'Spring', what: 'first measurement' },
-      { when: 'September', what: 'start in Poruba' },
-      { when: 'Each month', what: 'compare with Jih' },
-      { when: 'February', what: 'evaluation' },
-    ],
-    decisions: ['Expand', 'Adjust', 'End'],
+    title: lines('Stop investing in cars.', 'Start investing in riders.'),
+    address: 'The deck and the full manual',
     notes:
-      'We ask for two things: data from ODIS and one city district. The pilot takes six months in Poruba, with Jih for comparison, and costs {pilotCost:mczk}. Then the numbers decide: expand, adjust, or end. Small steps, big changes. Thank you.',
+      'So stop investing in cars, and start investing in riders. Fajnovka costs {programmeCost:mczk} a year, and from {breakEvenYear:year} it earns more than it costs. Thank you.',
   },
   manual: {
     title: 'The full manual',
@@ -168,6 +160,11 @@ export const en = {
       scenarios: { worse: 'Pessimistic', base: 'Base', better: 'Optimistic' },
       revenue: { with: 'With Fajnovka', without: 'Without Fajnovka' },
       budget: { shared: 'Shared costs' },
+      levers: {
+        return: 'Win back a former rider',
+        keep: 'Keep a regular rider',
+        acquire: 'Win a new rider from a car',
+      },
       region: {
         city: 'DPO and the city',
         kodis: 'KODIS',

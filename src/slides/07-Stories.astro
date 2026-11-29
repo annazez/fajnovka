@@ -1,0 +1,382 @@
+---
+import Headline from '../components/Headline.astro';
+import Icon from '../components/Icon.astro';
+import Slide from '../components/Slide.astro';
+import { useDictionary } from '../i18n/index.ts';
+import { toLocale } from '../i18n/locales.ts';
+import { FEATURED, stories } from '../i18n/stories.ts';
+import { format, formatNumber } from '../lib/format.ts';
+import { need } from '../lib/need.ts';
+import { typeset } from '../lib/typeset.ts';
+
+const locale = toLocale(Astro.currentLocale);
+const t = useDictionary(locale).stories;
+
+/** The stops that the line shows at one time. */
+const STOPS = 4;
+/** Fajnpoints of the member in the sketch. An example. */
+const BALANCE = 1240;
+
+const featured = stories.slice(0, FEATURED).map((story) => ({
+  ...story,
+  text: typeset(story[locale], locale),
+  place: locale === 'cs' ? (story.placeCs ?? story.place) : story.place,
+}));
+const first = need(featured[0], 'The first story');
+// The still picture of the application shows an offer. The first story must have one.
+const offer = first.screen;
+if (offer.kind !== 'offer') throw new Error('The first story has no offer for the application.');
+const deal = `−${format(offer.percent, 'percent', locale)}`;
+const price = `${formatNumber(offer.points, locale)} ${t.app.points}`;
+
+const tabs = [
+  { icon: 'card', name: t.app.tabs.card },
+  { icon: 'discount', name: t.app.tabs.offers },
+  { icon: 'points', name: t.app.tabs.events },
+  { icon: 'group', name: t.app.tabs.community },
+] as const;
+---
+
+<Slide id="stories" theme="white" notes={t.notes} {...Astro.props}>
+  <Headline id="stories-title" lines={t.title} />
+
+  <div class="stories__reel">
+    <ul class="stories__list" aria-label={t.list}>
+      {featured.map((story, index) => (
+        <li class="story" data-in={index === 0 ? 3 : undefined} hidden={index > 0}>
+          <p class="t-body">{story.text}</p>
+          <p class="t-body">
+            <strong>
+              {story.name}, {story.age}
+            </strong>
+          </p>
+        </li>
+      ))}
+    </ul>
+
+    {/* The line with stops: the places of this story and of the next ones. */}
+    <ol class="stories__line t-small" aria-hidden="true" data-in="6">
+      {featured.slice(0, STOPS).map((story, index) => (
+        <li class:list={{ 'is-current': index === 0 }}>{story.place}</li>
+      ))}
+    </ol>
+  </div>
+
+  <div class="app" role="img" aria-label={`${t.app.label}: ${first.place}, ${deal}, ${price}`} data-in="4">
+    <div class="app__screen" aria-hidden="true">
+      <p class="app__head">
+        <b>{t.app.name}</b>
+        <span class="app__balance">
+          <Icon name="points" />
+          {formatNumber(BALANCE, locale)}
+        </span>
+      </p>
+
+      <div class="app__offer">
+        <span class="app__badge">
+          <Icon name="discount" />
+        </span>
+        <p class="app__place">{first.place}</p>
+        <p class="app__deal">{deal}</p>
+        <p class="app__price">{price}</p>
+        <span class="app__button">{t.app.use}</span>
+      </div>
+
+      <ul class="app__tabs">
+        {tabs.map(({ icon }, index) => (
+          <li class:list={{ 'is-current': index === 1 }}>
+            <Icon name={icon} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <p class="slide__source t-small" data-in="8">
+    {t.note}
+  </p>
+</Slide>
+
+<style>
+  @import '../styles/media.css';
+
+  /* The story and its line have the left part of the slide. The sketch of the application stands on the right. */
+  .stories__reel {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5.6rem;
+    justify-content: center;
+    width: 112rem;
+    margin-bottom: 6rem;
+  }
+
+  .story {
+    display: grid;
+    gap: 2.4rem;
+    min-height: 26rem;
+    padding: 4.4rem 5.4rem;
+    border: var(--line) solid var(--fg);
+    border-radius: 4rem;
+  }
+
+  .story[hidden] {
+    display: none;
+  }
+
+  .stories__line {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding-top: 5.6rem;
+  }
+
+  .stories__line::before {
+    position: absolute;
+    top: 1.5rem;
+    right: 0;
+    left: calc(var(--pad-x) * -1 - 100rem);
+    height: var(--track);
+    margin-top: calc(var(--track) / -2);
+    background: var(--soft);
+    content: '';
+  }
+
+  .stories__line li {
+    position: relative;
+    padding-right: 2rem;
+    opacity: 0.75;
+  }
+
+  .stories__line li::before {
+    position: absolute;
+    top: -5.6rem;
+    left: 0;
+    width: 3rem;
+    height: 3rem;
+    border: var(--line) solid var(--fg);
+    border-radius: 50%;
+    background: var(--bg);
+    content: '';
+  }
+
+  .stories__line .is-current {
+    font-weight: 800;
+    opacity: 1;
+  }
+
+  .stories__line .is-current::before {
+    background: var(--accent);
+    transform: scale(1.4);
+  }
+
+  /* The sketch of the application is a mock-up. It scales as one piece: its sizes are in em. */
+  .app {
+    position: absolute;
+    top: var(--pad-top);
+    right: var(--pad-x);
+    width: 43em;
+    height: 82em;
+    padding: 2.4em;
+    border: 0.7em solid var(--fg);
+    border-radius: 6.4em;
+    background: var(--bg);
+    font-size: 1rem;
+  }
+
+  .app__screen {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  /* The speaker of the phone: one short line. */
+  .app__screen::before {
+    align-self: center;
+    width: 9em;
+    height: 0.9em;
+    border-radius: 1em;
+    background: var(--fg);
+    content: '';
+  }
+
+  .app__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 3.2em;
+  }
+
+  .app__head b {
+    font-size: 3em;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+
+  .app__balance {
+    display: flex;
+    gap: 0.3em;
+    align-items: center;
+    font-size: 2.6em;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .app__balance :global(.icon) {
+    width: 1.5em;
+    height: 1.5em;
+  }
+
+  .app__offer {
+    display: grid;
+    gap: 1.4em;
+    justify-items: start;
+    margin-top: 3.4em;
+    padding: 3.2em;
+    border: 0.5em solid var(--fg);
+    border-radius: 3.6em;
+  }
+
+  .app__badge {
+    display: grid;
+    place-items: center;
+    width: 9em;
+    height: 9em;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .app__badge :global(.icon) {
+    --accent: var(--bg);
+
+    width: 5.6em;
+    height: 5.6em;
+  }
+
+  .app__place {
+    margin-top: 0.4em;
+    font-size: 2.9em;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  .app__deal {
+    font-size: 8.4em;
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+
+  .app__price {
+    font-size: 2.5em;
+    font-weight: 600;
+  }
+
+  .app__button {
+    margin-top: 0.5em;
+    padding: 0.5em 1.6em;
+    border-radius: 3em;
+    background: var(--fg);
+    color: var(--bg);
+    font-size: 2.6em;
+    font-weight: 800;
+  }
+
+  .app__tabs {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+    padding: 2.2em 1.4em 0.6em;
+    border-top: 0.4em solid var(--soft);
+  }
+
+  .app__tabs li {
+    position: relative;
+    width: 5.4em;
+    height: 5.4em;
+    opacity: 0.55;
+  }
+
+  .app__tabs .is-current {
+    opacity: 1;
+  }
+
+  .app__tabs .is-current::after {
+    position: absolute;
+    bottom: -1.4em;
+    left: 50%;
+    width: 1em;
+    height: 1em;
+    margin-left: -0.5em;
+    border-radius: 50%;
+    background: var(--fg);
+    content: '';
+  }
+
+  /*
+   * A phone page has 192 rem at least: the title, one story and the application must fit it.
+   * The line with the next places and the tabs of the application stay on the stage.
+   */
+  @media (--flow) {
+    .stories__reel {
+      flex: none;
+      width: auto;
+      margin: 0;
+    }
+
+    .story {
+      min-height: 0;
+      padding: 4.4rem 5rem;
+    }
+
+    .stories__line,
+    .app__tabs {
+      display: none;
+    }
+
+    /* On a phone, the screen of the phone is the frame: the sketch shows the application without a phone around it. */
+    .app {
+      position: static;
+      display: grid;
+      flex: 1;
+      align-content: center;
+      width: auto;
+      height: auto;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      font-size: 1.6rem;
+    }
+
+    .app__screen {
+      height: auto;
+    }
+
+    .app__screen::before {
+      display: none;
+    }
+
+    .app__head {
+      margin-top: 0;
+    }
+
+    .app__offer {
+      grid-template-columns: auto 1fr auto;
+      gap: 0.4em 3em;
+      align-items: center;
+      margin-top: 2.2em;
+      padding: 2.8em 3.2em;
+    }
+
+    .app__badge {
+      grid-row: span 3;
+    }
+
+    /* The button stands at the right of the card, next to the price. */
+    .app__button {
+      grid-row: 1 / span 3;
+      grid-column: 3;
+      margin: 0;
+    }
+  }
+</style>

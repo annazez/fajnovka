@@ -12,11 +12,10 @@ const evidence = [
   { icon: 'drop', ...t.items.donors },
   { icon: 'home', ...t.items.movers },
   { icon: 'levels', ...t.items.loyalty },
-  { icon: 'card', ...t.items.odiska },
 ] as const;
 ---
 
-<Slide id="evidence" theme="white" notes={t.notes} {...Astro.props}>
+<Slide id="evidence" theme="navy" notes={t.notes} {...Astro.props}>
   <Headline id="evidence-title" lines={t.title} />
 
   <ul class="evidence__list">
@@ -37,48 +36,55 @@ const evidence = [
 
   .evidence__list {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 5rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8rem;
     margin-top: auto;
-    margin-bottom: 3rem;
+    margin-bottom: 7rem;
   }
 
   .evidence__list li {
     display: flex;
     flex-direction: column;
-    gap: 3rem;
-    padding-top: 4.5rem;
+    gap: 3.6rem;
+    padding-top: 5rem;
     border-top: var(--line) solid var(--fg);
   }
 
   .evidence__list :global(.icon) {
-    width: 10rem;
-    height: 10rem;
+    width: 14rem;
+    height: 14rem;
   }
 
   .evidence__source {
     margin-top: auto;
+    padding-top: 1.4rem;
     opacity: 0.75;
   }
 
   @media (--flow) {
     .evidence__list {
+      flex: 1;
       grid-template-columns: 1fr;
-      gap: 6rem;
+      gap: 0;
+      align-content: space-between;
       margin: 0;
     }
 
     .evidence__list li {
       display: grid;
-      grid-template-columns: 11rem 1fr;
-      gap: 2rem 4rem;
+      grid-template-columns: 14rem 1fr;
+      gap: 2rem 5rem;
       padding-top: 5rem;
     }
 
     .evidence__list :global(.icon) {
       grid-row: span 2;
-      width: 11rem;
-      height: 11rem;
+      width: 14rem;
+      height: 14rem;
+    }
+
+    .evidence__source {
+      padding-top: 0;
     }
   }
 </style>

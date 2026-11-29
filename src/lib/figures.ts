@@ -240,7 +240,7 @@ function passengers(locale: Locale): Figure {
 function estimates(locale: Locale): Figure {
   const dictionary = useDictionary(locale);
   const t = dictionary.manual.chart;
-  const names = dictionary.economics.rows;
+  const names = dictionary.manual.chart.levers;
   const rows = [
     { name: names.acquire, range: yearlyEffect.acquired },
     { name: names.keep, range: yearlyEffect.kept },
@@ -312,7 +312,7 @@ function ranked(t: Chart, items: readonly { name: string; value: number; shown: 
 
 function budgetByPurpose(locale: Locale): Figure {
   const dictionary = useDictionary(locale);
-  const names = dictionary.economics.rows;
+  const names = dictionary.manual.chart.levers;
   const total = Object.values(budget).reduce((sum, value) => sum + value, 0);
   const item = (name: string, value: number) => ({
     name,
@@ -329,7 +329,7 @@ function budgetByPurpose(locale: Locale): Figure {
 
 function levers(locale: Locale): Figure {
   const dictionary = useDictionary(locale);
-  const names = dictionary.economics.rows;
+  const names = dictionary.manual.chart.levers;
   const item = (name: string, value: number) => ({ name, value, shown: format(value, 'czk', locale) });
   return ranked(dictionary.manual.chart, [
     item(names.return, numbers.costReturn.value),

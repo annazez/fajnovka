@@ -1,0 +1,131 @@
+---
+import Headline from '../components/Headline.astro';
+import Icon from '../components/Icon.astro';
+import Slide from '../components/Slide.astro';
+import { useDictionary } from '../i18n/index.ts';
+import { toLocale } from '../i18n/locales.ts';
+
+const t = useDictionary(toLocale(Astro.currentLocale)).trust;
+
+// Three groups that a person trusts. The ambassadors come first and are the main stop of the line.
+const channels = [
+  { id: 'ambassadors', icon: 'ambassador', ...t.items.ambassadors },
+  { id: 'employers', icon: 'briefcase', ...t.items.employers },
+  { id: 'groups', icon: 'group', ...t.items.groups },
+] as const;
+---
+
+<Slide id="trust" theme="white" notes={t.notes} {...Astro.props}>
+  <Headline id="trust-title" lines={t.title} />
+
+  <ul class="trust__list">
+    {channels.map(({ id, icon, lead, text }, index) => (
+      <li class:list={{ 'is-main': id === 'ambassadors' }} data-in={index * 3 + 3}>
+        <span class="trust__node">
+          <Icon name={icon} />
+        </span>
+        <p class="t-body">
+          <strong>{lead}</strong> {text}
+        </p>
+      </li>
+    ))}
+  </ul>
+</Slide>
+
+<style>
+  @import '../styles/media.css';
+
+  /* One line connects the three stops: the same device as the route at the bottom. */
+  .trust__list {
+    --node: 20rem;
+    --main: 30rem;
+
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.75fr 1fr 1fr;
+    gap: 8rem;
+    align-items: start;
+    margin: auto 0 5rem;
+  }
+
+  .trust__list::before {
+    position: absolute;
+    top: calc(var(--main) / 2);
+    right: -200rem;
+    left: -200rem;
+    height: var(--track);
+    margin-top: calc(var(--track) / -2);
+    background: var(--soft);
+    content: '';
+  }
+
+  .trust__list li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+  }
+
+  .trust__node {
+    display: grid;
+    place-items: center;
+    width: var(--node);
+    height: var(--node);
+    margin-block: calc((var(--main) - var(--node)) / 2);
+    border: var(--line) solid var(--fg);
+    border-radius: 50%;
+    background: var(--bg);
+  }
+
+  .trust__node :global(.icon) {
+    width: 55%;
+    height: 55%;
+  }
+
+  /* The main stop: larger and filled with the accent colour. Inside it, the accent shape of the pictogram takes the colour of the slide. */
+  .is-main .trust__node {
+    width: var(--main);
+    height: var(--main);
+    margin-block: 0;
+    background: var(--accent);
+  }
+
+  .is-main .trust__node :global(.icon) {
+    --accent: var(--bg);
+  }
+
+  @media (--flow) {
+    .trust__list {
+      --node: 17rem;
+      --main: 26rem;
+
+      flex: 1;
+      grid-template-columns: 1fr;
+      gap: 0;
+      align-content: space-between;
+      margin: 0;
+    }
+
+    .trust__list::before {
+      inset: 0 auto 0 calc(var(--main) / 2);
+      width: var(--track);
+      height: auto;
+      margin: 0 0 0 calc(var(--track) / -2);
+    }
+
+    .trust__list li {
+      display: grid;
+      grid-template-columns: var(--main) 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .trust__node {
+      margin: 0 calc((var(--main) - var(--node)) / 2);
+    }
+
+    .is-main .trust__node {
+      margin: 0;
+    }
+  }
+</style>

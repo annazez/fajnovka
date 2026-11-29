@@ -1,9 +1,11 @@
 import { describe, expect, test } from 'vitest';
 
 import { numbers } from '../../src/data/numbers.ts';
+import { snapshot } from '../../src/data/occupancy.ts';
 import { locales, type Locale } from '../../src/i18n/locales.ts';
 import { figureIds } from '../../src/lib/figures.ts';
 import { format, formatNumber, type Format } from '../../src/lib/format.ts';
+import { shareOf } from '../../src/lib/occupancy.ts';
 import { chapters, figures, links, shape } from './manual-content.ts';
 
 const text = (locale: Locale): string => chapters[locale].map(({ body }) => body).join('\n');
@@ -60,29 +62,32 @@ describe('chapters of the manual', () => {
 });
 
 describe('numbers of the deck in the manual', () => {
-  const shared: readonly (readonly [keyof typeof numbers, Format])[] = [
-    ['residentsNearStop', 'number'],
-    ['peakOccupancy', 'percent'],
-    ['nonRenewals', 'number'],
-    ['passengersFirstYear', 'number'],
-    ['passengersLastYear', 'number'],
+  type Shared = readonly (readonly [keyof typeof numbers, Format])[];
+  const shared: Shared = [
+    ['carTrafficGrowth', 'percent'],
+    ['ridersLost', 'percent'],
     ['programmeCost', 'mczk'],
     ['compensationShare', 'percent'],
     ['costReturn', 'czk'],
     ['costKeep', 'czk'],
     ['costAcquire', 'czk'],
-    ['paybackBase', 'year'],
-    ['paybackBetter', 'year'],
-    ['pilotCost', 'mczk'],
   ];
+  const plain = (value: string): string => value.replaceAll('\u00a0', ' ');
+  const shown = (list: Shared, locale: Locale) =>
+    list.map(([key, kind]) => [key, plain(format(numbers[key].value, kind, locale))] as const);
 
   test.each(locales)('%s: the manual gives each number with the same value as the deck', (locale) => {
-    const source = text(locale).replaceAll('\u00a0', ' ');
-    const missing = shared
-      .map(([key, kind]) => [key, format(numbers[key].value, kind, locale).replaceAll('\u00a0', ' ')] as const)
-      .filter(([, shown]) => !source.includes(shown))
-      .map(([key, shown]) => `${key}: ${shown}`);
+    const source = plain(text(locale));
+    const missing = shown(shared, locale)
+      .filter(([, value]) => !source.includes(value))
+      .map(([key, value]) => `${key}: ${value}`);
     expect(missing).toEqual([]);
+  });
+
+  test.each(locales)('%s: the manual gives the share of the capacity of the stored reading', (locale) => {
+    const share = plain(format(Math.round(shareOf(snapshot) * 100), 'percent', locale));
+    expect(share).toMatch(/^12/);
+    expect(plain(text(locale))).toContain(share);
   });
 
   test('the number formats are those that the test expects', () => {

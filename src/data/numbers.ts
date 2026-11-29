@@ -1,11 +1,12 @@
 /**
- * Every number that the site shows lives here, once.
+ * Every number that the deck shows lives here, once.
  * A text in `src/i18n` refers to a number as `{key}` or `{key:format}`; a test fails if a text contains another number.
+ * The stories of slide 7 are the one exception: their numbers are examples and live in `src/i18n/stories.ts`.
  *
  * kind
  *   fact      a public source gives the value
- *   estimate  the team's model gives the value (ids K01–K20 refer to `klicova_cisla.csv`, version 1.0, 14 Nov 2026)
- *   example   an illustration in a mock-up or a customer story
+ *   estimate  the model of the team gives the value (the manual, version 2 with the lean cost, November 2026)
+ *   example   an illustration in a mock-up
  */
 
 type Kind = 'fact' | 'estimate' | 'example';
@@ -20,59 +21,69 @@ interface Entry {
 const entry = (value: number, kind: Kind, source: string): Entry => ({ value, kind, source });
 
 export const numbers = {
-  // Slide 2: the paradox
-  residentsNearStop: entry(
-    258_764,
+  // Slide 2: the problem
+  reportFrom: entry(
+    2010,
     'fact',
-    'MAPPA, statistics "Doprava v Ostravě": residents within a 5-minute walk of a stop',
+    'First year of the two time series: the DPO annual report and the national traffic census',
   ),
-  walkMinutes: entry(5, 'fact', 'MAPPA, statistics "Doprava v Ostravě"'),
-  peakOccupancy: entry(
-    12,
+  reportTo: entry(
+    2025,
     'fact',
-    'DPO vehicle API, one snapshot, Fri 13 Nov 2026 16:38: 2 908 passengers / 24 758 places',
+    'Last year of the two time series: the DPO annual report and the national traffic census',
   ),
-
-  // Slide 3: the leak
-  yearlyDecline: entry(
-    1,
+  carTrafficGrowth: entry(
+    38,
     'fact',
-    'DPO annual reports: 106.3 million passengers in 2010, 91.2 million in 2025, about -1 % each year',
+    'ŘSD, national traffic census 2010 and 2025: cars, vans and motorcycles on the same 116 counting sections in Ostrava',
   ),
-  passengersFirstYear: entry(106.3, 'fact', 'DPO annual report 2010, million passengers'),
-  passengersLastYear: entry(91.2, 'fact', 'DPO annual report 2025, million passengers'),
-  reportFrom: entry(2010, 'fact', 'First DPO annual report in the time series'),
-  reportTo: entry(2025, 'fact', 'Last DPO annual report in the time series'),
-  nonRenewals: entry(
-    12_000,
+  ridersLost: entry(14, 'fact', 'DPO annual reports: 106.3 million passengers in 2010, 91.2 million in 2025 (-14.2 %)'),
+  yearlyDecline: entry(1, 'fact', 'DPO annual reports: -14.2 % in 15 years is about -1 % each year on average'),
+  trendYears: entry(10, 'estimate', 'The horizon of the estimate, as long as the model of the team: ten years'),
+  ridersLostNext: entry(
+    10,
     'estimate',
-    'About 15 % of 80 000 to 85 000 holders of a long-term pass, from DPO ticket sales',
+    'The average decrease of 2010 to 2025 (about 1 % each year) for ten more years: 1 - 0.99^10 = 9.6 %',
+  ),
+  fareLoss: entry(
+    50,
+    'estimate',
+    'About 10 % of the fare revenue of 2025 (CZK 492.7 million, DPO annual report 2025), in prices of 2025, CZK million',
   ),
 
-  // Slides 4 and 5: product and customer stories
-  cardPoints: entry(430, 'example', 'Points on the card mock-up'),
-  pavlaYears: entry(15, 'example', 'Customer story'),
-
-  // Slide 6: evidence
+  // Slide 4: evidence
   loyaltyYears: entry(40, 'fact', 'Belli et al. 2022, title of the meta-analysis'),
 
-  // Slide 8: economics
-  programmeCost: entry(11.6, 'estimate', 'K02: yearly cost of the city-wide programme, CZK million (11.57)'),
-  compensationShare: entry(
-    0.55,
+  // Slide 6: the business case. `src/data/model.ts` holds the model; a test compares these values with it.
+  revenueTo: entry(2036, 'estimate', 'Last year of the ten-year model (2027 to 2036)'),
+  revenueWithout: entry(
+    246,
     'estimate',
-    'K03: K02 as a share of the city compensation to DPO (CZK 2 087 million, annual report 2025)',
+    'Model: revenue of DPO from long-term passes in 2036 without the programme, CZK million',
   ),
-  costReturn: entry(95, 'estimate', 'K11: cost of one net passenger-year, win-back'),
-  costKeep: entry(510, 'estimate', 'K12: cost of one net passenger-year, loyalty'),
-  costAcquire: entry(2220, 'estimate', 'K13: cost of one net passenger-year, acquisition'),
-  paybackBetter: entry(2030, 'estimate', 'K17: year of payback, optimistic scenario'),
-  paybackBase: entry(2034, 'estimate', 'K17: year of payback, base scenario'),
-  paybackWorse: entry(2036, 'estimate', 'K17: pessimistic scenario, no payback before the end of the model in 2036'),
+  revenueWith: entry(
+    266,
+    'estimate',
+    'Model, base scenario: revenue of DPO from long-term passes in 2036 with the programme, CZK million',
+  ),
+  revenueGain: entry(20, 'estimate', 'Model, base scenario: extra revenue from long-term passes in 2036, CZK million'),
+  breakEvenYear: entry(
+    2029,
+    'estimate',
+    'Model, base scenario: the first year in which the extra revenue (CZK 8.8 million) is higher than the yearly cost',
+  ),
+  programmeCost: entry(7.2, 'estimate', 'Yearly cost of the city-wide programme with depreciation, CZK million (7.18)'),
+  compensationShare: entry(
+    0.34,
+    'estimate',
+    'The yearly cost as a share of the compensation that the city pays to DPO (CZK 2 087 million, annual report 2025)',
+  ),
+  modelChapter: entry(8, 'fact', 'The chapter of the manual with the ten-year model'),
 
-  // Slide 9: the pilot
-  pilotMonths: entry(6, 'estimate', 'K04: length of the pilot'),
-  pilotCost: entry(3.4, 'estimate', 'K04: six-month pilot in Poruba, CZK million (3.42)'),
+  // Charts of the manual
+  costReturn: entry(95, 'estimate', 'Cost of one net passenger-year, win-back, CZK'),
+  costKeep: entry(510, 'estimate', 'Cost of one net passenger-year, loyalty, CZK'),
+  costAcquire: entry(2220, 'estimate', 'Cost of one net passenger-year, acquisition, CZK'),
 } as const satisfies Record<string, Entry>;
 
 export type NumberKey = keyof typeof numbers;

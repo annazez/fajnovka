@@ -23,8 +23,8 @@ test.describe('navigation', () => {
       ['PageUp', 4],
       ['Backspace', 3],
       ['ArrowUp', 2],
-      ['End', 9],
-      ['ArrowRight', 9],
+      ['End', 8],
+      ['ArrowRight', 8],
       ['Home', 1],
       ['ArrowLeft', 1],
       ['7', 7],
@@ -36,6 +36,7 @@ test.describe('navigation', () => {
   });
 
   test('in the flow layout, the vertical keys scroll a long slide before they change it', async ({ page }) => {
+    // A window that is too low for the chart and the two facts of slide 6.
     await page.setViewportSize({ width: 390, height: 520 });
     await openDeck(page, { slide: 6 });
     const position = (): Promise<number> => active(page).evaluate((slide) => slide.scrollTop);
@@ -52,7 +53,7 @@ test.describe('navigation', () => {
     await expectSlide(page, 6);
 
     // At the end of the slide, the same key moves on.
-    for (let press = 0; press < 12 && (await active(page).getAttribute('id')) === 'evidence'; press += 1) {
+    for (let press = 0; press < 12 && (await active(page).getAttribute('id')) === 'business'; press += 1) {
       await page.keyboard.press('ArrowDown');
       await page.waitForTimeout(450);
     }
@@ -60,7 +61,7 @@ test.describe('navigation', () => {
   });
 
   test('a slide number in the address opens that slide', async ({ page }) => {
-    await openDeck(page, { slide: 6 });
+    await openDeck(page, { slide: 4 });
     await expect(active(page)).toHaveAttribute('id', 'evidence');
     await page.evaluate(() => {
       location.hash = '#3';
@@ -76,7 +77,9 @@ test.describe('navigation', () => {
     await expect(page.locator('[data-stop="4"]')).toHaveAttribute('aria-current', 'step');
     await expect(page.locator('[data-stop][data-passed]')).toHaveCount(4);
     await expect(page.locator('[data-stop][aria-current]')).toHaveCount(1);
-    expect(await deck(page).evaluate((node) => node.style.getPropertyValue('--progress'))).toBe('0.5');
+    expect(await deck(page).evaluate((node) => node.style.getPropertyValue('--progress'))).toBe(
+      String(4 / (SLIDES.length - 1)),
+    );
   });
 
   test('the next and previous controls work with a pointer', async ({ page }, info) => {
@@ -131,8 +134,6 @@ test.describe('navigation', () => {
   test('a screen reader hears the number and the title of the new slide', async ({ page }) => {
     await openDeck(page);
     await page.keyboard.press('ArrowRight');
-    await expect(page.locator('[data-announce]')).toHaveText(
-      'Slide 2 of 9: The stop is near. The seats are free. Still, the car wins.',
-    );
+    await expect(page.locator('[data-announce]')).toHaveText('Slide 2 of 8: The stop is near. Still, the car wins.');
   });
 });

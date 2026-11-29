@@ -19,6 +19,8 @@ describe('number formats', () => {
     expect(format(2220, 'czk', 'cs')).toBe('2\u00a0220\u00a0Kč');
     expect(format(11.6, 'mczk', 'en')).toBe('CZK\u00a011.6\u00a0million');
     expect(format(11.6, 'mczk', 'cs')).toBe('11,6\u00a0mil.\u00a0Kč');
+    expect(format(7.2, 'short', 'en')).toBe('CZK\u00a07.2M');
+    expect(format(7.2, 'short', 'cs')).toBe('7,2\u00a0mil.\u00a0Kč');
     expect(format(2034, 'year', 'cs')).toBe('2034');
     expect(format(2034, 'number', 'en')).toBe('2,034');
   });
@@ -26,14 +28,14 @@ describe('number formats', () => {
 
 describe('numbers in a text', () => {
   test('a placeholder becomes the number of that name, in the format that it asks for', () => {
-    expect(fill('{walkMinutes} minutes', 'en')).toBe(`${numbers.walkMinutes.value} minutes`);
-    expect(fill('{peakOccupancy:percent} of places', 'en')).toBe(`${numbers.peakOccupancy.value}% of places`);
+    expect(fill('{trendYears} years', 'en')).toBe(`${numbers.trendYears.value} years`);
+    expect(fill('{ridersLost:percent} of riders', 'en')).toBe(`${numbers.ridersLost.value}% of riders`);
     expect(fill('no numbers here', 'cs')).toBe('no numbers here');
   });
 
   test('an unknown number or format stops the build and names the text', () => {
     expect(() => fill('{nobody} minutes', 'en')).toThrow('Unknown number "nobody" in text: {nobody} minutes');
-    expect(() => fill('{walkMinutes:words}', 'en')).toThrow('Unknown format "words" in text: {walkMinutes:words}');
+    expect(() => fill('{trendYears:words}', 'en')).toThrow('Unknown format "words" in text: {trendYears:words}');
   });
 
   test('a named value goes into its place in a text', () => {

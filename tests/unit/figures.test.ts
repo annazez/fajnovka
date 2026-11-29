@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { scenarios, tenYears } from '../../src/data/model.ts';
+import { passengersCarried, scenarios, tenYears } from '../../src/data/model.ts';
 import { numbers } from '../../src/data/numbers.ts';
 import { locales } from '../../src/i18n/locales.ts';
 import {
@@ -44,10 +44,17 @@ describe('charts of the manual', () => {
     }
   });
 
-  test('the passenger chart shows the first and the last number of the deck', () => {
+  test('the passenger chart shows the first and the last number of the annual reports', () => {
     const { svg } = drawFigure('passengers', 'en');
-    expect(svg).toContain(`>${numbers.passengersFirstYear.value}</text>`);
-    expect(svg).toContain(`>${numbers.passengersLastYear.value}</text>`);
+    const millions = (thousands = 0) => (thousands / 1000).toFixed(1);
+    expect(svg).toContain(`>${millions(passengersCarried[0]?.[1])}</text>`);
+    expect(svg).toContain(`>${millions(passengersCarried.at(-1)?.[1])}</text>`);
+  });
+
+  test('the deck gives the decrease of passengers that the annual reports give', () => {
+    const [first, last] = [passengersCarried[0], passengersCarried.at(-1)];
+    expect([first?.[0], last?.[0]]).toEqual([numbers.reportFrom.value, numbers.reportTo.value]);
+    expect(Math.round((1 - (last?.[1] ?? 0) / (first?.[1] ?? 1)) * 100)).toBe(numbers.ridersLost.value);
   });
 
   test('the cost chart shows the costs of the deck', () => {
@@ -72,9 +79,9 @@ describe('ten-year model', () => {
     }
   });
 
-  test('the years of payback are the years that the deck shows', () => {
-    expect(paybackYear('base')).toBe(numbers.paybackBase.value);
-    expect(paybackYear('better')).toBe(numbers.paybackBetter.value);
+  test('the years of payback are the years in the text of the manual', () => {
+    expect(paybackYear('base')).toBe(2034);
+    expect(paybackYear('better')).toBe(2030);
     expect(paybackYear('worse')).toBeUndefined();
   });
 

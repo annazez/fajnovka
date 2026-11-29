@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import occupancy from '../../api/occupancy.ts';
-import { numbers } from '../../src/data/numbers.ts';
 import { snapshot } from '../../src/data/occupancy.ts';
 import { demandOf, isOccupancy, shareOf, summarise, type Occupancy } from '../../src/lib/occupancy.ts';
 
@@ -12,9 +11,9 @@ const reading = (passengers: number, places: number): Occupancy => ({ ...snapsho
 const NOW = new Date('2026-11-15T13:07:00Z');
 
 describe('reading of the network', () => {
-  test('the stored snapshot gives the number on the second slide', () => {
+  test('the stored snapshot is a reading with a share of the capacity', () => {
     expect(isOccupancy(snapshot)).toBe(true);
-    expect(Math.round(shareOf(snapshot) * 100)).toBe(numbers.peakOccupancy.value);
+    expect(shareOf(snapshot)).toBeCloseTo(2908 / 24_758, 10);
   });
 
   test('a summary adds the vehicles that count their passengers', () => {

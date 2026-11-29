@@ -49,7 +49,7 @@ export function llmsText(chapters: readonly ChapterText[]): string {
     '',
     '## Pitch deck',
     '',
-    link('Pitch deck in English', '/', 'nine slides; each slide holds the text that the speaker says'),
+    link('Pitch deck in English', '/', 'each slide holds the text that the speaker says'),
     link('Pitch deck in Czech', '/cs/'),
     '',
     '## Data',

@@ -1,0 +1,127 @@
+---
+import Headline from '../components/Headline.astro';
+import Icon from '../components/Icon.astro';
+import Slide from '../components/Slide.astro';
+import { numbers } from '../data/numbers.ts';
+import { useDictionary } from '../i18n/index.ts';
+import { toLocale } from '../i18n/locales.ts';
+import { percentSign } from '../lib/format.ts';
+
+const locale = toLocale(Astro.currentLocale);
+const t = useDictionary(locale).problem;
+
+// Two facts of the same years that go apart: more cars on the roads, fewer riders in public transport.
+const facts = [
+  { icon: 'car', sign: '+', value: numbers.carTrafficGrowth.value, text: t.cars },
+  { icon: 'tram', sign: '−', value: numbers.ridersLost.value, text: t.riders },
+] as const;
+---
+
+<Slide id="problem" theme="navy" notes={t.notes} {...Astro.props}>
+  <Headline id="problem-title" lines={t.title} />
+
+  <div class="problem__facts">
+    {facts.map(({ icon, sign, value, text }, index) => (
+      <figure data-in={index * 3 + 3}>
+        <span class="problem__node">
+          <Icon name={icon} />
+        </span>
+        <p class="t-hero">
+          {sign}
+          <span data-count={value}>{value}</span>
+          {percentSign(locale)}
+        </p>
+        <figcaption class="t-body">{text}</figcaption>
+      </figure>
+    ))}
+  </div>
+
+  <p class="problem__trend t-body" data-in="9">
+    <strong>{t.trend}</strong>
+  </p>
+
+  <p class="slide__source t-small" data-in="11">
+    {t.source}
+  </p>
+</Slide>
+
+<style>
+  @import '../styles/media.css';
+
+  .problem__facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8rem;
+    margin-top: auto;
+  }
+
+  /* The pictogram stands left of its number, and the caption runs under the two. */
+  figure {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2.6rem 4rem;
+    align-items: center;
+  }
+
+  .problem__node {
+    display: grid;
+    place-items: center;
+    width: 17rem;
+    height: 17rem;
+    border: var(--line) solid var(--fg);
+    border-radius: 50%;
+  }
+
+  .problem__node :global(.icon) {
+    width: 9.6rem;
+    height: 9.6rem;
+  }
+
+  .problem .t-hero {
+    font-size: 19rem;
+  }
+
+  figcaption {
+    grid-column: 1 / -1;
+  }
+
+  .problem__trend {
+    max-width: 150rem;
+    text-wrap: balance;
+    margin: 6.5rem 0 9.5rem;
+    padding-left: 3.4rem;
+    border-left: var(--track) solid var(--accent);
+  }
+
+  @media (--flow) {
+    .problem__facts {
+      flex: 1;
+      grid-template-columns: 1fr;
+      gap: 7rem;
+      align-content: space-evenly;
+      margin-top: 0;
+    }
+
+    figure {
+      gap: 2.4rem 5rem;
+    }
+
+    .problem__node {
+      width: 22rem;
+      height: 22rem;
+    }
+
+    .problem__node :global(.icon) {
+      width: 12.5rem;
+      height: 12.5rem;
+    }
+
+    .problem .t-hero {
+      font-size: 21rem;
+    }
+
+    .problem__trend {
+      margin: 0;
+    }
+  }
+</style>

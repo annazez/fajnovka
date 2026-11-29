@@ -25,6 +25,9 @@ export const passengersCarried: readonly (readonly [year: number, thousands: num
   [2025, 91242],
 ];
 
+/** Revenue of DPO from long-term passes in the last annual report, in CZK. Source: DPO annual report 2025 (272 256 thousand). */
+export const passRevenue = { year: 2025, value: 272_300_000 } as const;
+
 export const scenarios = ['worse', 'base', 'better'] as const;
 export type Scenario = (typeof scenarios)[number];
 

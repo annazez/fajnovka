@@ -181,7 +181,7 @@ test.describe('tools of the deck for an AI agent', () => {
         expect(`${title}${speakerText}`, `slide ${number}`).not.toMatch(/\u00a0|\n/);
       }
       // The tool gives the title as a viewer reads it: one line of text, with a space where the title has a line break.
-      await expect(page.locator('#leak-title')).toHaveText(answer.slides[2]?.title ?? '', { useInnerText: true });
+      await expect(page.locator('#product-title')).toHaveText(answer.slides[2]?.title ?? '', { useInnerText: true });
     });
   }
 
@@ -196,7 +196,7 @@ test.describe('tools of the deck for an AI agent', () => {
 
     for (const input of [{ slide: 0 }, { slide: 10 }, { slide: '2' }, {}, undefined]) {
       expect((await call(page, 'go_to_slide', input)).error, JSON.stringify(input)).toContain(
-        '"slide" must be a whole number from 1 to 9.',
+        '"slide" must be a whole number from 1 to 8.',
       );
     }
     await expectSlide(page, 4);

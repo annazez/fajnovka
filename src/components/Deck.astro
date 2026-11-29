@@ -10,16 +10,15 @@ import { useDictionary } from '../i18n/index.ts';
 import { toLocale } from '../i18n/locales.ts';
 import { hasPublicFile } from '../lib/site.ts';
 import Title from '../slides/01-Title.astro';
-import Paradox from '../slides/02-Paradox.astro';
-import Leak from '../slides/03-Leak.astro';
-import Product from '../slides/04-Product.astro';
-import Journey from '../slides/05-Journey.astro';
-import Evidence from '../slides/06-Evidence.astro';
-import Spread from '../slides/07-Spread.astro';
-import Economics from '../slides/08-Economics.astro';
-import Ask from '../slides/09-Ask.astro';
+import Problem from '../slides/02-Problem.astro';
+import Product from '../slides/03-Product.astro';
+import Evidence from '../slides/04-Evidence.astro';
+import Trust from '../slides/05-Trust.astro';
+import Business from '../slides/06-Business.astro';
+import Stories from '../slides/07-Stories.astro';
+import Ask from '../slides/08-Ask.astro';
 
-const slides = [Title, Paradox, Leak, Product, Journey, Evidence, Spread, Economics, Ask];
+const slides = [Title, Problem, Product, Evidence, Trust, Business, Stories, Ask];
 // PUBLIC_LIVE_DATA is the path of the server function with the live data of DPO. It is set only where the function exists (see vercel.json).
 const locale = toLocale(Astro.currentLocale);
 const { ui } = useDictionary(locale);

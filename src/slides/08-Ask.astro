@@ -1,0 +1,39 @@
+---
+import Headline from '../components/Headline.astro';
+import Slide from '../components/Slide.astro';
+import Wordmark from '../components/Wordmark.astro';
+import { useDictionary } from '../i18n/index.ts';
+import { toLocale } from '../i18n/locales.ts';
+
+const t = useDictionary(toLocale(Astro.currentLocale)).ask;
+---
+
+<Slide id="ask" theme="cyan" notes={t.notes} {...Astro.props}>
+  <Headline id="ask-title" lines={t.title} />
+
+  <div class="ask__mark" data-in="4" aria-hidden="true">
+    <Wordmark />
+  </div>
+</Slide>
+
+<style>
+  @import '../styles/media.css';
+
+  /* The last slide answers the first one: the same colour and the same wordmark. Its one text has the size of a title. */
+  .ask__mark {
+    width: 104rem;
+    margin-top: auto;
+    margin-bottom: 4rem;
+  }
+
+  @media (--flow) {
+    .ask {
+      justify-content: space-evenly;
+    }
+
+    .ask__mark {
+      width: 100%;
+      margin: 0;
+    }
+  }
+</style>

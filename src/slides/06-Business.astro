@@ -1,0 +1,361 @@
+---
+import Headline from '../components/Headline.astro';
+import Slide from '../components/Slide.astro';
+import { useDictionary } from '../i18n/index.ts';
+import { toLocale } from '../i18n/locales.ts';
+import { need } from '../lib/need.ts';
+import { revenueByYear } from '../lib/revenue.ts';
+
+const locale = toLocale(Astro.currentLocale);
+const t = useDictionary(locale).business;
+
+const series = revenueByYear();
+const first = need(series[0], 'The first year of the revenue');
+const last = need(series.at(-1), 'The last year of the revenue');
+/** The axis of values is cut: with an axis from zero, the two lines look like one. The two labels of the axis say so. */
+const AXIS = { low: 240, high: 280 } as const;
+
+/**
+ * One drawing for each layout. The units are tenths of a rem: the stage draws the chart 168 rem wide, the phone 92 rem.
+ * plot: the area of the two lines. label: the text sizes. callout: where the gain stands, and how it joins the bracket.
+ */
+const layouts = {
+  stage: {
+    width: 1680,
+    height: 450,
+    plot: { left: 64, right: 1000, top: 64, bottom: 392 },
+    text: { small: 24, label: 30, callout: 88, unit: 38 },
+    with: { x: 2028, y: 2028, dy: -26 },
+    without: { x: 2026.6, y: 2030, dy: 48 },
+    callout: { x: 1196, anchor: 'start', below: false },
+  },
+  flow: {
+    width: 920,
+    height: 576,
+    plot: { left: 78, right: 770, top: 76, bottom: 322 },
+    text: { small: 32, label: 38, callout: 104, unit: 44 },
+    with: { x: 2027, y: 2028, dy: -30 },
+    without: { x: 2025.4, y: 2030, dy: 62 },
+    callout: { x: 916, anchor: 'end', below: true },
+  },
+} as const;
+
+const charts = Object.entries(layouts).map(([name, g]) => {
+  const round = (value: number): number => Math.round(value * 10) / 10;
+  const x = (year: number): number =>
+    round(g.plot.left + ((year - first.year) / (last.year - first.year)) * (g.plot.right - g.plot.left));
+  const y = (value: number): number =>
+    round(g.plot.top + ((AXIS.high - value) / (AXIS.high - AXIS.low)) * (g.plot.bottom - g.plot.top));
+  const path = (pick: (row: (typeof series)[number]) => number): string =>
+    series.map((row, index) => `${index === 0 ? 'M' : 'L'}${x(row.year)} ${y(pick(row))}`).join('');
+  const at = (year: number) =>
+    need(
+      series.find((row) => row.year === year),
+      `The year ${year} of the revenue`,
+    );
+
+  const top = y(last.with);
+  const bottom = y(last.without);
+  const middle = round((top + bottom) / 2);
+  const end = g.plot.right;
+  const bracket = end + (name === 'stage' ? 124 : 132);
+  return {
+    name,
+    g,
+    x,
+    y,
+    with: path((row) => row.with),
+    without: path((row) => row.without),
+    wash: `${path((row) => row.with)}${series
+      .toReversed()
+      .map((row) => `L${x(row.year)} ${y(row.without)}`)
+      .join('')}Z`,
+    top,
+    bottom,
+    middle,
+    end,
+    bracket,
+    labelWith: { x: x(g.with.x), y: round(y(at(g.with.y).with) + g.with.dy) },
+    labelWithout: { x: x(g.without.x), y: round(y(at(g.without.y).without) + g.without.dy) },
+  };
+});
+
+const whole = (value: number): string => String(Math.round(value));
+---
+
+<Slide id="business" theme="navy" notes={t.notes} {...Astro.props}>
+  <Headline id="business-title" lines={t.title} />
+
+  {charts.map(({ name, g, x, y, ...c }) => (
+    <svg
+      class="business__chart"
+      data-chart={name}
+      viewBox={`0 0 ${g.width} ${g.height}`}
+      role="img"
+      aria-label={t.summary}
+      data-in="3"
+    >
+      <text class="business__small" x="0" y={g.text.small} font-size={g.text.small}>
+        {t.axis}
+      </text>
+      {[AXIS.high, AXIS.low].map((value) => (
+        <>
+          <path class="business__grid" d={`M${g.plot.left} ${y(value)}H${g.plot.right}`} />
+          <text
+            class="business__small"
+            x={g.plot.left - 14}
+            y={y(value) + g.text.small * 0.36}
+            font-size={g.text.small}
+            text-anchor="end"
+          >
+            {value}
+          </text>
+        </>
+      ))}
+      {[first.year, last.year].map((year) => (
+        <text
+          class="business__small"
+          x={x(year)}
+          y={g.plot.bottom + g.text.small * 1.7}
+          font-size={g.text.small}
+          text-anchor={year === first.year ? 'start' : 'end'}
+        >
+          {year}
+        </text>
+      ))}
+
+      <path class="business__wash" d={c.wash} />
+      <path class="business__without" d={c.without} />
+      <path class="business__with" d={c.with} pathLength="1" />
+
+      <text class="business__label" x={c.labelWith.x} y={c.labelWith.y} font-size={g.text.label}>
+        {t.with}
+      </text>
+      <text class="business__label" x={c.labelWithout.x} y={c.labelWithout.y} font-size={g.text.label}>
+        {t.without}
+      </text>
+
+      {/* The last year: the two values, the bracket between them, and the gain. */}
+      <circle class="business__stop" cx={c.end} cy={c.top} r={g.text.label * 0.42} />
+      <circle class="business__stop" cx={c.end} cy={c.bottom} r={g.text.label * 0.42} />
+      <text class="business__label" x={c.end + 30} y={c.top + g.text.label * 0.36} font-size={g.text.label}>
+        {whole(last.with)}
+      </text>
+      <text class="business__label" x={c.end + 30} y={c.bottom + g.text.label * 0.36} font-size={g.text.label}>
+        {whole(last.without)}
+      </text>
+      {g.callout.below ? (
+        <path
+          class="business__bracket"
+          d={`M${c.bracket - 16} ${c.top}H${c.bracket}V${g.plot.bottom + g.text.small * 2.6}M${c.bracket - 16} ${c.bottom}H${c.bracket}`}
+        />
+      ) : (
+        <path
+          class="business__bracket"
+          d={`M${c.bracket - 16} ${c.top}H${c.bracket}V${c.bottom}H${c.bracket - 16}M${c.bracket} ${c.middle}H${g.callout.x - 22}`}
+        />
+      )}
+      <g class="business__callout" text-anchor={g.callout.anchor}>
+        <text
+          x={g.callout.x}
+          y={
+            g.callout.below
+              ? g.plot.bottom + g.text.small * 2.6 + g.text.callout * 1.02
+              : c.middle + g.text.callout * 0.1
+          }
+          font-size={g.text.callout}
+        >
+          {t.gain.value}
+        </text>
+        <text
+          class="business__unit"
+          x={g.callout.x}
+          y={
+            g.callout.below
+              ? g.plot.bottom + g.text.small * 2.6 + g.text.callout * 1.02 + g.text.unit * 1.25
+              : c.middle + g.text.callout * 0.1 + g.text.unit * 1.25
+          }
+          font-size={g.text.unit}
+        >
+          {t.gain.unit}
+        </text>
+      </g>
+    </svg>
+  ))}
+
+  <ul class="business__facts">
+    <li data-in="6">
+      <p class="t-hero">{t.breakEven.value}</p>
+      <p class="t-body">{t.breakEven.text}</p>
+    </li>
+    <li data-in="8">
+      <p class="business__value">
+        <span class="t-hero">{t.cost.value}</span>
+        <span class="t-body">{t.cost.unit}</span>
+      </p>
+      <p class="t-body">{t.cost.text}</p>
+    </li>
+  </ul>
+
+  <p class="slide__source t-small" data-in="10">
+    {t.source}
+  </p>
+</Slide>
+
+<style>
+  @import '../styles/media.css';
+
+  .business__chart {
+    width: 168rem;
+    margin-top: 3.4rem;
+    font-weight: 600;
+  }
+
+  .business__chart[data-chart='flow'] {
+    display: none;
+  }
+
+  .business__chart text {
+    fill: var(--fg);
+  }
+
+  .business__small {
+    opacity: 0.75;
+  }
+
+  .business__label {
+    font-weight: 800;
+  }
+
+  .business__grid {
+    fill: none;
+    stroke: var(--soft);
+    stroke-width: 3;
+  }
+
+  .business__wash {
+    fill: var(--accent);
+    opacity: 0.22;
+  }
+
+  /* Without the programme: a thin line of dashes. With the programme: the one strong line in the accent colour. */
+  .business__without {
+    fill: none;
+    stroke: var(--fg);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 3 14;
+  }
+
+  .business__with {
+    fill: none;
+    stroke: var(--with, var(--accent));
+    stroke-width: 12;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .business__stop {
+    fill: var(--bg);
+    stroke: var(--fg);
+    stroke-width: 6;
+  }
+
+  .business__bracket {
+    fill: none;
+    stroke: var(--fg);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .business__callout {
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+
+  .business__callout .business__unit {
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  /* The strong line draws itself from the first year to the last one. */
+  :global(.deck.is-live) .business__with {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  :global(.deck.is-live) .business.is-active .business__with {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.8s var(--ease) 0.7s;
+  }
+
+  .business__facts {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 10rem;
+    justify-content: start;
+    margin-top: 3.6rem;
+  }
+
+  .business__facts li {
+    display: flex;
+    gap: 3.4rem;
+    align-items: center;
+  }
+
+  .business__facts .t-hero {
+    font-size: 6rem;
+    line-height: 1;
+  }
+
+  .business__facts li > .t-body {
+    max-width: 44rem;
+  }
+
+  .business__value {
+    display: flex;
+    gap: 1.6rem;
+    align-items: baseline;
+    white-space: nowrap;
+  }
+
+  @media (--flow) {
+    .business__chart {
+      width: 100%;
+      margin: 0;
+    }
+
+    .business__chart[data-chart='stage'] {
+      display: none;
+    }
+
+    .business__chart[data-chart='flow'] {
+      display: block;
+    }
+
+    /* The chart and the two facts must fit a phone page of 192 rem. On a longer page, the space between them grows. */
+    .business__facts {
+      flex: 1;
+      grid-template-columns: 1fr;
+      gap: 4rem;
+      align-content: space-evenly;
+      margin: 0;
+    }
+
+    .business__facts li {
+      display: block;
+    }
+
+    .business__facts .t-hero {
+      font-size: 9rem;
+    }
+
+    .business__facts li > .t-body {
+      max-width: none;
+      margin-top: 1rem;
+      text-wrap: balance;
+    }
+  }
+</style>

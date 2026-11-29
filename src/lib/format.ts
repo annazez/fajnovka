@@ -7,7 +7,7 @@ import { languageTag, type Locale } from '../i18n/locales.ts';
 
 const NBSP = '\u00a0';
 
-export type Format = 'number' | 'percent' | 'czk' | 'mczk' | 'year';
+export type Format = 'number' | 'percent' | 'czk' | 'mczk' | 'short' | 'year';
 
 /** Plain number in the locale's style: `258,764` in English, `258 764` in Czech. */
 export function formatNumber(value: number, locale: Locale): string {
@@ -30,13 +30,16 @@ export function format(value: number, kind: Format, locale: Locale): string {
       return locale === 'cs' ? `${plain}${NBSP}Kč` : `CZK${NBSP}${plain}`;
     case 'mczk':
       return locale === 'cs' ? `${plain}${NBSP}mil.${NBSP}Kč` : `CZK${NBSP}${plain}${NBSP}million`;
+    // Millions of crowns in the short form of a chart label. Czech has one form for the two.
+    case 'short':
+      return locale === 'cs' ? `${plain}${NBSP}mil.${NBSP}Kč` : `CZK${NBSP}${plain}M`;
     case 'year':
       return String(value);
   }
 }
 
 const PLACEHOLDER = /\{(\w+)(?::(\w+))?\}/g;
-const formats: readonly string[] = ['number', 'percent', 'czk', 'mczk', 'year'];
+const formats: readonly string[] = ['number', 'percent', 'czk', 'mczk', 'short', 'year'];
 
 function isNumberKey(key: string): key is NumberKey {
   return Object.hasOwn(numbers, key);

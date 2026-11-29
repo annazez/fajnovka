@@ -28,43 +28,30 @@ export const cs: Dictionary = {
     slogan: 'Jezdi fajně. Žij Ostravou.',
     notes: 'Dobrý den. Jsme tým Fajnovka. Fajnovka je věrnostní program pro MHD v Ostravě.',
   },
-  paradox: {
-    title: ['Zastávka je blízko.', 'Místo ve voze je.', 'Přesto vítězí auto.'],
-    residents: 'lidí bydlí do {walkMinutes} minut od zastávky',
-    occupancy: 'míst obsazeno v páteční špičce',
-    source: 'MAPPA · API DPO',
+  problem: {
+    title: ['Zastávka je blízko.', 'Přesto vítězí auto.'],
+    cars: 'automobilová doprava od roku {reportFrom:year}',
+    riders: 'cestující MHD od roku {reportFrom:year}',
+    trend:
+      'Když to tak půjde dál, přijde DPO za {trendYears} let o dalších {ridersLostNext:percent} cestujících: asi o {fareLoss:mczk} ročně na jízdném.',
+    source:
+      'Celostátní sčítání dopravy ŘSD {reportFrom:year} a {reportTo:year} · Výroční zprávy DPO {reportFrom:year}–{reportTo:year} · odhad v cenách roku {reportTo:year}',
     notes:
-      'Ostrava má dobrou MHD. {residentsNearStop} lidí bydlí do {walkMinutes} minut chůze od zastávky. V páteční špičce bylo obsazeno jen {peakOccupancy:percent} míst. Zastávka je blízko, místo ve voze je, a přesto vítězí auto.',
-  },
-  leak: {
-    title: ['Každý rok ubude asi {yearlyDecline:percent} cestujících.', 'Malé kroky, velké změny.'],
-    caption: 'držitelů dlouhodobé jízdenky ročně odejde',
-    source: 'Výroční zprávy DPO {reportFrom:year}–{reportTo:year} · odhad z prodejů jízdenek DPO',
-    notes:
-      'Od roku {reportFrom:year} ztrácí ostravská MHD každý rok asi {yearlyDecline:percent} cestujících. Odhadujeme, že si každý rok neobnoví dlouhodobou jízdenku asi {nonRenewals} lidí. Aby se to zastavilo, stačí malé kroky.',
+      'Ostrava má dobrou MHD a zastávka je blízko. Přesto vítězí auto. Od roku {reportFrom:year} vzrostla automobilová doprava o {carTrafficGrowth:percent} a MHD ztratila {ridersLost:percent} cestujících. Když to tak půjde dál, přijde DPO za {trendYears} let o dalších {ridersLostNext:percent} cestujících. To je asi {fareLoss:mczk} ročně na jízdném.',
   },
   product: {
-    title: ['Věrnostní program města', 'na kartě, kterou už máte.'],
+    title: ['Odpovědí je Fajnovka.'],
     points: {
-      levels: 'Úrovně za roky s jízdenkou',
-      rewards: 'Odměny za fajnbody',
-      discounts: 'Zážitky a akce se slevou',
-      resume: 'Po pauze pokračujete tam, kde jste skončili',
+      card: 'ODISka v novém designu',
+      loyalty: 'Věrnostní program',
+      points: 'Fajnbody za jízdy MHD',
+      app: 'Zážitky a akce s Fajnappkou',
     },
-    card: { points: 'fajnbodů', level: 'Diamantová úroveň' },
     notes:
-      'Fajnovka je věrnostní program města na ODISce, kterou lidé už mají. Za každý rok s jízdenkou máte vyšší úroveň. Sbíráte fajnbody a měníte je za odměny: zážitky a akce ve městě se slevou. A po pauze pokračujete tam, kde jste skončili.',
-  },
-  journey: {
-    title: ['Výhoda přivede. Postup udrží.', 'Hrdost posílí vztah k městu.'],
-    jakub: ['Stěhuje se do Ostravy', 'Zkušební měsíc', 'ZOO za polovinu', 'Roční jízdenka'],
-    pavla: ['{pavlaYears} let s jízdenkou', 'Diamantová úroveň', 'Mění práci', 'Pauza bez ztráty úrovně'],
-    end: 'Jezdí dál',
-    notes:
-      'Jakub se stěhuje do Ostravy. Dostane zkušební měsíc, potom ZOO za polovinu a koupí si roční jízdenku. Pavla má jízdenku {pavlaYears} let a diamantovou úroveň. Když změní práci, jízdenku pozastaví a úroveň jí zůstane. Oba jezdí dál.',
+      'Odpovědí je Fajnovka. Dává ODISce nový design a dělá z ní věrnostní program. Za jízdy MHD sbíráte fajnbody. V aplikaci Fajnappka je měníte za zážitky a akce ve městě.',
   },
   evidence: {
-    title: ['Principy jsou ověřené.', 'Účinek v Ostravě změří pilot.'],
+    title: ['Proč Fajnovka dává smysl.'],
     items: {
       donors: {
         lead: 'Dárci krve',
@@ -78,65 +65,70 @@ export const cs: Dictionary = {
       },
       loyalty: {
         lead: '{loyaltyYears} let věrnostních programů',
-        text: 'ukazuje malý, ale kladný vliv na věrnost.',
+        text: 'ukazuje kladný vliv. Spoléhají na ně banky i supermarkety.',
         source: 'Belli a kol. 2022',
-      },
-      odiska: {
-        lead: 'ODISka',
-        text: 'už v kraji zlevnila vstup na hrady a zámky až o polovinu.',
-        source: 'S ODISkou na hrad, KODIS',
       },
     },
     notes:
-      'Ty principy fungují. Dárci krve darují častěji, když se blíží k další medaili. V Kodani i ve Stuttgartu zabrala jízdenka zdarma u lidí, kteří se právě stěhovali. {loyaltyYears} let věrnostních programů ukazuje malý, ale kladný vliv. Účinek v Ostravě změří pilot.',
+      'Proč Fajnovka dává smysl? Dárci krve darují častěji, když se blíží k další medaili. V Kodani i ve Stuttgartu zabrala jízdenka zdarma u lidí, kteří se právě stěhovali. A {loyaltyYears} let věrnostních programů ukazuje kladný vliv. Spoléhají na ně banky i supermarkety.',
   },
-  spread: {
-    title: ['Fajnovka se k lidem dostane', 'přes lidi, kterým věří.'],
+  trust: {
+    title: ['Lidé jdou za těmi, kterým věří.'],
     items: {
+      ambassadors: {
+        lead: 'Ambasadoři',
+        text: 'jsou známé tváře Ostravy, které jezdí MHD: sportovci, herci, muzikanti. Díky nim je MHD vidět a lidé jí věří.',
+      },
       employers: {
         lead: 'Zaměstnavatelé',
-        text: 'mohou dát Fajnovku jako benefit. Navrhujeme začít u zaměstnanců města.',
+        text: 'dávají Fajnovku jako benefit. Když jezdí kolegové, je MHD běžná cesta do práce.',
       },
       groups: {
         lead: 'Skupiny',
-        text: 'sdílejí jednu Fajnovku: rodina i přátelé.',
-      },
-      ambassadors: {
-        lead: 'Ambasadoři',
-        text: 'jsou známé osobnosti z Ostravy. Dělají z MHD věc prestiže.',
+        text: 'sbírají fajnbody společně a navzájem se motivují: rodina, přátelé i kolegové.',
       },
     },
     notes:
-      'Lidé se mění kvůli lidem, kterým věří. Zaměstnavatelé mohou dát Fajnovku jako benefit a navrhujeme začít u zaměstnanců města. Rodina nebo přátelé mohou sdílet skupinovou Fajnovku. Ambasadoři, známé osobnosti z Ostravy, mohou z MHD udělat věc prestiže.',
+      'Lidé jdou za těmi, kterým věří. Ambasadoři jsou známé tváře Ostravy, které jezdí MHD. Díky nim je MHD vidět a lidé jí věří. Zaměstnavatelé dávají Fajnovku jako benefit, takže kolegové jezdí společně. A skupiny, tedy rodina, přátelé nebo kolegové, sbírají fajnbody společně.',
   },
-  economics: {
-    title: ['Malý náklad,', 'který se do roku {paybackBase:year} vrátí.'],
-    share: 'toho, co město ročně platí DPO: {programmeCost:mczk}',
-    chart: 'Náklad na cestujícího za rok',
-    rows: {
-      return: 'Vrátit odešlého',
-      keep: 'Udržet stálého',
-      acquire: 'Získat nového z auta',
+  business: {
+    title: ['Zastavme odliv.', 'Získejme nové cestující.'],
+    axis: 'Tržby z předplatného, mil. Kč ročně',
+    with: 'S Fajnovkou',
+    without: 'Bez Fajnovky',
+    gain: { value: '+{revenueGain:short}', unit: 'ročně' },
+    summary:
+      'Čárový graf tržeb DPO z předplatného od roku {reportTo:year} do roku {revenueTo:year}. Bez Fajnovky klesnou na {revenueWithout} milionů korun ročně. S Fajnovkou zůstanou na {revenueWith} milionech.',
+    breakEven: { value: '{breakEvenYear:year}', text: 'od tohoto roku Fajnovka vydělá víc, než stojí' },
+    cost: {
+      value: '{programmeCost:short}',
+      unit: 'ročně',
+      text: '{compensationShare:percent} toho, co město platí DPO',
     },
-    payback: 'rok návratnosti',
-    scenario: 'Scénář',
-    scenarios: { worse: 'horší', base: 'základní', better: 'lepší' },
-    source: 'Odhad · Výroční zpráva DPO {reportTo:year}',
+    source:
+      'Základní scénář, hrubý odhad. Výroční zpráva DPO {reportTo:year}; manuál Fajnovky, kapitola {modelChapter}.',
     notes:
-      'Celý program stojí {programmeCost:mczk} ročně. To je {compensationShare:percent} toho, co město ročně platí DPO. Vrátit odešlého cestujícího stojí {costReturn:czk} ročně. Získat nového z auta stojí {costAcquire:czk}. V základním scénáři se program vrátí do roku {paybackBase:year}.',
+      'Podle trendu od roku {reportFrom:year} ztrácí DPO asi {yearlyDecline:percent} cestujících ročně a s nimi i tržby. S Fajnovkou zůstanou tržby z předplatného blízko dnešní úrovně: v roce {revenueTo:year} jsou o {revenueGain:mczk} ročně vyšší než bez ní. Program stojí {compensationShare:percent} toho, co město DPO už platí, a od roku {breakEvenYear:year} vydělá víc, než stojí.',
+  },
+  stories: {
+    title: ['Jak vidíme Fajnovku', 'za pár let.'],
+    note: 'Příběhy, které si představujeme. Lidé jsou smyšlení. Místa jsou skutečná a žádné z nich zatím není partnerem.',
+    list: 'Příběhy cestujících',
+    app: {
+      name: 'Fajnappka',
+      label: 'Náčrt aplikace Fajnappka',
+      points: 'fajnbodů',
+      use: 'Využít',
+      tabs: { card: 'Moje Fajnovka', offers: 'Nabídky', events: 'Akce', community: 'Komunita' },
+    },
+    notes:
+      'Takhle vidíme Fajnovku za pár let. Michael vezme děti na Landek, protože mu Fajnappka nabídne slevu za fajnbody. Anna ušetří na Colours of Ostrava. Fajnappka lidem ukazuje, co se v Ostravě děje, a MHD je tam doveze.',
   },
   ask: {
-    title: ['Stačí data a jeden obvod.'],
-    lead: 'A šest měsíců ukáže, zda Fajnovka přivádí a udržuje cestující.',
-    steps: [
-      { when: 'Jaro', what: 'výchozí měření' },
-      { when: 'Září', what: 'start v Porubě' },
-      { when: 'Každý měsíc', what: 'srovnání s Jihem' },
-      { when: 'Únor', what: 'vyhodnocení' },
-    ],
-    decisions: ['Rozšířit', 'Upravit', 'Ukončit'],
+    title: ['Přestaňme investovat do aut.', 'Investujme do cestujících.'],
+    address: 'Prezentace a kompletní manuál',
     notes:
-      'Žádáme dvě věci: data z ODIS a jeden městský obvod. Pilot trvá šest měsíců v Porubě, pro srovnání slouží Jih, a stojí {pilotCost:mczk}. Potom rozhodnou čísla: rozšířit, upravit, nebo ukončit. Malé kroky, velké změny. Děkujeme.',
+      'Přestaňme tedy investovat do aut a začněme investovat do cestujících. Fajnovka stojí {programmeCost:mczk} ročně a od roku {breakEvenYear:year} vydělá víc, než stojí. Děkujeme.',
   },
   manual: {
     title: 'Kompletní manuál',
@@ -165,6 +157,11 @@ export const cs: Dictionary = {
       scenarios: { worse: 'Pesimistický', base: 'Základní', better: 'Optimistický' },
       revenue: { with: 'S Fajnovkou', without: 'Bez Fajnovky' },
       budget: { shared: 'Společné náklady' },
+      levers: {
+        return: 'Vrátit odešlého',
+        keep: 'Udržet stálého',
+        acquire: 'Získat nového z auta',
+      },
       region: {
         city: 'DPO a město',
         kodis: 'KODIS',
