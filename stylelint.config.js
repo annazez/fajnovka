@@ -42,7 +42,7 @@ export default {
       files: ['src/styles/tokens.css', 'src/styles/stage.css', 'src/styles/reset.css'],
       rules: { 'unit-disallowed-list': null },
     },
-    // The manual is a document: its print rules use the units of paper.
-    { files: ['src/styles/manual.css'], rules: { 'unit-disallowed-list': null } },
+    // The manual and the print form of the deck are documents: their print rules use the units of paper.
+    { files: ['src/styles/manual.css', 'src/styles/print.css'], rules: { 'unit-disallowed-list': null } },
   ],
 };
