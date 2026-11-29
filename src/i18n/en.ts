@@ -115,7 +115,7 @@ export const en = {
   },
   stories: {
     title: lines('How we see Fajnovka', 'in a few years.'),
-    note: 'Stories we imagine happening with Fajnovka. No place in them is a partner yet.',
+    note: 'Stories we imagine happening with Fajnovka.',
     list: 'Stories of riders',
     app: {
       name: 'Fajnappka',

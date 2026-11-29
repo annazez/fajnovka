@@ -112,7 +112,7 @@ export const cs: Dictionary = {
   },
   stories: {
     title: ['Jak vidíme Fajnovku', 'za pár let.'],
-    note: 'Příběhy, které si s Fajnovkou představujeme. Žádné místo v nich zatím není partnerem.',
+    note: 'Příběhy, které si s Fajnovkou představujeme.',
     list: 'Příběhy cestujících',
     app: {
       name: 'Fajnappka',
