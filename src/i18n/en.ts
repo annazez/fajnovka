@@ -36,8 +36,7 @@ export const en = {
     title: lines('The stop is near.', 'Still, the car wins.'),
     cars: 'car traffic since {reportFrom:year}',
     riders: 'public transport riders since {reportFrom:year}',
-    trend:
-      'If this continues, DPO loses another {ridersLostNext:percent} of riders in {trendYears} years: about {fareLoss:mczk} a year in fares.',
+    trend: 'On this trend: about {fareLoss:mczk} a year less in fares after {trendYears} years.',
     source:
       'ŘSD traffic census {reportFrom:year} and {reportTo:year} · DPO annual reports {reportFrom:year}–{reportTo:year} · estimate in prices of {reportTo:year}',
     notes:
@@ -81,15 +80,15 @@ export const en = {
     items: {
       ambassadors: {
         lead: 'Ambassadors',
-        text: 'are well-known people of Ostrava who ride too: athletes, actors, musicians. They make public transport visible and trusted.',
+        text: 'ride too: athletes, actors and musicians of Ostrava.',
       },
       employers: {
         lead: 'Employers',
-        text: 'give Fajnovka as a benefit. When colleagues ride, public transport is the normal way to work.',
+        text: 'give Fajnovka to their staff as a benefit.',
       },
       groups: {
         lead: 'Groups',
-        text: 'collect fajnpoints together and motivate each other: a family, friends or colleagues.',
+        text: 'collect fajnpoints together: families, friends, colleagues.',
       },
     },
     notes:
@@ -97,10 +96,10 @@ export const en = {
   },
   business: {
     title: lines('Stop the leak.', 'Win new riders.'),
-    axis: 'Pass revenue, CZK million a year',
+    axis: 'Pass revenue, CZK million a year, estimate',
     with: 'With Fajnovka',
     without: 'Without Fajnovka',
-    gain: { value: '+{revenueGain:short}', unit: 'a year' },
+    gain: { value: '+{revenueGain:short}', unit: 'a year', text: 'more pass revenue in {revenueTo:year}' },
     summary:
       'Line chart of the pass revenue of DPO from {reportTo:year} to {revenueTo:year}. Without Fajnovka, it falls to {revenueWithout} million crowns a year. With Fajnovka, it stays at {revenueWith} million.',
     breakEven: { value: '{breakEvenYear:year}', text: 'from this year, Fajnovka earns more than it costs' },
@@ -109,8 +108,7 @@ export const en = {
       unit: 'a year',
       text: '{compensationShare:percent} of what the city pays DPO',
     },
-    source:
-      'Base scenario, rough estimate. DPO annual report {reportTo:year}; Fajnovka manual, chapter {modelChapter}.',
+    source: 'DPO annual report {reportTo:year}',
     notes:
       'On the trend since {reportFrom:year}, DPO loses about {yearlyDecline:percent} of its riders a year, and the revenue with them. With Fajnovka, the pass revenue stays near the level of today: in {revenueTo:year}, it is {revenueGain:mczk} a year higher than without it. The programme costs {compensationShare:percent} of what the city already pays DPO, and from {breakEvenYear:year} it earns more than it costs.',
   },

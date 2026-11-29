@@ -82,7 +82,6 @@ export const numbers = {
     'estimate',
     'The yearly cost as a share of the compensation that the city pays to DPO (CZK 2 087 million, annual report 2025)',
   ),
-  modelChapter: entry(8, 'fact', 'The chapter of the manual with the ten-year model'),
 
   // Charts of the manual
   costReturn: entry(95, 'estimate', 'Cost of one net passenger-year, win-back, CZK'),

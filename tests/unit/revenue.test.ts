@@ -3,7 +3,6 @@ import { describe, expect, test } from 'vitest';
 import { passRevenue, tenYears } from '../../src/data/model.ts';
 import { numbers } from '../../src/data/numbers.ts';
 import { breakEvenYear, revenueByYear } from '../../src/lib/revenue.ts';
-import { chapters } from './manual-content.ts';
 
 describe('revenue from long-term passes', () => {
   const series = revenueByYear();
@@ -37,10 +36,5 @@ describe('revenue from long-term passes', () => {
 
   test('a cost that the extra revenue never reaches has no year', () => {
     expect(breakEvenYear(1000)).toBeUndefined();
-  });
-
-  test('the source line of slide 6 names the chapter with the model', () => {
-    const chapter = chapters.en.find(({ name }) => name.endsWith('ten-years'));
-    expect(chapter?.order).toBe(numbers.modelChapter.value);
   });
 });

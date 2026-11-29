@@ -33,8 +33,7 @@ export const cs: Dictionary = {
     title: ['Zastávka je blízko.', 'Přesto vítězí auto.'],
     cars: 'automobilová doprava od roku {reportFrom:year}',
     riders: 'cestující MHD od roku {reportFrom:year}',
-    trend:
-      'Když to tak půjde dál, přijde DPO za {trendYears} let o dalších {ridersLostNext:percent} cestujících: asi o {fareLoss:mczk} ročně na jízdném.',
+    trend: 'Při tomto trendu za {trendYears} let asi o {fareLoss:mczk} ročně méně na jízdném.',
     source:
       'Celostátní sčítání dopravy ŘSD {reportFrom:year} a {reportTo:year} · Výroční zprávy DPO {reportFrom:year}–{reportTo:year} · odhad v cenách roku {reportTo:year}',
     notes:
@@ -78,15 +77,15 @@ export const cs: Dictionary = {
     items: {
       ambassadors: {
         lead: 'Ambasadoři',
-        text: 'jsou známé tváře Ostravy, které jezdí MHD: sportovci, herci, muzikanti. Díky nim je MHD vidět a lidé jí věří.',
+        text: 'jezdí taky: sportovci, herci a muzikanti z Ostravy.',
       },
       employers: {
         lead: 'Zaměstnavatelé',
-        text: 'dávají Fajnovku jako benefit. Když jezdí kolegové, je MHD běžná cesta do práce.',
+        text: 'dávají Fajnovku zaměstnancům jako benefit.',
       },
       groups: {
         lead: 'Skupiny',
-        text: 'sbírají fajnbody společně a navzájem se motivují: rodina, přátelé i kolegové.',
+        text: 'sbírají fajnbody společně: rodiny, přátelé, kolegové.',
       },
     },
     notes:
@@ -94,10 +93,10 @@ export const cs: Dictionary = {
   },
   business: {
     title: ['Zastavme odliv.', 'Získejme nové cestující.'],
-    axis: 'Tržby z předplatného, mil. Kč ročně',
+    axis: 'Tržby z předplatného, mil. Kč ročně, odhad',
     with: 'S Fajnovkou',
     without: 'Bez Fajnovky',
-    gain: { value: '+{revenueGain:short}', unit: 'ročně' },
+    gain: { value: '+{revenueGain:short}', unit: 'ročně', text: 'navíc z předplatného v roce {revenueTo:year}' },
     summary:
       'Čárový graf tržeb DPO z předplatného od roku {reportTo:year} do roku {revenueTo:year}. Bez Fajnovky klesnou na {revenueWithout} milionů korun ročně. S Fajnovkou zůstanou na {revenueWith} milionech.',
     breakEven: { value: '{breakEvenYear:year}', text: 'od tohoto roku Fajnovka vydělá víc, než stojí' },
@@ -106,8 +105,7 @@ export const cs: Dictionary = {
       unit: 'ročně',
       text: '{compensationShare:percent} toho, co město platí DPO',
     },
-    source:
-      'Základní scénář, hrubý odhad. Výroční zpráva DPO {reportTo:year}; manuál Fajnovky, kapitola {modelChapter}.',
+    source: 'Výroční zpráva DPO {reportTo:year}',
     notes:
       'Podle trendu od roku {reportFrom:year} ztrácí DPO asi {yearlyDecline:percent} cestujících ročně a s nimi i tržby. S Fajnovkou zůstanou tržby z předplatného blízko dnešní úrovně: v roce {revenueTo:year} jsou o {revenueGain:mczk} ročně vyšší než bez ní. Program stojí {compensationShare:percent} toho, co město DPO už platí, a od roku {breakEvenYear:year} vydělá víc, než stojí.',
   },
