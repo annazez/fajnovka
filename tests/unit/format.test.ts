@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 
 import { numbers } from '../../src/data/numbers.ts';
-import { fill, format, formatNumber, insert, percentSign } from '../../src/lib/format.ts';
+import { fill, format, formatNumber, formatOrdinal, insert, percentSign } from '../../src/lib/format.ts';
 
 describe('number formats', () => {
   test('each language groups digits in its own way', () => {
@@ -23,6 +23,28 @@ describe('number formats', () => {
     expect(format(7.2, 'short', 'cs')).toBe('7,2\u00a0mil.\u00a0Kč');
     expect(format(2034, 'year', 'cs')).toBe('2034');
     expect(format(2034, 'number', 'en')).toBe('2,034');
+  });
+});
+
+describe('places in a ranking', () => {
+  test('English gives the ending of each ordinal number', () => {
+    expect([1, 2, 3, 4, 11, 12, 13, 21, 22, 23, 101].map((value) => formatOrdinal(value, 'en'))).toEqual([
+      '1st',
+      '2nd',
+      '3rd',
+      '4th',
+      '11th',
+      '12th',
+      '13th',
+      '21st',
+      '22nd',
+      '23rd',
+      '101st',
+    ]);
+  });
+
+  test('Czech writes a full stop after the number', () => {
+    expect([1, 2, 10].map((value) => formatOrdinal(value, 'cs'))).toEqual(['1.', '2.', '10.']);
   });
 });
 

@@ -114,17 +114,22 @@ export const en = {
   },
   stories: {
     title: lines('How we see Fajnovka', 'in a few years.'),
-    note: 'Stories that we imagine. The people are not real. The places are real, and none of them is a partner yet.',
+    note: 'Stories we imagine happening with Fajnovka. No place in them is a partner yet.',
     list: 'Stories of riders',
     app: {
       name: 'Fajnappka',
       label: 'Sketch of the Fajnappka application',
       points: 'fajnpoints',
       use: 'Use',
+      trip: 'for the trip there',
+      plan: 'Plan the trip',
+      group: 'in your group this month',
+      gift: 'as a gift',
+      accept: 'Accept',
       tabs: { card: 'My Fajnovka', offers: 'Offers', events: 'Events', community: 'Community' },
     },
     notes:
-      'This is how we see Fajnovka in a few years. Michael takes his children to Landek, because Fajnappka offers him a discount for his fajnpoints. Anna saves money on Colours of Ostrava. Fajnappka shows people what happens in Ostrava, and public transport takes them there.',
+      'This is how we see Fajnovka in a few years. Michael takes his children to Landek, because Fajnappka offers him a discount for his fajnpoints. Ema saves money on Colours of Ostrava. An office competes over who rides the most. Fajnappka shows people what happens in Ostrava, and public transport takes them there.',
   },
   ask: {
     title: lines('Stop investing in cars.', 'Start investing in riders.'),

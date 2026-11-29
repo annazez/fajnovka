@@ -63,6 +63,16 @@ Only `transform` and `opacity` change, so the browser can run the scene off the 
 
 The trams are about as full as the real vehicles of DPO at this minute. The page asks its own server function, never a third party. If the function does not answer, the scene uses a stored reading.
 
+## The stories
+
+Slide 7 shows one story at a time: a person, a place of Ostrava, and what Fajnovka or Fajnappka changed. The sketch of the application next to it shows the screen of the same story: an offer, an event, a ranking or a gift.
+
+1. `src/i18n/stories.ts` gives the stories in the two languages, with the values of their screens.
+2. `src/lib/stories.ts` says which story comes next and which places the line with stops shows.
+3. `src/scripts/scenes/stories.ts` shows the next story after `STORY_TIME`, while motion runs.
+
+Without motion, and in the print form, the slide shows the first story. Each visit of the slide starts with it. All stories share one cell of a grid, so the card and the line keep their size when the next story comes.
+
 ## The manual
 
 1. A chapter is one Markdown file for each language. `src/content.config.ts` checks its title and its place.

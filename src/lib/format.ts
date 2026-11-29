@@ -15,6 +15,16 @@ export function formatNumber(value: number, locale: Locale): string {
 }
 
 /** The percent sign follows the number directly in English and after a space in Czech. */
+/** English endings of an ordinal number, by the plural rule of the number: 1st, 2nd, 3rd, 4th, 11th, 21st. */
+const ORDINAL_ENDINGS: Partial<Record<Intl.LDMLPluralRule, string>> = { one: 'st', two: 'nd', few: 'rd' };
+
+/** A place in a ranking: "2nd" in English, "2." in Czech. */
+export function formatOrdinal(value: number, locale: Locale): string {
+  if (locale === 'cs') return `${formatNumber(value, locale)}.`;
+  const rule = new Intl.PluralRules(languageTag[locale], { type: 'ordinal' }).select(value);
+  return `${formatNumber(value, locale)}${ORDINAL_ENDINGS[rule] ?? 'th'}`;
+}
+
 export function percentSign(locale: Locale): string {
   return locale === 'cs' ? `${NBSP}%` : '%';
 }

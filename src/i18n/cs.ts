@@ -111,17 +111,22 @@ export const cs: Dictionary = {
   },
   stories: {
     title: ['Jak vidíme Fajnovku', 'za pár let.'],
-    note: 'Příběhy, které si představujeme. Lidé jsou smyšlení. Místa jsou skutečná a žádné z nich zatím není partnerem.',
+    note: 'Příběhy, které si s Fajnovkou představujeme. Žádné místo v nich zatím není partnerem.',
     list: 'Příběhy cestujících',
     app: {
       name: 'Fajnappka',
       label: 'Náčrt aplikace Fajnappka',
       points: 'fajnbodů',
       use: 'Využít',
+      trip: 'za cestu tam',
+      plan: 'Najít spoj',
+      group: 'místo ve skupině za měsíc',
+      gift: 'jako dárek',
+      accept: 'Přijmout',
       tabs: { card: 'Moje Fajnovka', offers: 'Nabídky', events: 'Akce', community: 'Komunita' },
     },
     notes:
-      'Takhle vidíme Fajnovku za pár let. Michael vezme děti na Landek, protože mu Fajnappka nabídne slevu za fajnbody. Anna ušetří na Colours of Ostrava. Fajnappka lidem ukazuje, co se v Ostravě děje, a MHD je tam doveze.',
+      'Takhle vidíme Fajnovku za pár let. Michael vezme děti na Landek, protože mu Fajnappka nabídne slevu za fajnbody. Ema ušetří na Colours of Ostrava. Celá kancelář soutěží, kdo najezdí nejvíc. Fajnappka lidem ukazuje, co se v Ostravě děje, a MHD je tam doveze.',
   },
   ask: {
     title: ['Přestaňme investovat do aut.', 'Investujme do cestujících.'],

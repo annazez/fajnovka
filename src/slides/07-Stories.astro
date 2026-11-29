@@ -4,36 +4,84 @@ import Icon from '../components/Icon.astro';
 import Slide from '../components/Slide.astro';
 import { useDictionary } from '../i18n/index.ts';
 import { toLocale } from '../i18n/locales.ts';
-import { FEATURED, stories } from '../i18n/stories.ts';
-import { format, formatNumber } from '../lib/format.ts';
+import { stories, type Screen } from '../i18n/stories.ts';
+import { format, formatNumber, formatOrdinal } from '../lib/format.ts';
 import { need } from '../lib/need.ts';
+import { TAB_OF, stopsFrom } from '../lib/stories.ts';
 import { typeset } from '../lib/typeset.ts';
 
 const locale = toLocale(Astro.currentLocale);
 const t = useDictionary(locale).stories;
 
-/** The stops that the line shows at one time. */
-const STOPS = 4;
+/** The stops that the line shows at one time. The styles give the line the same number of columns. */
+const STOPS = 3;
 /** Fajnpoints of the member in the sketch. An example. */
 const BALANCE = 1240;
+/** A ranking shows the first three places of the group as bars. The styles give their heights. */
+const PLACES = [1, 2, 3] as const;
 
-const featured = stories.slice(0, FEATURED).map((story) => ({
+const reel = stories.map((story) => ({
   ...story,
   text: typeset(story[locale], locale),
   place: locale === 'cs' ? (story.placeCs ?? story.place) : story.place,
 }));
-const first = need(featured[0], 'The first story');
-// The still picture of the application shows an offer. The first story must have one.
-const offer = first.screen;
-if (offer.kind !== 'offer') throw new Error('The first story has no offer for the application.');
-const deal = `−${format(offer.percent, 'percent', locale)}`;
-const price = `${formatNumber(offer.points, locale)} ${t.app.points}`;
+// The still picture and the print form show the first story. Its sketch must show an offer.
+if (need(reel[0], 'The first story').screen.kind !== 'offer') throw new Error('The first story has no offer.');
+
+const points = (value: number): string => `${formatNumber(value, locale)} ${t.app.points}`;
+
+/** What the sketch shows with a story: the big value, the line under it, the button, and the words for a screen reader. */
+function viewOf(screen: Screen, place: string) {
+  switch (screen.kind) {
+    case 'offer': {
+      const deal = `−${format(screen.percent, 'percent', locale)}`;
+      return { icon: 'discount', place, big: deal, small: points(screen.points), button: t.app.use } as const;
+    }
+    case 'event':
+      return {
+        icon: 'tram',
+        place,
+        big: `+${formatNumber(screen.points, locale)}`,
+        small: `${t.app.points} ${t.app.trip}`,
+        button: t.app.plan,
+      } as const;
+    case 'ranking':
+      // The bars of the ranking take the place of a button.
+      return { icon: 'group', place, big: formatOrdinal(screen.rank, locale), small: t.app.group, button: '' } as const;
+    case 'gift':
+      return {
+        icon: 'points',
+        place,
+        big: `+${formatNumber(screen.points, locale)}`,
+        small: `${t.app.points} ${t.app.gift}`,
+        button: t.app.accept,
+      } as const;
+  }
+}
+
+const views = reel.map((story) => {
+  const view = viewOf(story.screen, story.place);
+  return {
+    id: story.id,
+    kind: story.screen.kind,
+    rank: story.screen.kind === 'ranking' ? story.screen.rank : 0,
+    tab: TAB_OF[story.screen.kind],
+    // An offer has two values: the discount and its price. The other screens have one value and its words.
+    label: typeset(
+      `${t.app.label}: ${view.place}, ${view.big}${story.screen.kind === 'offer' ? ',' : ''} ${view.small}`,
+      locale,
+    ),
+    ...view,
+    small: typeset(view.small, locale),
+  };
+});
+const first = need(views[0], 'The first view');
 
 const tabs = [
-  { icon: 'card', name: t.app.tabs.card },
-  { icon: 'discount', name: t.app.tabs.offers },
-  { icon: 'points', name: t.app.tabs.events },
-  { icon: 'group', name: t.app.tabs.community },
+  { icon: 'card', name: 'card' },
+  { icon: 'discount', name: 'offers' },
+  { icon: 'points', name: 'events' },
+  { icon: 'group', name: 'community' },
 ] as const;
 ---
 
@@ -41,9 +89,9 @@ const tabs = [
   <Headline id="stories-title" lines={t.title} />
 
   <div class="stories__reel">
-    <ul class="stories__list" aria-label={t.list}>
-      {featured.map((story, index) => (
-        <li class="story" data-in={index === 0 ? 3 : undefined} hidden={index > 0}>
+    <ul class="stories__list" aria-label={t.list} data-in="3">
+      {reel.map((story, index) => (
+        <li class="story" data-story={story.id} data-place={story.place} hidden={index > 0}>
           <p class="t-body">{story.text}</p>
           <p class="t-body">
             <strong>
@@ -54,15 +102,15 @@ const tabs = [
       ))}
     </ul>
 
-    {/* The line with stops: the places of this story and of the next ones. */}
+    {/* The line with stops: the place of this story and of the next ones. The script moves it. */}
     <ol class="stories__line t-small" aria-hidden="true" data-in="6">
-      {featured.slice(0, STOPS).map((story, index) => (
-        <li class:list={{ 'is-current': index === 0 }}>{story.place}</li>
+      {stopsFrom(0, reel.length, STOPS).map((index, slot) => (
+        <li class:list={{ 'is-current': slot === 0 }}>{reel[index]?.place}</li>
       ))}
     </ol>
   </div>
 
-  <div class="app" role="img" aria-label={`${t.app.label}: ${first.place}, ${deal}, ${price}`} data-in="4">
+  <div class="app" role="img" aria-label={first.label} data-in="4">
     <div class="app__screen" aria-hidden="true">
       <p class="app__head">
         <b>{t.app.name}</b>
@@ -72,19 +120,37 @@ const tabs = [
         </span>
       </p>
 
-      <div class="app__offer">
-        <span class="app__badge">
-          <Icon name="discount" />
-        </span>
-        <p class="app__place">{first.place}</p>
-        <p class="app__deal">{deal}</p>
-        <p class="app__price">{price}</p>
-        <span class="app__button">{t.app.use}</span>
+      <div class="app__views">
+        {views.map((view, index) => (
+          <div
+            class="app__view"
+            data-story={view.id}
+            data-kind={view.kind}
+            data-tab={view.tab}
+            data-label={view.label}
+            hidden={index > 0}
+          >
+            <span class="app__badge">
+              <Icon name={view.icon} />
+            </span>
+            <p class="app__place">{view.place}</p>
+            <p class="app__big">{view.big}</p>
+            {view.kind === 'ranking' && (
+              <span class="app__bars">
+                {PLACES.map((place) => (
+                  <i class:list={{ 'is-you': place === view.rank }} />
+                ))}
+              </span>
+            )}
+            <p class="app__small">{view.small}</p>
+            {view.button && <span class="app__button">{view.button}</span>}
+          </div>
+        ))}
       </div>
 
       <ul class="app__tabs">
-        {tabs.map(({ icon }, index) => (
-          <li class:list={{ 'is-current': index === 1 }}>
+        {tabs.map(({ icon, name }) => (
+          <li data-tab={name} class:list={{ 'is-current': name === first.tab }}>
             <Icon name={icon} />
           </li>
         ))}
@@ -96,6 +162,10 @@ const tabs = [
     {t.note}
   </p>
 </Slide>
+
+<script>
+  import '../scripts/scenes/stories.ts';
+</script>
 
 <style>
   @import '../styles/media.css';
@@ -111,8 +181,17 @@ const tabs = [
     margin-bottom: 6rem;
   }
 
+  /*
+   * All stories share one cell of a grid. The cell is as high as the longest story, so the card and the line under it
+   * keep their place when the next story comes. A hidden story keeps its space.
+   */
+  .stories__list {
+    display: grid;
+  }
+
   .story {
     display: grid;
+    grid-area: 1 / 1;
     gap: 2.4rem;
     min-height: 26rem;
     padding: 4.4rem 5.4rem;
@@ -121,13 +200,19 @@ const tabs = [
   }
 
   .story[hidden] {
+    display: grid;
+    visibility: hidden;
+  }
+
+  /* The phone has a fixed size: a screen of the sketch can be shorter or longer, and the tabs stay at the bottom. */
+  .app__view[hidden] {
     display: none;
   }
 
   .stories__line {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     padding-top: 5.6rem;
   }
 
@@ -227,7 +312,7 @@ const tabs = [
     height: 1.5em;
   }
 
-  .app__offer {
+  .app__view {
     display: grid;
     gap: 1.4em;
     justify-items: start;
@@ -235,6 +320,37 @@ const tabs = [
     padding: 3.2em;
     border: 0.5em solid var(--fg);
     border-radius: 3.6em;
+  }
+
+  /* A ranking: three bars, and the bar of the member in the accent colour. */
+  .app__bars {
+    display: flex;
+    gap: 1.2em;
+    align-items: end;
+    height: 9em;
+    margin-top: 0.6em;
+  }
+
+  .app__bars i {
+    width: 5em;
+    border-radius: 1em 1em 0 0;
+    background: var(--soft);
+  }
+
+  .app__bars i:nth-child(1) {
+    height: 100%;
+  }
+
+  .app__bars i:nth-child(2) {
+    height: 84%;
+  }
+
+  .app__bars i:nth-child(3) {
+    height: 70%;
+  }
+
+  .app__bars .is-you {
+    background: var(--accent);
   }
 
   .app__badge {
@@ -260,14 +376,14 @@ const tabs = [
     line-height: 1.15;
   }
 
-  .app__deal {
+  .app__big {
     font-size: 8.4em;
     font-weight: 900;
     line-height: 0.95;
     letter-spacing: -0.03em;
   }
 
-  .app__price {
+  .app__small {
     font-size: 2.5em;
     font-weight: 600;
   }
@@ -280,6 +396,7 @@ const tabs = [
     color: var(--bg);
     font-size: 2.6em;
     font-weight: 800;
+    white-space: nowrap;
   }
 
   .app__tabs {
@@ -360,7 +477,7 @@ const tabs = [
       margin-top: 0;
     }
 
-    .app__offer {
+    .app__view {
       grid-template-columns: auto 1fr auto;
       gap: 0.4em 3em;
       align-items: center;
