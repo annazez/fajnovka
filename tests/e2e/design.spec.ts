@@ -41,27 +41,36 @@ test.describe('design rules', () => {
     for (const [index, gap] of gaps.entries()) expect(gap, `gap ${index + 1}`).toBeGreaterThanOrEqual(LETTER_GAP);
   });
 
-  test('each pictogram follows the drawing rules', async ({ page }) => {
+  test('each pictogram follows the drawing rules', async ({ page }, info) => {
     await openDeck(page);
+    // A layout can leave a pictogram out, and a browser cannot measure a drawing that it does not draw.
+    // The stage draws each pictogram, so each one has its measurement there.
+    const all = page.locator('svg.icon');
+    const drawn = await all.evaluateAll((list) => list.filter((icon) => icon.getClientRects().length > 0).length);
+    if (!isPhone(info)) expect(drawn).toBe(await all.count());
+
     const icons = await page.evaluate(() =>
-      Array.from(document.querySelectorAll<SVGSVGElement>('svg.icon'), (icon) => {
-        const box = icon.getBBox();
-        const parts = Array.from(icon.children, (part) => part.classList);
-        const firstLine = parts.findIndex((part) => part.contains('line'));
-        return {
-          slide: icon.closest('.slide')?.id ?? '',
-          box: { left: box.x, top: box.y, right: box.x + box.width, bottom: box.y + box.height },
-          lines: Array.from(icon.querySelectorAll('.line'), (line) => {
-            const { fill, strokeWidth, strokeLinecap, strokeLinejoin } = getComputedStyle(line);
-            return { fill, width: Number.parseFloat(strokeWidth), cap: strokeLinecap, join: strokeLinejoin };
-          }),
-          // An accent shape that comes after a line can cover the line.
-          accentAfterLine: parts.some(
-            (part, index) => firstLine >= 0 && index > firstLine && part.contains('accent') && !part.contains('line'),
-          ),
-        };
-      }),
+      Array.from(document.querySelectorAll<SVGSVGElement>('svg.icon'))
+        .filter((icon) => icon.getClientRects().length > 0)
+        .map((icon) => {
+          const box = icon.getBBox();
+          const parts = Array.from(icon.children, (part) => part.classList);
+          const firstLine = parts.findIndex((part) => part.contains('line'));
+          return {
+            slide: icon.closest('.slide')?.id ?? '',
+            box: { left: box.x, top: box.y, right: box.x + box.width, bottom: box.y + box.height },
+            lines: Array.from(icon.querySelectorAll('.line'), (line) => {
+              const { fill, strokeWidth, strokeLinecap, strokeLinejoin } = getComputedStyle(line);
+              return { fill, width: Number.parseFloat(strokeWidth), cap: strokeLinecap, join: strokeLinejoin };
+            }),
+            // An accent shape that comes after a line can cover the line.
+            accentAfterLine: parts.some(
+              (part, index) => firstLine >= 0 && index > firstLine && part.contains('accent') && !part.contains('line'),
+            ),
+          };
+        }),
     );
+    expect(icons).toHaveLength(drawn);
     expect(icons.length).toBeGreaterThanOrEqual(12);
 
     for (const { slide, box, lines, accentAfterLine } of icons) {
