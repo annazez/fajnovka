@@ -23,7 +23,8 @@ Vitest runs the files in `tests/unit/`. The coverage limit for `src/lib` is 100 
 | `scene`, `path` | The model of the tram scene and the geometry of its lines |
 | `figures`, `markdown` | The charts and the Markdown rules of the manual |
 | `revenue`, `tilt` | The chart of slide 6 comes from the model; the card of slide 3 never turns over |
-| `manual`, `pdf` | The two languages have the same chapters, blocks and links; the PDF files are complete |
+| `manual`, `pdf` | The two languages have the same chapters, blocks and links; the PDF files of the manual and the deck are complete |
+| `stories`, `qr` | The stories of slide 7 and their reel; the QR code of slide 8 gives the address back |
 | `typeset` | A number stays on one line with its unit and its currency |
 | `agents`, `tools` | The files and tools for AI agents |
 | `occupancy`, `live` | The reading of DPO: the server function and the page |
@@ -41,6 +42,8 @@ Playwright runs the files in `tests/e2e/` in six projects: Chromium, Firefox and
 | `scene`         | The tram scene: one passenger at a time, the ring, the still picture |
 | `live`          | The live data: one request, a safe fallback, no restart of the trams |
 | `manual`        | Contents, charts, tables, the PDF, print                             |
+| `stories`       | The reel of slide 7: the next story, the pause, a new visit          |
+| `print`         | The print form of the deck, the print button, the PDF, the QR code   |
 | `agents`        | The files and the browser tools for AI agents                        |
 | `share`         | The preview of a shared link: Open Graph data, the picture of today  |
 | `security`      | The content policy stops scripts and styles from outside the build   |
@@ -116,4 +119,4 @@ Do these checks before an important talk and after a large change.
 4. Zoom the browser to 400 % and read one slide and one chapter.
 5. Turn on "reduce motion" in the system and look at each slide.
 6. Turn off the network after the first load and go through the deck.
-7. Print one PDF of the manual and read its contents page.
+7. Print one PDF of the manual and read its contents page. Open one PDF of the deck and look at each page.

@@ -37,3 +37,22 @@ export async function titleSignature(page: Page): Promise<string> {
   });
   return createHash('sha256').update(content).digest('hex');
 }
+
+/**
+ * The signature of the deck: one hash of the text and the shapes of all slides, as the print form shows them.
+ * The controls and the speaker text are not in the print form, so they are not in the signature.
+ * The trams and passengers of the first slide are not in it either: they follow the live data.
+ */
+export async function deckSignature(page: Page): Promise<string> {
+  const content = await page.locator('.stage').evaluate((stage) => {
+    const copy = stage.cloneNode(true) as HTMLElement;
+    for (const part of copy.querySelectorAll('.controls, .notes')) part.remove();
+    const text = copy.textContent.replace(/\s+/g, ' ').trim();
+    const names = ['d', 'x', 'y', 'width', 'height', 'cx', 'cy', 'r'];
+    const shapes = [...copy.querySelectorAll('svg path, svg rect, svg circle')]
+      .map((shape) => names.map((name) => shape.getAttribute(name) ?? '').join(' '))
+      .join('|');
+    return `${text}\n${shapes}`;
+  });
+  return createHash('sha256').update(content).digest('hex');
+}

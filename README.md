@@ -2,7 +2,7 @@
 
 Web presentation for the pitch of Fajnovka, a proposed public transport loyalty programme for Ostrava (MSIC LabZero 2026), and the full manual of the proposal.
 
-- Deck: <https://fajnovka.annazez.eu> (English), <https://fajnovka.annazez.eu/cs/> (Czech)
+- Deck: <https://fajnovka.annazez.eu> (English), <https://fajnovka.annazez.eu/cs/> (Czech), each with a PDF
 - Manual: <https://fajnovka.annazez.eu/manual/> (English), <https://fajnovka.annazez.eu/cs/manual/> (Czech), each with a PDF
 
 This is a proposal by a student team. It is not an official product of the City of Ostrava, DPO or KODIS.
@@ -53,6 +53,7 @@ pnpm run build:test # the same site for the browser tests: it asks for live data
 pnpm run test:e2e   # browser tests (Chromium, Firefox, WebKit); run build:test first
 pnpm run test:lighthouse # Lighthouse scores of each page, as a phone and as a desktop computer
 pnpm run manual:pdf # print the manual to public/manual/*.pdf
+pnpm run deck:pdf   # print the deck to public/deck/*.pdf, one page for each slide
 ```
 
 Node 22.23.4 or later is necessary (Astro 7).
@@ -79,9 +80,11 @@ api/occupancy.ts           server function (a Worker of Cloudflare): how full th
 wrangler.json              how Cloudflare serves the site and runs the server function
 public/_headers            the security headers of each file of the site
 scripts/manual-pdf.ts      prints the manual to PDF
+scripts/deck-pdf.ts        prints the deck to PDF
 scripts/share-image.ts     makes the picture of the first slide for shared links
 scripts/                   the checkers of the project, the Lighthouse run, the settings of the repository
 public/manual/             the PDF files of the manual
+public/deck/               the PDF files of the deck
 public/share/              the pictures of the first slide for shared links
 docs/                      the documents of the project
 tests/unit/                Vitest tests
@@ -94,6 +97,7 @@ tests/e2e/                 Playwright tests
 - **Text:** edit `src/i18n/en.ts` and `src/i18n/cs.ts`. `notes` is the text that the speaker says.
 - **Numbers:** edit `src/data/numbers.ts` only. A text refers to a number as `{key}` or `{key:format}`.
 - **Order:** change the `slides` list in `src/components/Deck.astro`.
+- **PDF of the deck:** after each change of a slide, run `pnpm run deck:pdf`, then commit the two PDF files and `src/data/deck-pdf.json`.
 - **First slide:** after a change, run `pnpm run share:image`, then commit the pictures in `public/share/` and `src/data/share-image.json`. An app shows this picture for a link to the site.
 
 ## Change the manual

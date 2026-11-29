@@ -18,6 +18,7 @@ export function pageLanguage(): string {
 
 /** True while the page uses the flow layout (see styles/media.css). */
 export function isFlowLayout(): boolean {
-  return matchMedia('(orientation: portrait), ((orientation: landscape) and (max-width: 960px) and (pointer: fine))')
-    .matches;
+  return matchMedia(
+    'screen and (orientation: portrait), screen and (orientation: landscape) and (max-width: 960px) and (pointer: fine)',
+  ).matches;
 }

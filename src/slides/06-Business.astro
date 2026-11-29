@@ -249,6 +249,13 @@ const whole = (value: number): string => String(Math.round(value));
     transition: stroke-dashoffset 1.8s var(--ease) 0.7s;
   }
 
+  /* The print form shows the last state: the line is complete. */
+  @media print {
+    :global(.deck.is-live) .business__with {
+      stroke-dashoffset: 0;
+    }
+  }
+
   /* Three facts, one under the other. A thin rule keeps each one apart. */
   .business__facts li {
     padding: 2.8rem 0;

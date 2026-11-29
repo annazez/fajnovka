@@ -4,7 +4,7 @@
  * All of it comes from the same texts and data as the pages, so it cannot go out of date.
  */
 import { manual, manualMd, manualPdf } from '../data/manual.ts';
-import { REPOSITORY, SITE } from '../data/site.ts';
+import { REPOSITORY, SITE, deckPdf } from '../data/site.ts';
 import { useDictionary } from '../i18n/index.ts';
 import { defaultLocale, localePath, locales, type Locale } from '../i18n/locales.ts';
 import { drawFigure, isFigureId } from './figures.ts';
@@ -50,6 +50,7 @@ export function llmsText(chapters: readonly ChapterText[]): string {
     '## Pitch deck',
     '',
     link('Pitch deck in English', '/', 'each slide holds the text that the speaker says'),
+    link('Pitch deck in English as PDF', deckPdf('en'), 'one page for each slide'),
     link('Pitch deck in Czech', '/cs/'),
     '',
     '## Data',
@@ -65,6 +66,7 @@ export function llmsText(chapters: readonly ChapterText[]): string {
     '',
     link(`${title} in Czech as Markdown`, manualMd('cs')),
     link(`${title} in Czech as PDF`, manualPdf('cs')),
+    link('Pitch deck in Czech as PDF', deckPdf('cs')),
     link('Source code', REPOSITORY),
     '',
   ].join('\n');
@@ -251,7 +253,10 @@ function work(type: string, locale: Locale, path: string, name: string, descript
 
 export function deckJsonLd(locale: Locale): object {
   const { meta } = useDictionary(locale);
-  return work('PresentationDigitalDocument', locale, '/', meta.title, meta.description);
+  return {
+    ...work('PresentationDigitalDocument', locale, '/', meta.title, meta.description),
+    encoding: { '@type': 'MediaObject', contentUrl: absolute(deckPdf(locale)), encodingFormat: 'application/pdf' },
+  };
 }
 
 export function manualJsonLd(locale: Locale): object {

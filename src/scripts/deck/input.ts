@@ -5,6 +5,8 @@ import { isFlowLayout } from './dom.ts';
 export interface Actions {
   readonly motion: () => void;
   readonly fullscreen: () => void;
+  /** Opens the print dialog of the browser: the print form has one page for each slide. */
+  readonly print: () => void;
   readonly notes: () => void;
   readonly resetTimer: () => void;
 }
@@ -75,6 +77,7 @@ export function bindInput(root: HTMLElement, deck: Deck, actions: Actions): void
     else if (control.dataset.action === 'previous') deck.previous();
     else if (control.dataset.action === 'motion') actions.motion();
     else if (control.dataset.action === 'fullscreen') actions.fullscreen();
+    else if (control.dataset.action === 'print') actions.print();
     else return;
 
     // A mouse click must not keep focus, or Space would press the button again.

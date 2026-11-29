@@ -22,6 +22,9 @@ root.addEventListener('deck:change', (event) => {
 bindInput(root, deck, {
   motion: () => motion.toggle(),
   fullscreen: () => void fullscreen.toggle(),
+  print: () => {
+    window.print();
+  },
   notes: () => notes.toggle(),
   resetTimer: () => notes.reset(),
 });

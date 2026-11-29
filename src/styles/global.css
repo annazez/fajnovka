@@ -1,7 +1,8 @@
-/* Styles of the deck. The order matters: media modes, tokens, reset, stage, type, deck. */
+/* Styles of the deck. The order matters: media modes, tokens, reset, stage, type, deck, print. */
 @import './media.css';
 @import './tokens.css';
 @import './reset.css';
 @import './stage.css';
 @import './type.css';
 @import './deck.css';
+@import './print.css';

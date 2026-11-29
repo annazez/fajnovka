@@ -1,0 +1,85 @@
+/*
+ * The print form of the deck: a document with one page for each slide (AGENTS.md, design rule 12).
+ * A page is 192 × 108 mm, so 1rem is 1mm and each slide keeps the layout of the stage.
+ * Each slide takes the white theme and shows its last state. The controls, the speaker text and all motion stay out.
+ * `pnpm run deck:pdf` prints this form in Chromium. Ctrl+P in a browser gives the same pages.
+ */
+
+@page {
+  size: 192mm 108mm;
+  margin: 0;
+}
+
+@media print {
+  html {
+    font-size: 1mm;
+  }
+
+  body {
+    overflow: visible;
+    background: none;
+  }
+
+  /* Paper is white: each slide takes the white theme. */
+  [data-theme] {
+    --bg: var(--white);
+    --fg: var(--navy);
+    --accent: var(--cyan);
+  }
+
+  .deck {
+    position: static;
+    display: block;
+    overflow: visible;
+    background: none;
+  }
+
+  .stage {
+    width: 192rem;
+    height: auto;
+  }
+
+  /* Each slide is one page, and each one is visible: the print form shows the full deck. */
+  .slide,
+  .slide.is-active {
+    position: relative;
+    inset: auto;
+    width: 192rem;
+    height: 108rem;
+    overflow: hidden;
+    background: var(--bg);
+    opacity: 1;
+    visibility: visible;
+    break-after: page;
+    print-color-adjust: exact;
+  }
+
+  .slide:last-of-type {
+    break-after: auto;
+  }
+
+  /* The last state of each slide: each element has entered, each title has its bar, and nothing moves. */
+  .deck.is-live .slide [data-in] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .deck.is-live .slide .mark {
+    background-size: 100% 0.11em;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  /* A document has no controls. The line for screen readers stays out too: on paper it would start a blank page. */
+  .controls,
+  .notes,
+  .title__languages,
+  [data-announce] {
+    display: none !important;
+  }
+}

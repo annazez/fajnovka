@@ -165,11 +165,22 @@
   right: 6.4rem;
 }
 
-/* The link to the manual sits in the left margin. Like the buttons, it leaves the picture while nobody moves the pointer. */
-.control[data-manual] {
+/*
+ * The link to the manual and the print button sit in the left margin, as pause and full screen sit in the right one.
+ * Like the buttons, they leave the picture while nobody moves the pointer.
+ */
+.control[data-manual],
+.control[data-action='print'] {
   position: absolute;
   bottom: 3.5rem;
-  left: 3.5rem;
+}
+
+.control[data-manual] {
+  left: 1rem;
+}
+
+.control[data-action='print'] {
+  left: 6.4rem;
 }
 
 .control[data-action='fullscreen'] {
@@ -308,8 +319,9 @@
     position: static;
   }
 
-  /* A phone has no use for the full-screen button; the key F still works. */
-  .control[data-action='fullscreen'] {
+  /* A phone has no use for the full-screen button and the print button; the key F and the menu of the browser still work. */
+  .control[data-action='fullscreen'],
+  .control[data-action='print'] {
     display: none;
   }
 

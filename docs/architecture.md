@@ -73,6 +73,16 @@ Slide 7 shows one story at a time: a person, a place of Ostrava, and what Fajnov
 
 Without motion, and in the print form, the slide shows the first story. Each visit of the slide starts with it. All stories share one cell of a grid, so the card and the line keep their size when the next story comes.
 
+## The print form of the deck
+
+`src/styles/print.css` makes the print form: one page of 192 × 108 mm for each slide. Thus 1rem is 1mm, and each slide keeps the layout of the stage. Each slide takes the white theme and shows its last state. The controls, the speaker text and all motion stay out. The flow layout is for screens only, so paper always gets the stage.
+
+1. The print button in the control bar opens the print dialog of the browser. Ctrl+P gives the same pages.
+2. `pnpm run deck:pdf` prints each language in Chromium to a PDF in `public/deck/`.
+3. The script stores a signature of the printed deck in `src/data/deck-pdf.json`. A browser test compares it with the deck of today.
+
+The last slide has a QR code with the address of the deck in its language. `src/lib/qr.ts` draws it from the matrix of the package `qr`, with a quiet zone of four modules. A unit test reads the code back. A phone shows no code: it already shows the site.
+
 ## The manual
 
 1. A chapter is one Markdown file for each language. `src/content.config.ts` checks its title and its place.

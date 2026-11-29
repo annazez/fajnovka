@@ -13,14 +13,14 @@ html {
  * Flow unit: 1rem is 1/108 of the column width.
  * Portrait screens fit the column to the screen. Zoomed windows fit it to the width only, so zoom makes the text larger.
  */
-@media (orientation: portrait) {
+@media screen and (orientation: portrait) {
   html {
     font-size: clamp(2.9px, min(calc(100vw / 108), calc(100vh / 192)), 8.5px);
     font-size: clamp(2.9px, min(calc(100vw / 108), calc(100dvh / 192)), 8.5px);
   }
 }
 
-@media (orientation: landscape) and (max-width: 960px) and (pointer: fine) {
+@media screen and (orientation: landscape) and (max-width: 960px) and (pointer: fine) {
   html {
     font-size: clamp(2.9px, calc(100vw / 108), 8.5px);
   }

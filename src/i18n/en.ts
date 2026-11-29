@@ -23,6 +23,7 @@ export const en = {
     pause: 'Pause the animations',
     play: 'Play the animations',
     fullscreen: 'Full screen',
+    print: 'Print the slides',
     exitFullscreen: 'Exit full screen',
     language: 'Language',
     manual: 'Read the full manual',

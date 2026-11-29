@@ -12,3 +12,6 @@ export const SHARE = {
   height: 630,
   path: (locale: string): string => `/share/fajnovka-${locale}.png`,
 } as const;
+
+/** The PDF of the deck in one language: the print form, one page for each slide. `pnpm run deck:pdf` makes the file. */
+export const deckPdf = (locale: string): string => `/deck/fajnovka-deck-${locale}.pdf`;

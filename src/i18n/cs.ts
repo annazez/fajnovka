@@ -20,6 +20,7 @@ export const cs: Dictionary = {
     pause: 'Zastavit animace',
     play: 'Spustit animace',
     fullscreen: 'Celá obrazovka',
+    print: 'Vytisknout slidy',
     exitFullscreen: 'Ukončit celou obrazovku',
     language: 'Jazyk',
     manual: 'Zobrazit kompletní manuál',

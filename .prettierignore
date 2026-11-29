@@ -7,6 +7,7 @@ test-results
 pnpm-lock.yaml
 src/data/manual-pdf.json
 src/data/share-image.json
+src/data/deck-pdf.json
 .wrangler
 tests/e2e/__snapshots__
 
