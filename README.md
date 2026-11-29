@@ -79,8 +79,10 @@ api/occupancy.ts           server function (a Worker of Cloudflare): how full th
 wrangler.json              how Cloudflare serves the site and runs the server function
 public/_headers            the security headers of each file of the site
 scripts/manual-pdf.ts      prints the manual to PDF
+scripts/share-image.ts     makes the picture of the first slide for shared links
 scripts/                   the checkers of the project, the Lighthouse run, the settings of the repository
 public/manual/             the PDF files of the manual
+public/share/              the pictures of the first slide for shared links
 docs/                      the documents of the project
 tests/unit/                Vitest tests
 tests/e2e/                 Playwright tests
@@ -92,6 +94,7 @@ tests/e2e/                 Playwright tests
 - **Text:** edit `src/i18n/en.ts` and `src/i18n/cs.ts`. `notes` is the text that the speaker says.
 - **Numbers:** edit `src/data/numbers.ts` only. A text refers to a number as `{key}` or `{key:format}`.
 - **Order:** change the `slides` list in `src/components/Deck.astro`.
+- **First slide:** after a change, run `npm run share:image`, then commit the pictures in `public/share/` and `src/data/share-image.json`. An app shows this picture for a link to the site.
 
 ## Change the manual
 

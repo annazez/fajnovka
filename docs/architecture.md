@@ -88,6 +88,10 @@ The script also stores a signature of the printed page in `src/data/manual-pdf.j
 | JSON-LD in each page          | What the page is                                |
 | WebMCP tools                  | Actions on the page for an agent in the browser |
 
+## Previews of shared links
+
+Each page gives the data of the Open Graph protocol: the title, the description, the address and a picture. A chat app, an e-mail program or a social network uses this data to show a card for a link. The picture is the first slide in the language of the page, 1200 × 630 pixels (`public/share/`). `npm run share:image` makes it, and a test fails if the first slide changed after the last picture.
+
 ## The server function
 
 `api/occupancy.ts` is a Worker of Cloudflare. It asks the public dashboard of DPO for the list of vehicles and keeps only four sums. It has no parameters. It reads only the host from the request.

@@ -42,6 +42,7 @@ Playwright runs the files in `tests/e2e/` in six projects: Chromium, Firefox and
 | `live`          | The live data: one request, a safe fallback, no restart of the trams |
 | `manual`        | Contents, charts, tables, the PDF, print                             |
 | `agents`        | The files and the browser tools for AI agents                        |
+| `share`         | The preview of a shared link: Open Graph data, the picture of today  |
 | `security`      | The content policy stops scripts and styles from outside the build   |
 | `accessibility` | WCAG 2.2, levels A and AA, with axe: each slide and the manual       |
 | `design`        | The wordmark, the pictograms and the layout of each slide            |

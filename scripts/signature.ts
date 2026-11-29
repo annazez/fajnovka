@@ -1,12 +1,13 @@
 /**
- * The signature of the manual page: one hash of its text and of the shapes in its charts.
- * The PDF script stores the signature of the page that it printed. A test compares it with the page of today,
- * so nobody can change the manual and forget the PDF.
+ * Signatures of pages that the project stores as files: the manual as PDF, the first slide as a picture.
+ * A script stores the signature of the page that it printed. A test compares it with the page of today,
+ * so nobody can change a page and forget its file.
  */
 import { createHash } from 'node:crypto';
 
 import type { Page } from '@playwright/test';
 
+/** The signature of the manual page: one hash of its text and of the shapes in its charts. */
 export async function manualSignature(page: Page): Promise<string> {
   const content = await page.locator('main').evaluate((main) => {
     const copy = main.cloneNode(true) as HTMLElement;
@@ -15,6 +16,24 @@ export async function manualSignature(page: Page): Promise<string> {
     const text = copy.textContent.replace(/\s+/g, ' ').trim();
     const shapes = [...copy.querySelectorAll('.chart path')].map((path) => path.getAttribute('d')).join('|');
     return `${text}\n${shapes}`;
+  });
+  return createHash('sha256').update(content).digest('hex');
+}
+
+/**
+ * The signature of the first slide: one hash of its text, its shapes and its colours.
+ * The share picture is a screenshot of this slide (see share-image.ts). A test compares the signature with the slide of today.
+ * The trams and passengers that the script adds are not in the signature, because they follow the live data.
+ */
+export async function titleSignature(page: Page): Promise<string> {
+  const content = await page.locator('#title').evaluate((slide) => {
+    const text = slide.textContent.replace(/\s+/g, ' ').trim();
+    const names = ['d', 'x', 'y', 'width', 'height', 'cx', 'cy', 'r'];
+    const shapes = [...slide.querySelectorAll('svg path, svg rect, svg circle')]
+      .map((shape) => names.map((name) => shape.getAttribute(name) ?? '').join(' '))
+      .join('|');
+    const { backgroundColor, color } = getComputedStyle(slide);
+    return `${text}\n${shapes}\n${backgroundColor} ${color}`;
   });
   return createHash('sha256').update(content).digest('hex');
 }

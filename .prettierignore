@@ -6,6 +6,7 @@ playwright-report
 test-results
 package-lock.json
 src/data/manual-pdf.json
+src/data/share-image.json
 .wrangler
 tests/e2e/__snapshots__
 

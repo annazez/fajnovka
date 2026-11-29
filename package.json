@@ -25,6 +25,7 @@
     "check:text": "node scripts/ste.ts",
     "check:licences": "node scripts/licences.ts",
     "manual:pdf": "node scripts/manual-pdf.ts",
+    "share:image": "node scripts/share-image.ts",
     "test:unit": "vitest run --coverage",
     "test:e2e": "playwright test",
     "test:lighthouse": "node scripts/lighthouse.ts"
