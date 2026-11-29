@@ -127,8 +127,6 @@ The rules that keep the deck simple are in [`AGENTS.md`](AGENTS.md).
 
 Workers Builds of Cloudflare builds each push to `main` (`npm run build:cloudflare`) and serves it at the address above (`npm run deploy`). `wrangler.json` has the settings. The site is static, with one server function near Frankfurt that reads the public vehicle feed of DPO. The site has no analytics and no cookies. People and programs can read each page (`robots.txt` permits all), but each answer of the server tells search engines not to list it (`X-Robots-Tag: noindex, nofollow`).
 
-Vercel served the first address of the site. It now sends each request to the same path at the address above (`vercel.json`), so the old links and QR codes stay good.
-
 ## Licence
 
 Copyright © 2026 Anna Zezulka, Richard Albrecht and Jakub Dedek.

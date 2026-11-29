@@ -3,7 +3,6 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 
 import { SITE } from '../../src/data/site.ts';
-import redirect from '../../vercel.json' with { type: 'json' };
 import config from '../../wrangler.json' with { type: 'json' };
 
 /** The rules of public/_headers: a path on its own line, then indented `Name: value` lines. */
@@ -99,8 +98,4 @@ describe('the Worker of Cloudflare (wrangler.json)', () => {
     });
     expect(config.send_metrics).toBe(false);
   });
-});
-
-test('the old address of the site sends each request to the same path at the new address (vercel.json)', () => {
-  expect(redirect.redirects).toEqual([{ source: '/(.*)', destination: `${SITE}/$1`, permanent: true }]);
 });

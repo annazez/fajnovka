@@ -32,7 +32,7 @@ In the scope:
 
 Not in the scope:
 
-- the platforms of other parties (Cloudflare, Vercel, GitHub, the dashboard of DPO),
+- the platforms of other parties (Cloudflare, GitHub, the dashboard of DPO),
 - a result of an automatic scanner without a proof of an effect.
 
 The site keeps no personal data, sets no cookies and has no user accounts.

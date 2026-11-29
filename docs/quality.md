@@ -17,18 +17,18 @@ Run these commands before you push. CI runs the same commands.
 
 Vitest runs the files in `tests/unit/`. The coverage limit for `src/lib` is 100 %.
 
-| File                      | What it keeps                                                                          |
-| ------------------------- | -------------------------------------------------------------------------------------- |
-| `format`, `texts`         | Number formats; each number of the deck comes from `numbers.ts`                        |
-| `scene`, `path`           | The model of the tram scene and the geometry of its lines                              |
-| `figures`, `markdown`     | The charts and the Markdown rules of the manual                                        |
-| `revenue`, `tilt`         | The chart of slide 6 comes from the model; the card of slide 3 never turns over        |
-| `manual`, `pdf`           | The two languages have the same chapters, blocks and links; the PDF files are complete |
-| `typeset`                 | A number stays on one line with its unit and its currency                              |
-| `agents`, `tools`         | The files and tools for AI agents                                                      |
-| `occupancy`, `live`       | The reading of DPO: the server function and the page                                   |
-| `headers`                 | The security headers in `public/_headers`, the Worker in `wrangler.json`, the redirect |
-| `ste`, `licences`, `need` | The checkers of the project itself                                                     |
+| File | What it keeps |
+| --- | --- |
+| `format`, `texts` | Number formats; each number of the deck comes from `numbers.ts` |
+| `scene`, `path` | The model of the tram scene and the geometry of its lines |
+| `figures`, `markdown` | The charts and the Markdown rules of the manual |
+| `revenue`, `tilt` | The chart of slide 6 comes from the model; the card of slide 3 never turns over |
+| `manual`, `pdf` | The two languages have the same chapters, blocks and links; the PDF files are complete |
+| `typeset` | A number stays on one line with its unit and its currency |
+| `agents`, `tools` | The files and tools for AI agents |
+| `occupancy`, `live` | The reading of DPO: the server function and the page |
+| `headers` | The security headers in `public/_headers` and the settings of the Worker in `wrangler.json` |
+| `ste`, `licences`, `need` | The checkers of the project itself |
 
 ## Browser tests
 

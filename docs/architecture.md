@@ -125,6 +125,4 @@ Workers Builds of Cloudflare builds each push to the `main` branch with `npm run
 
 `.env.cloudflare` sets `PUBLIC_LIVE_DATA` for this build, so the deck on the live site asks the server function. A build without this setting makes a deck that uses the stored reading only.
 
-Vercel served the first address of the site. `vercel.json` now sends each request there to the same path at the new address.
-
 `npm run build:test` makes the site for the browser tests. In that build, the deck asks for live data, and each test gives the answer.
