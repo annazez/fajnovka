@@ -13,7 +13,7 @@ This is a proposal by a student team. It is not an official product of the City 
 | ---------------------- | ------------------------------------------------------------- |
 | Next slide             | `→` `↓` `Space` `Enter` `PageDown` (clicker)                  |
 | Previous slide         | `←` `↑` `Backspace` `PageUp` (clicker)                        |
-| Go to a slide          | `1`–`9`, `Home`, `End`, or a stop on the bottom line          |
+| Go to a slide          | `1`–`8`, `Home`, `End`, or a stop on the bottom line          |
 | Full screen            | `F`, or the button at the bottom right                        |
 | Pause the animations   | `P`, or the button at the bottom right                        |
 | Speaker text and timer | `N` (`R` resets the timer)                                    |
@@ -67,8 +67,9 @@ src/
   slides/NN-Name.astro     one file for each slide: layout, and its script if it has one
   content/manual/          the chapters of the manual, one Markdown file for each language
   i18n/en.ts, cs.ts        all texts of the deck, speaker notes, labels of the manual
+  i18n/stories.ts          the stories of slide 7, in the two languages
   data/numbers.ts          every number in the deck, with its source
-  data/model.ts            data behind the charts of the manual
+  data/model.ts            data behind the charts of the manual and the chart of slide 6
   data/scene.ts            the tram scene of the title slide
   lib/                     pure functions (formats, typography, scene model, charts, Markdown rules)
   lib/agents.ts, tools.ts  what the site gives to AI agents: llms.txt, Markdown, catalogue, JSON-LD, tools

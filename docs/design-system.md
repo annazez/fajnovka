@@ -29,6 +29,8 @@ Contrast decides where a colour can be. Navy on white is 11.4:1, navy on cyan is
 
 The family is Montserrat. The design manual of the city uses Gotham, but Gotham needs a licence. The site hosts the font files itself, in two parts: basic Latin, and Latin Extended for the Czech letters.
 
+The two parts are one family. When they were two families, the browser took each Czech letter from a font of the system. A letter in a font of the system is a fault.
+
 The deck has four type classes, in `src/styles/type.css`. A slide uses four text sizes at most: a title, one hero, body text and small text.
 
 | Class     | Stage   | Column  | Weight | Job                                     |
@@ -38,7 +40,7 @@ The deck has four type classes, in `src/styles/type.css`. A slide uses four text
 | `t-body`  | 3.6 rem | 4.4 rem | 600    | All other text                          |
 | `t-small` | 2.4 rem | 3.4 rem | 600    | The source line and small labels        |
 
-Body text is never smaller than 12 px, and small text is never smaller than 10 px. Text inside a mock-up, such as the card on slide 4, can have its own size.
+Body text is never smaller than 12 px, and small text is never smaller than 10 px. Text inside a mock-up or a chart can have its own size. The deck has three: the card on slide 3, the chart on slide 6 and the application on slide 7.
 
 The manual has its own four sizes in `src/styles/manual.css`: `--title`, `--heading`, `--text` and `--small`. Its unit is the font size that the reader has set in the browser.
 
@@ -59,8 +61,9 @@ The margins of a slide are tokens: `--pad-x`, `--pad-top` and `--pad-bottom`. On
 
 The deck has one graphic device: a line with stops, as on a map of a tram network. It shows progress, a journey or a timeline. Do not add a second device.
 
-- The control bar is a line with nine stops, one for each slide.
+- The control bar is a line with eight stops, one for each slide.
 - The tram scene of the first slide is two lines with stops.
+- The card on slide 3, the three groups on slide 5 and the places on slide 7 use the same line.
 - The contents and the charts of the manual use the same line.
 
 A shape that moves on a line has a ring in the colour `--bg`. The ring keeps the shape apart from a line of the same colour.
@@ -114,6 +117,8 @@ The easing curves and the delay between two elements that enter a slide are toke
 | Colour values only in `tokens.css`; sizes in `rem`                     | Stylelint (`npm run check:styles`) |
 | Four text sizes at most; text on the screen and apart; one source line | `tests/e2e/design.spec.ts`         |
 | Rules of the pictograms; space between the letters of the wordmark     | `tests/e2e/design.spec.ts`         |
+| Each letter comes from Montserrat, in English and in Czech             | `tests/e2e/fonts.spec.ts`          |
+| The card on slide 3 leans a few degrees and never turns over           | `tests/unit/tilt.test.ts`          |
 | The ring of the trams; passengers move one at a time                   | `tests/e2e/scene.spec.ts`          |
 | No transition with reduced motion; the pause button                    | `tests/e2e/controls.spec.ts`       |
 | Contrast, names, size of controls (WCAG 2.2 AA)                        | `tests/e2e/accessibility.spec.ts`  |

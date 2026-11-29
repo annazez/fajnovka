@@ -16,19 +16,22 @@ Write for the first reader. A label must be clear to a person who hears of the p
 
 Each slide gives one idea. Its title is the sentence that the jury must remember.
 
-| Slide       | Idea                                                                                         |
-| ----------- | -------------------------------------------------------------------------------------------- |
-| 1 Title     | Ride well. Live Ostrava.                                                                     |
-| 2 Paradox   | The stop is near and the seats are free, but the car wins.                                   |
-| 3 Leak      | Each year, about 1 % of the passengers leave.                                                |
-| 4 Product   | A loyalty programme of the city, on the card that people have.                               |
-| 5 Journey   | A perk brings a person in, progress keeps the person, and pride ties the person to the city. |
-| 6 Evidence  | The principles have proof. A pilot in Ostrava tests them.                                    |
-| 7 Spread    | Fajnovka reaches people through people whom they trust.                                      |
-| 8 Economics | A small cost that pays back by 2034.                                                         |
-| 9 Ask       | Data and one district are enough for a pilot of six months.                                  |
+| Slide      | Idea                                                                                 |
+| ---------- | ------------------------------------------------------------------------------------ |
+| 1 Title    | Ride well. Live Ostrava.                                                             |
+| 2 Problem  | The stop is near, but the car wins: car traffic grows, and public transport shrinks. |
+| 3 Product  | Fajnovka is a loyalty programme of the city, on the card that people have.           |
+| 4 Evidence | The principles of Fajnovka have proof.                                               |
+| 5 Trust    | Fajnovka reaches people through people whom they trust.                              |
+| 6 Business | Fajnovka stops the decrease of the revenue, for a small cost.                        |
+| 7 Stories  | Fajnovka and Fajnappka bring people to the places and the events of Ostrava.         |
+| 8 Ask      | Invest in riders, not in cars.                                                       |
+
+The deck has eight slides for two speakers. The first speaker has slides 1 to 4, and the second speaker has slides 5 to 8.
 
 The speaker text of all slides fits in three minutes. A test counts its words.
+
+Fajnappka is the application that goes with the card. In it, a person finds events and offers, uses fajnpoints and meets a community.
 
 ## The rules for a statement
 
@@ -36,6 +39,8 @@ The speaker text of all slides fits in three minutes. A test counts its words.
 - A number has one of three kinds. A `fact` comes from a public source. An `estimate` comes from the model of the team. An `example` shows an idea in a mock-up or a story.
 - The site labels an estimate as an estimate.
 - The site does not invent a source, a partner or a result. A plan is a proposal, and the text says so.
+- The stories on slide 7 are the one invention of the deck. The slide says that the team imagines them. The people are not real. The places are real, and none of them is a partner.
+- A statement about the future has its condition. "If this continues" is a part of the number.
 - The site is the proposal of a student team. It is not an official product of the City of Ostrava, DPO or KODIS.
 
 ## The sources
@@ -46,10 +51,10 @@ The last chapter of the manual, [Sources](https://fajnovka.zezulka.me/manual/#so
 | --- | --- |
 | Research | Studies of loyalty programmes, habits and incentives, each with a link to the paper |
 | Programmes in other places | Bologna, Vienna, Singapore, Brussels, Czech Railways, the ODIS card |
-| Ostrava and data | The annual reports of DPO for 2010 to 2025, the vehicle data of DPO, the MAPPA statistics, the survey of the city from 2023 |
+| Ostrava and data | The annual reports of DPO for 2010 to 2025, the national traffic census of 2010 and 2025, the vehicle data of DPO, the MAPPA statistics, the survey of the city from 2023 |
 | Models of the team | The financial model, the register of assumptions, the simulation of the ten years |
 
-The data behind the charts of the manual are in `src/data/model.ts`. The key numbers of the model have the identifiers K01 to K20 in `src/data/numbers.ts`.
+The data behind the charts of the manual and the chart of slide 6 are in `src/data/model.ts`. Each number of the deck names its source in `src/data/numbers.ts`.
 
 ## The materials
 

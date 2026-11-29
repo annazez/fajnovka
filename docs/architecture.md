@@ -6,7 +6,7 @@ The site is a set of static pages with one small server function. [Astro](https:
 
 | Part | Job | Where |
 | --- | --- | --- |
-| Deck | The pitch: nine slides on one page | `src/pages/index.astro`, `src/pages/cs/index.astro` |
+| Deck | The pitch: eight slides on one page | `src/pages/index.astro`, `src/pages/cs/index.astro` |
 | Manual | The full proposal: one page and one PDF for each language | `src/pages/manual/`, `src/pages/cs/manual/`, `public/manual/` |
 | Files for programs | The same content for AI agents | `src/pages/llms.txt.ts`, `manual.md.ts`, `openapi.json.ts`, `.well-known/` |
 | Server function | One reading of how full the vehicles of DPO are | `api/occupancy.ts` |
@@ -23,6 +23,7 @@ Each fact of the site has one home. All other places read it from there.
 | A text of the deck, and the speaker notes | `src/i18n/en.ts`, `src/i18n/cs.ts`                |
 | A chapter of the manual                   | `src/content/manual/<language>/<order>-<name>.md` |
 | The data of a chart                       | `src/data/model.ts`                               |
+| A story of slide 7                        | `src/i18n/stories.ts`                             |
 | The tram scene: lines, stops and trams    | `src/data/scene.ts`                               |
 | A colour, a font, a line weight           | `src/styles/tokens.css`                           |
 | The address of the site                   | `src/data/site.ts`                                |
@@ -33,7 +34,7 @@ A text refers to a number as `{key}` or `{key:format}`. `src/lib/format.ts` puts
 
 `src/components/Deck.astro` holds the list of slides: the list sets the order of the pitch. Each slide is one file in `src/slides/` with its layout, its styles and its script.
 
-All nine slides are in the page from the start. The first slide is visible in the HTML, so the page shows content before a script runs. The scripts in `src/scripts/deck/` then make the page a deck.
+All eight slides are in the page from the start. The first slide is visible in the HTML, so the page shows content before a script runs. The scripts in `src/scripts/deck/` then make the page a deck.
 
 | File            | Job                                                                      |
 | --------------- | ------------------------------------------------------------------------ |
