@@ -8,7 +8,8 @@ const lines = (...items: string[]): readonly string[] => items;
 
 export const en = {
   meta: {
-    title: 'Fajnovka · a loyalty programme for public transport in Ostrava',
+    // The name of the browser tab: short, so that a tab among many shows it whole. The description explains the rest.
+    title: 'Fajnovka',
     description:
       'Fajnovka is a proposal for a loyalty programme for public transport in Ostrava. Three-minute pitch, MSIC LabZero.',
   },

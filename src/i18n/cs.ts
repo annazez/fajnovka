@@ -6,7 +6,8 @@ import type { Dictionary } from './index.ts';
 
 export const cs: Dictionary = {
   meta: {
-    title: 'Fajnovka · věrnostní program MHD pro Ostravu',
+    // The name of the browser tab: short, so that a tab among many shows it whole. The description explains the rest.
+    title: 'Fajnovka',
     description: 'Fajnovka je návrh věrnostního programu pro MHD v Ostravě. Tříminutový pitch, MSIC LabZero.',
   },
   ui: {
