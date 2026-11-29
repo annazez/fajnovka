@@ -2,17 +2,34 @@
 import Headline from '../components/Headline.astro';
 import Slide from '../components/Slide.astro';
 import Wordmark from '../components/Wordmark.astro';
+import { SITE } from '../data/site.ts';
 import { useDictionary } from '../i18n/index.ts';
-import { toLocale } from '../i18n/locales.ts';
+import { localePath, toLocale } from '../i18n/locales.ts';
+import { qrCode } from '../lib/qr.ts';
 
-const t = useDictionary(toLocale(Astro.currentLocale)).ask;
+const locale = toLocale(Astro.currentLocale);
+const t = useDictionary(locale).ask;
+// The QR code opens the deck in the language of the slide. The manual is one step from there.
+const code = qrCode(new URL(localePath(locale, '/'), SITE).href);
+const host = new URL(SITE).host;
 ---
 
 <Slide id="ask" theme="cyan" notes={t.notes} {...Astro.props}>
   <Headline id="ask-title" lines={t.title} />
 
-  <div class="ask__mark" data-in="4" aria-hidden="true">
-    <Wordmark />
+  <div class="ask__end">
+    <div class="ask__mark" data-in="4" aria-hidden="true">
+      <Wordmark />
+    </div>
+
+    {/* The one exception of design rule 2: a person in the room can open the site from the last slide. */}
+    <figure class="ask__qr" data-in="6">
+      <svg viewBox={`0 0 ${code.size} ${code.size}`} role="img" aria-label={`${t.address}: ${host}`}>
+        <rect class="ask__paper" width={code.size} height={code.size} rx="1.6" />
+        <path class="ask__modules" d={code.path} shape-rendering="crispEdges" />
+      </svg>
+      <figcaption class="t-small">{host}</figcaption>
+    </figure>
   </div>
 </Slide>
 
@@ -20,20 +37,62 @@ const t = useDictionary(toLocale(Astro.currentLocale)).ask;
   @import '../styles/media.css';
 
   /* The last slide answers the first one: the same colour and the same wordmark. Its one text has the size of a title. */
-  .ask__mark {
-    width: 104rem;
+  .ask__end {
+    display: flex;
+    gap: 8rem;
+    align-items: end;
+    justify-content: space-between;
     margin-top: auto;
     margin-bottom: 4rem;
   }
 
+  .ask__mark {
+    width: 104rem;
+  }
+
+  .ask__qr {
+    display: grid;
+    gap: 1.6rem;
+    justify-items: center;
+    width: 30rem;
+  }
+
+  .ask__qr svg {
+    width: 100%;
+  }
+
+  /* Dark modules on light paper: a camera reads this contrast best. On the cyan slide the paper is white. */
+  .ask__paper {
+    fill: var(--accent);
+  }
+
+  .ask__modules {
+    fill: var(--fg);
+  }
+
+  @media print {
+    .ask__paper {
+      fill: var(--bg);
+    }
+  }
+
+  /* A phone already shows the site: it has no use for the code. */
   @media (--flow) {
     .ask {
       justify-content: space-evenly;
     }
 
+    .ask__end {
+      display: block;
+      margin: 0;
+    }
+
     .ask__mark {
       width: 100%;
-      margin: 0;
+    }
+
+    .ask__qr {
+      display: none;
     }
   }
 </style>
