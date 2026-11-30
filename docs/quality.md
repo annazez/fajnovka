@@ -130,7 +130,9 @@ Each fault that a person or a scanner found has a gate now (AGENTS.md, rule 5 of
 | --- | --- | --- |
 | Czech letters came from a font of the system | Two font families: a letter that the first family does not have went to its fallback | `fonts.spec.ts`; the font test of the PDF files in `pdf.test.ts` |
 | The card on slide 3 turned over | The script measured the turned card, so each frame turned it more | `tilt.test.ts` and `properties.test.ts`: a limit for each pointer and each box |
-| The bar of a phone blinked at each change of slide | A gradient cannot change in a transition | `navigation.spec.ts`: the colour of the bar is a registered property with a transition |
+| The bar of a phone had a different colour from the page during a change of slide | A gradient cannot change in a transition. The first repair gave the bar a second transition, and its test only asked if that transition was there | `navigation.spec.ts` stops all transitions in the middle of a change and compares the two colours. The bar now changes with the same property, time and curve as the page |
+| A swipe never worked on a real phone | The browser took each touch for a scroll, and the script never saw the end of the swipe. The test made its own pointer events | `navigation.spec.ts` sends a real touch through the input of Chromium |
+| The line of slide 5 showed through a stop, and it stood alone before the stops | Each stop faded in over a line that was there from the start | `design.spec.ts`: the line grows out of the main stop, and no stop is transparent |
 | A link to a later slide showed the first slide for a moment | The script of the deck opened the slide of the link after the first paint | `navigation.spec.ts` and `opening.test.ts` |
 | The stories of slide 7 jumped | Each story rose from below, and the frame of the screen changed its height | `stories.spec.ts`: the frames keep their size and place |
 | Screens of slide 7 were wider than the column of a phone | A badge, a text and a button in one row | `design.spec.ts`: no text passes the column of a slide |

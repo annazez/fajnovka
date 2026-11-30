@@ -47,6 +47,8 @@ All eight slides are in the page from the start. The first slide is visible in t
 | `live.ts`       | Asks the server function for the reading of DPO                          |
 | `tools.ts`      | The tools of the deck for an AI agent                                    |
 
+On a touch screen, a swipe to the side changes the slide. The rule `touch-action: pan-y pinch-zoom` on the deck gives the script the moves to the side. The browser keeps the moves up and down, which scroll a long slide on a phone, and the zoom.
+
 A slide never calls the deck. It listens to events: `slide:enter` and `slide:leave` on the slide, `deck:change` and `deck:motion` on the deck. Thus the order of the scripts on the page does not matter.
 
 A link to a later slide, such as `/#5`, must not show the first slide for a moment. The first script of the page (`src/lib/opening.ts`) runs before the deck exists. It hides the deck until `deck.ts` has opened the slide of the link, with no transition. If the deck does not start, the page shows itself after 3 seconds. The page carries this script inline, and `astro.config.ts` adds its hash to the content policy.
