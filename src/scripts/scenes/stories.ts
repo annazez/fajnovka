@@ -71,7 +71,7 @@ scene('stories', (context) => {
     if (event.detail > 0) button.blur();
   });
 
-  // The print form shows the first story, as the PDF of the deck does.
+  // The print form starts at the first story, as the PDF of the deck does. It shows that story and the next two.
   addEventListener('beforeprint', () => {
     show(0);
   });

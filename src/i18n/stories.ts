@@ -6,7 +6,8 @@
  * and not in `src/data/numbers.ts`.
  *
  * Write a story as a person tells it to a friend: one moment, one place, and what Fajnovka or Fajnappka changed.
- * The first story is the one that a still picture and the print form show. Its sketch shows an offer.
+ * The first story is the one that a still picture shows. The print form shows the first three stories, and its
+ * sketch shows the screen of the first one. So the sketch of the first story shows an offer.
  * A first name is common in Czech and easy to say in English, and no two stories share a name.
  */
 

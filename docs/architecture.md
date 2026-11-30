@@ -75,7 +75,7 @@ Slide 7 shows one story at a time: a person, a place of Ostrava, and what Fajnov
 2. `src/lib/stories.ts` says which story comes after a step and which places the line with stops shows.
 3. `src/scripts/scenes/stories.ts` shows the next story after `STORY_TIME`, while motion runs. The two buttons of the card step to the story before or after it. After a step, the reel waits until the play button starts it again.
 
-Without motion, and in the print form, the slide shows the first story. Each visit of the slide starts with it.
+Without motion, the slide shows the first story. Each visit of the slide starts with it. The print form shows the first three stories: the next section tells why.
 
 The card, the frame of the screen and each stop of the line are stacks. The parts of a stack share one cell of a grid, and one part shows at a time. So the frames and the stops keep their size and their place.
 
@@ -90,6 +90,10 @@ While the reel runs, a screen reader does not read each new story. After a step 
 On paper, the card of slide 3 is a flat drawing with an outline. It has no shine and no shadow, and it does not lean in space.
 
 On paper, the first slide has one large tram pictogram on its light line. A still picture has no motion, and the small trams of the scene do not tell a reader what they are.
+
+On paper, slide 7 shows the first three stories, each one at a stop of an upright line. A page cannot change, and one story does not show that the slide has many. The line goes on below the last stop, because more stories follow. The stories take the small size there, because three stories of body size do not fit the page. The sketch shows the screen of the first story.
+
+Before a browser prints, the script of slide 7 goes back to the first story. So the three places of the line are the places of the three stories.
 
 1. The print button in the control bar opens the print dialog of the browser. Ctrl+P gives the same pages.
 2. `pnpm run deck:pdf` prints each language in Chromium to a PDF in `public/deck/`.

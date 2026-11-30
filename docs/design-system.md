@@ -40,7 +40,7 @@ The deck has four type classes, in `src/styles/type.css`. A slide uses four text
 | `t-body`  | 3.6 rem | 4.4 rem | 600    | All other text                          |
 | `t-small` | 2.4 rem | 3.4 rem | 600    | The source line and small labels        |
 
-Body text is never smaller than 12 px, and small text is never smaller than 10 px. Text inside a mock-up or a chart can have its own size. The deck has three: the card on slide 3, the chart on slide 6 and the application on slide 7.
+Body text is never smaller than 12 px, and small text is never smaller than 10 px. On paper, body text with the class `t-paper-small` takes the size of small text. Slide 7 uses it: its page shows three stories in the place of one. Text inside a mock-up or a chart can have its own size. The deck has three: the card on slide 3, the chart on slide 6 and the application on slide 7.
 
 The manual has its own four sizes in `src/styles/manual.css`: `--title`, `--heading`, `--text` and `--small`. Its unit is the font size that the reader has set in the browser.
 
