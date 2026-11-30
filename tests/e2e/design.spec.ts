@@ -213,4 +213,23 @@ test.describe('details of the slides', () => {
     expect(states.middle.line).not.toBe(states.end.line);
     for (const state of Object.values(states)) expect(state.opacity).toEqual(['1', '1', '1']);
   });
+
+  test('on slide 8, the address stands on the baseline of the wordmark', async ({ page }, info) => {
+    test.skip(isPhone(info), 'A phone shows no code and no address.');
+    await openDeck(page, { slide: 8 });
+    const lines = await page.locator('#ask').evaluate((slide) => {
+      // The F of the wordmark has a flat foot on the baseline.
+      const letter = slide.querySelector('.ask__mark .wordmark__word path');
+      const address = slide.querySelector('.ask__qr figcaption');
+      if (!letter || !address) throw new Error('Slide 8 has no wordmark or no address.');
+      // An empty box in a line of text stands on the baseline of the text.
+      const probe = document.createElement('span');
+      probe.style.display = 'inline-block';
+      address.append(probe);
+      const baseline = probe.getBoundingClientRect().bottom;
+      probe.remove();
+      return { wordmark: letter.getBoundingClientRect().bottom, address: baseline };
+    });
+    expect(Math.abs(lines.wordmark - lines.address)).toBeLessThan(0.75);
+  });
 });

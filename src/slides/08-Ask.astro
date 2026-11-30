@@ -28,7 +28,7 @@ const host = new URL(SITE).host;
         <rect class="ask__paper" width={code.size} height={code.size} rx="1.6" />
         <path class="ask__modules" d={code.path} shape-rendering="crispEdges" />
       </svg>
-      <figcaption class="t-small">{host}</figcaption>
+      <figcaption class="t-body">{host}</figcaption>
     </figure>
   </div>
 </Slide>
@@ -36,11 +36,14 @@ const host = new URL(SITE).host;
 <style>
   @import '../styles/media.css';
 
-  /* The last slide answers the first one: the same colour and the same wordmark. Its one text has the size of a title. */
+  /*
+   * The last slide answers the first one: the same colour and the same wordmark. Its one text has the size of a title.
+   * The address under the code stands on the same baseline as the letters of the wordmark.
+   */
   .ask__end {
     display: flex;
     gap: 8rem;
-    align-items: end;
+    align-items: last baseline;
     justify-content: space-between;
     margin-top: auto;
     margin-bottom: 4rem;
@@ -50,11 +53,18 @@ const host = new URL(SITE).host;
     width: 104rem;
   }
 
+  /* The J and the O of the wordmark go a little under the baseline of its letters: 2.66 of its 1161.8 units. */
+  .ask__mark :global(.wordmark) {
+    display: block;
+    translate: 0 calc(104rem * 2.66 / 1161.8);
+  }
+
+  /* The code is large: a phone at the back of a room must read it from the projection. */
   .ask__qr {
     display: grid;
-    gap: 1.6rem;
+    gap: 1.8rem;
     justify-items: center;
-    width: 30rem;
+    width: 42rem;
   }
 
   .ask__qr svg {
