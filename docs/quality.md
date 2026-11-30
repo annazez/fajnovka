@@ -77,7 +77,7 @@ After a change of the design, draw the pictures again.
 | Workflow | When | Jobs |
 | --- | --- | --- |
 | `ci.yml` | Each push and pull request | Static checks, unit tests, browser tests in six projects, Lighthouse. `ci-ok` passes only if all pass. |
-| `security.yml` | Each push and pull request, and each Monday | CodeQL, OSV-Scanner, review of new dependencies, Semgrep, actionlint, zizmor, a list of software parts (SBOM). `security-ok` passes only if all pass. |
+| `security.yml` | Each push and pull request, and each Monday | CodeQL, OSV-Scanner, review of new dependencies, Semgrep, actionlint, zizmor, a list of software parts (SBOM). The job "Open alerts" fails while CodeQL or OSV-Scanner has an open finding. `security-ok` passes only if all pass. |
 | `scorecard.yml` | Each push to `main`, and each Monday | The OpenSSF Scorecard of the repository |
 | `zap.yml` | Each Monday | OWASP ZAP reads the live site and reports weak headers |
 | `pictures.yml` | By hand | Draws the reference pictures again |

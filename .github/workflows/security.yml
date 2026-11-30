@@ -133,17 +133,44 @@ jobs:
           path: sbom.cdx.json
           retention-days: 90
 
+  alerts:
+    name: Open alerts
+    # CodeQL and OSV-Scanner send their findings to the Security tab, and nobody sees them there without a look.
+    # Two findings stayed open there for two weeks. This job makes each open finding a failed check.
+    # The findings of Scorecard are about the practice of the project, not about the code, so this job leaves them out.
+    needs: [codeql, osv]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      security-events: read # The job reads the open alerts of code scanning.
+    steps:
+      - name: No open alert of a code scanner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          REF: ${{ github.event_name == 'pull_request' && format('refs/pull/{0}/merge', github.event.pull_request.number) || github.ref }}
+        run: |
+          gh api --paginate "repos/$REPOSITORY/code-scanning/alerts?state=open&ref=$REF&per_page=100" \
+            --jq '.[] | select(.tool.name != "Scorecard") | "\(.tool.name) alert \(.number): \(.rule.description) in \(.most_recent_instance.location.path):\(.most_recent_instance.location.start_line)"' \
+            > open-alerts.txt
+          if [ -s open-alerts.txt ]; then
+            cat open-alerts.txt
+            echo "Repair each finding, or dismiss it in the Security tab with a reason."
+            exit 1
+          fi
+          echo "No open alert of a code scanner on $REF."
+
   security-ok:
     name: security-ok
     if: ${{ always() }}
-    needs: [codeql, osv, dependency-review, semgrep, workflows, sbom]
+    needs: [codeql, osv, alerts, dependency-review, semgrep, workflows, sbom]
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:
       - name: All jobs passed
         env:
           ALWAYS: >-
-            ${{ needs.codeql.result }} ${{ needs.osv.result }} ${{ needs.semgrep.result }} ${{ needs.workflows.result }} ${{ needs.sbom.result }}
+            ${{ needs.codeql.result }} ${{ needs.osv.result }} ${{ needs.alerts.result }} ${{ needs.semgrep.result }} ${{ needs.workflows.result }} ${{ needs.sbom.result }}
           ON_PULL_REQUEST: ${{ needs.dependency-review.result }}
         run: |
           echo "Results: $ALWAYS, and for a pull request: $ON_PULL_REQUEST"
