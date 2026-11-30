@@ -51,6 +51,7 @@
     "chrome-launcher": "^1.2.3",
     "eslint": "^10.15.0",
     "eslint-plugin-astro": "^3.2.1",
+    "fast-check": "^4.11.0",
     "globals": "^17.14.0",
     "lighthouse": "^13.6.0",
     "pdfjs-dist": "^6.5.438",

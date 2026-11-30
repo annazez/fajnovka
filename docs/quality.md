@@ -25,7 +25,8 @@ Vitest runs the files in `tests/unit/`. The coverage limit for `src/lib` is 100 
 | `revenue`, `tilt` | The chart of slide 6 comes from the model; the card of slide 3 never turns over |
 | `manual`, `pdf` | The two languages have the same chapters, blocks and links; the PDF files of the manual and the deck are complete |
 | `stories`, `qr` | The stories of slide 7 and their reel; the QR code of slide 8 gives the address back |
-| `typeset` | A number stays on one line with its unit and its currency |
+| `typeset`, `opening` | A number stays on one line with its unit and its currency; the first script of a deck page |
+| `properties` | Rules for all inputs, not only for examples: fast-check tries many inputs to break each rule, and it shows the smallest input that breaks it |
 | `agents`, `tools` | The files and tools for AI agents |
 | `occupancy`, `live` | The reading of DPO: the server function and the page |
 | `headers` | The security headers in `public/_headers` and the settings of the Worker in `wrangler.json` |
