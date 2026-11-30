@@ -42,6 +42,8 @@ export default defineConfig({
         "connect-src 'self'",
         "base-uri 'none'",
         "form-action 'none'",
+        // Trusted Types: a script cannot make HTML or a script from a string. The site has no policy that permits it.
+        "require-trusted-types-for 'script'",
       ],
       // The first script of a deck page is inline, so the build does not hash it. See `src/lib/opening.ts`.
       scriptDirective: { hashes: [hashOf(OPENING_SCRIPT)] },
