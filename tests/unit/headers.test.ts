@@ -40,8 +40,8 @@ function claimsOf(token = ''): { origin: string; feature: string; expiry: number
 }
 
 describe('the headers of the site (public/_headers)', () => {
-  test('search engines do not list the site', () => {
-    expect(sent.get('x-robots-tag')).toBe('noindex, nofollow');
+  test('search engines can list the site', () => {
+    expect(sent.has('x-robots-tag')).toBe(false);
   });
 
   test('no other site can show a page in a frame, change its base address or receive a form', () => {

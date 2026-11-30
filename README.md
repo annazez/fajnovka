@@ -135,7 +135,7 @@ The rules that keep the deck simple are in [`AGENTS.md`](AGENTS.md).
 
 ## Deploy
 
-Workers Builds of Cloudflare builds each push to `main` (`pnpm run build:cloudflare`) and serves it at the address above (`pnpm run deploy`). `wrangler.json` has the settings. The site is static, with one server function near Frankfurt that reads the public vehicle feed of DPO. The site has no analytics and no cookies. People and programs can read each page (`robots.txt` permits all), but each answer of the server tells search engines not to list it (`X-Robots-Tag: noindex, nofollow`).
+Workers Builds of Cloudflare builds each push to `main` (`pnpm run build:cloudflare`) and serves it at the address above (`pnpm run deploy`). `wrangler.json` has the settings. The site is static, with one server function near Frankfurt that reads the public vehicle feed of DPO. The site has no analytics and no cookies. People and programs can read each page, and search engines can list the site (`robots.txt` permits all).
 
 ## Licence
 

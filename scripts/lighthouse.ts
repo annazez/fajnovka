@@ -28,11 +28,6 @@ const LONG_PAGE = '/manual/';
 const LONG_PAGE_SPEED_LIMIT = 0.9;
 /** A lab number changes a little from run to run. The middle one of three runs is the result. */
 const RUNS = 3;
-/**
- * The pages tell search engines not to list them (see README, "Deploy"). That is a decision of the project,
- * so the audit that asks for the opposite does not count.
- */
-const SKIPPED_AUDITS = ['is-crawlable'];
 
 const pages = locales.flatMap((locale) => [localePath(locale, '/'), localePath(locale, '/manual/')]);
 const devices: readonly (readonly [name: string, config: Config | undefined])[] = [
@@ -67,7 +62,7 @@ try {
       for (let run = 0; run < RUNS; run += 1) {
         const outcome = await lighthouse(
           `${ORIGIN}${path}`,
-          { port: chrome.port, logLevel: 'error', onlyCategories: [...CATEGORIES], skipAudits: SKIPPED_AUDITS },
+          { port: chrome.port, logLevel: 'error', onlyCategories: [...CATEGORIES] },
           config,
         );
         if (!outcome) throw new Error(`Lighthouse gave no result for ${path}.`);
