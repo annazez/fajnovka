@@ -7,7 +7,11 @@
   initial-value: transparent;
 }
 
-/* The deck fills the window and cuts what leaves it. Its colours follow the active slide. */
+/*
+ * The deck fills the window and cuts what leaves it. Its colours follow the active slide.
+ * A finger that moves to the side is a swipe for the script: the browser takes only the moves up and down (a scroll)
+ * and the zoom. Without this rule, the browser takes each move, and the script never sees the end of a swipe.
+ */
 .deck {
   position: fixed;
   inset: 0;
@@ -16,6 +20,7 @@
   overflow: hidden;
   background: var(--bg);
   color: var(--fg);
+  touch-action: pan-y pinch-zoom;
   transition:
     background-color 0.7s var(--ease),
     color 0.7s var(--ease);

@@ -169,6 +169,36 @@ test.describe('navigation', () => {
     await expectSlide(page, 2);
     await swipe(60, 320);
     await expectSlide(page, 1);
+    // The browser leaves a move to the side to the script. Without this rule, a real finger never ends a swipe.
+    await expect(deck(page)).toHaveCSS('touch-action', /^pan-y pinch-zoom$|^pinch-zoom pan-y$/);
+  });
+
+  test('a swipe of a real finger changes the slide, and a move up or down does not', async ({ page }, info) => {
+    test.skip(info.project.name !== 'phone-chromium', 'Only Chromium can send a touch through the input of a browser.');
+    // The test above makes its pointer events itself, so it passed while no swipe worked on a real phone:
+    // the browser took each touch for a scroll and never told the script that the finger went up.
+    await openDeck(page, { slide: 2 });
+    const session = await page.context().newCDPSession(page);
+    const drag = async (from: { x: number; y: number }, to: { x: number; y: number }): Promise<void> => {
+      const steps = 12;
+      await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [from] });
+      for (let step = 1; step <= steps; step += 1) {
+        const point = {
+          x: from.x + ((to.x - from.x) * step) / steps,
+          y: from.y + ((to.y - from.y) * step) / steps,
+        };
+        await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [point] });
+        await page.waitForTimeout(16);
+      }
+      await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    };
+    await drag({ x: 320, y: 400 }, { x: 80, y: 412 });
+    await expectSlide(page, 3);
+    await drag({ x: 80, y: 400 }, { x: 320, y: 388 });
+    await expectSlide(page, 2);
+    await drag({ x: 200, y: 500 }, { x: 212, y: 260 });
+    await page.waitForTimeout(300);
+    await expectSlide(page, 2);
   });
 
   test('a screen reader hears the number and the title of the new slide', async ({ page }) => {
