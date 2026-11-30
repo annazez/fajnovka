@@ -11,7 +11,8 @@ const NBSP = ' ';
 const NAME_AND_YEAR = /(\p{L}) (?=\d{4}(?!\d))/gu;
 const CURRENCY_AND_AMOUNT = /(CZK) (?=[+−-]?\d)/g;
 const AMOUNT_AND_SCALE = /(\d) (?=(?:million|thousand)\b)/g;
-const ONE_LETTER_WORD = /(^|[\s(„])([ksvzouai]) /giu;
+// The lookbehind does not take the space before the word, so two one-letter words in a row both stay with the next word.
+const ONE_LETTER_WORD = /(?<=^|[\s(„])([ksvzouai]) /giu;
 const THOUSANDS = /(\d) (?=\d{3}(?!\d))/g;
 const NUMBER_AND_UNIT = /(\d) (?=[\p{L}%])/gu;
 const SCALE_AND_CURRENCY = /(mil\.|tis\.|mld\.) (?=Kč)/g;
@@ -28,7 +29,7 @@ export function typeset(text: string, locale: Locale): string {
   const shared = text.replace(NAME_AND_YEAR, `$1${NBSP}`).replace(CURRENCY_AND_AMOUNT, `$1${NBSP}`);
   if (locale !== 'cs') return shared.replace(AMOUNT_AND_SCALE, `$1${NBSP}`);
   return shared
-    .replace(ONE_LETTER_WORD, `$1$2${NBSP}`)
+    .replace(ONE_LETTER_WORD, `$1${NBSP}`)
     .replace(THOUSANDS, `$1${NBSP}`)
     .replace(NUMBER_AND_UNIT, `$1${NBSP}`)
     .replace(SCALE_AND_CURRENCY, `$1${NBSP}`);

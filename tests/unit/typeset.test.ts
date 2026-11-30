@@ -41,6 +41,11 @@ describe('typography rules', () => {
     expect(shown(typeset('162 tis. Kč za 6 měsíců', 'cs'))).toBe('162_tis._Kč za 6_měsíců');
   });
 
+  test('Czech: two one-letter words in a row both stay with the next word', () => {
+    // The first rule took the space before a word, so the second word of a pair kept an ordinary space.
+    expect(shown(typeset('dětmi a s nimi a v Ostravě', 'cs'))).toBe('dětmi a_s_nimi a_v_Ostravě');
+  });
+
   test('Czech: a one-letter word stays with the next word', () => {
     expect(shown(typeset('V Ostravě a okolí (s dětmi) „k zastávce“', 'cs'))).toBe(
       'V_Ostravě a_okolí (s_dětmi) „k_zastávce“',
