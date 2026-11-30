@@ -68,8 +68,6 @@ Playwright runs the files in `tests/e2e/` in six projects: Chromium, Firefox and
 
 Each of the five categories must have the full score: performance, accessibility, best practices, SEO and agentic browsing. One limit is lower. The performance of the manual on a phone must be 0.9 or more. The manual is one long page, and its layout takes time on the slow processor of the phone test.
 
-The audit for search engines does not count, because the site asks search engines not to list it.
-
 ## Reference pictures
 
 `tests/e2e/visual.spec.ts` compares each slide with a reference picture. The comparison runs only in CI, because each machine draws letters a little differently. The comparison accepts a small number of different pixels, so the workflow draws each picture again, not only the pictures that fail.

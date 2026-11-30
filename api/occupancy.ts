@@ -65,11 +65,7 @@ export default {
       return snapshot;
     });
     const answer = Response.json(reading, {
-      headers: {
-        ...HEADERS,
-        'cache-control': `public, max-age=0, s-maxage=${KEEP}`,
-        'x-robots-tag': 'noindex, nofollow',
-      },
+      headers: { ...HEADERS, 'cache-control': `public, max-age=0, s-maxage=${KEEP}` },
     });
     await store.put(key, answer.clone());
     return answer;

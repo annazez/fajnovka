@@ -3,7 +3,6 @@
 # See docs/architecture.md, "Security and privacy". A test reads this file: tests/unit/headers.test.ts.
 
 /*
-  X-Robots-Tag: noindex, nofollow
   Content-Security-Policy: base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff

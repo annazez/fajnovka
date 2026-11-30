@@ -145,7 +145,7 @@ The Worker runs only for `/api/occupancy` and for an address with no file, which
 - Each page has a content policy with a hash for each script and each style of the build. `astro.config.ts` sets it. The one inline script that the build does not make, the first script of a deck page, gets its hash from the same text.
 - `public/_headers` adds the headers that a page cannot set: no frames, HTTPS only, no referrer, no access to sensors. It also sends the token of the WebMCP origin trial of Chrome. The token is public, and it is valid for the address of the site only.
 - Cloudflare uses that file for a file only. The Worker sends the HTTPS rule and the content type rule with each of its answers, and a test compares them with the file.
-- People and programs can read each page, but the server tells search engines not to list the site.
+- People and programs can read each page, and search engines can list the site.
 - Cloudflare keeps a log of each request to the Worker for a few days (Workers Logs, `observability` in `wrangler.json`). The log of a failed reading of DPO tells why it failed. The static files have no such log.
 
 A static host cannot make a header with hashes for each page, so the policy is in the page.
