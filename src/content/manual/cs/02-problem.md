@@ -15,6 +15,8 @@ Dnes známe jen stav: počet přepravených klesl z 106,3 mil. (2010) na 91,2 mi
 
 ![Cestující přepravení DPO za rok, 2010–2025, v milionech. Zdroj: výroční zprávy DPO.](figure:passengers)
 
+Pokles nebyl rovnoměrný. Počet přepravených klesl do roku 2015 na 88,2 mil. a do roku 2018 vyrostl na 97,6 mil. Pak přišla pandemie a od roku 2022 se počet drží kolem 90 mil. Pokud bude průměr těch 15 let pokračovat (asi 1 % ročně), ztratí DPO za dalších deset let asi 10 % cestujících. Deset procent tržeb z jízdného za rok 2025 (492,7 mil. Kč) je asi 50 mil. Kč ročně, v cenách roku 2025. Je to odhad z trendu, ne prognóza.
+
 Auta šla opačným směrem. Porovnali jsme celostátní sčítání dopravy z let 2010 a 2025 (ŘSD). Na stejných 116 sčítacích úsecích silnic v Ostravě vzrostla doprava osobních aut, dodávek a motocyklů o 38 %. Počet osobních aut registrovaných v Ostravě a jejím správním obvodu vzrostl o 32 %, z [124 834 v roce 2010](https://www.ostrava.cz/cs/urad/magistrat/odbory-magistratu/odbor-dopravy/oddeleni-silnic-mostu-rozvoje-a-organizace-dopravy/informace-o-doprave/c-users-adamekri-desktop-doc-sbornak-informaca-sbornak-2010-rocenka2010.pdf) na [164 915 v roce 2025](https://plesna.ostrava.cz/cs/o-plesne/doprava/informace-o-doprave-v-ostrave-2025/Sbornikdopravaletak_20251.pdf), přestože městu ubývali obyvatelé. Za stejných 15 let přepravila MHD o 14 % méně cestujících.
 
 Toky neznáme. První datový požadavek na KODIS proto zní: kolik držitelů dlouhodobé jízdenky každý rok jízdenku neobnoví a kolik nových přibude.

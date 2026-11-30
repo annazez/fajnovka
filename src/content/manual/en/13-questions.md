@@ -5,6 +5,8 @@ order: 13
 
 | Question | Answer in one sentence | Where the evidence is |
 | --- | --- | --- |
+| Where do the numbers of the problem come from? | From two public sources for the same two years: the national traffic census of 2010 and 2025 on the same 116 counting sections, and the annual reports of DPO. | The problem |
+| Passenger numbers have not fallen since 2022. Why do you expect a decrease? | The fall is not steady, so CZK 50 million is an estimate from the average of 15 years, not a forecast; the pilot measures the real outflow first. | The problem |
 | Why not simply a cheaper fare? | A discount for all is mainly a subsidy for people who already ride; we pay only for a change, and we keep regular passengers with recognition, for 0.34% of the compensation. | Why it will work: Deutschlandticket |
 | How many drivers really change? | An estimated 280–600 a year, by two independent methods; for this reason we build mainly on retention and return. | Business model: How many are truly new |
 | What if it does not work? | The pilot costs CZK 2.3 million and has rules for expansion and for the end that are set in advance. | The pilot |

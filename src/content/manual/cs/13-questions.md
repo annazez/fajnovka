@@ -5,6 +5,8 @@ order: 13
 
 | Otázka | Odpověď v jedné větě | Kde je důkaz |
 | --- | --- | --- |
+| Odkud jsou čísla o problému? | Ze dvou veřejných zdrojů za stejné dva roky: z celostátního sčítání dopravy 2010 a 2025 na stejných 116 sčítacích úsecích a z výročních zpráv DPO. | Problém |
+| Počet cestujících od roku 2022 neklesá. Proč počítáte s poklesem? | Pokles není rovnoměrný, proto je 50 mil. Kč odhad z průměru 15 let, ne prognóza; skutečný odtok změří nejdřív pilot. | Problém |
 | Proč ne prostě levnější jízdné? | Sleva pro všechny je hlavně dotace těm, kdo už jezdí; my platíme jen za změnu a stálé držíme uznáním za 0,34 % kompenzace. | Proč to bude fungovat: Deutschlandticket |
 | Kolik řidičů opravdu přejde? | Odhadem 280–600 ročně, dvěma nezávislými metodami; proto stavíme hlavně na udržení a návratu. | Byznys model: Kolik skutečně nových |
 | Co když to nebude fungovat? | Pilot stojí 2,3 mil. Kč a má předem daná pravidla pro rozšíření i ukončení. | Pilot |
