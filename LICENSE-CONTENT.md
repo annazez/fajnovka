@@ -2,7 +2,7 @@
 
 Copyright © 2026 Anna Zezulka, Richard Albrecht and Jakub Dedek.
 
-This file applies to the content of this repository. [`LICENCE.md`](LICENCE.md) applies to the program code and to its documentation.
+This file applies to the content of this repository. [`LICENSE.md`](LICENSE.md) applies to the program code and to its documentation.
 
 ## What the content is
 

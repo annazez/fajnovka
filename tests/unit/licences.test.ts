@@ -1,3 +1,5 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+
 import { describe, expect, test } from 'vitest';
 
 import { installedPackages, licenceProblem, problems } from '../../scripts/licences.ts';
@@ -61,4 +63,24 @@ describe('licences of the packages', () => {
     expect(Object.values(listing).flat().length).toBeGreaterThan(100);
     expect(problems(listing)).toEqual([]);
   });
+});
+
+describe('licence of the project', () => {
+  // The form of the OpenSSF badge looks for a licence only in a top-level file with the name LICENSE or COPYING.
+  // It found no licence in LICENCE.md, and an answer of a person cannot change its result.
+  test('the licence of the code is in the file that programs look for', () => {
+    expect(readdirSync('.').filter((name) => /^(license|copying)(\.md|\.txt)?$/i.test(name))).toEqual(['LICENSE.md']);
+    expect(readFileSync('LICENSE.md', 'utf8')).toContain('EUROPEAN UNION PUBLIC LICENCE v. 1.2');
+  });
+
+  test.each(['README.md', 'CONTRIBUTING.md', 'LICENSE-CONTENT.md'])(
+    '%s links to licence files that exist',
+    (document) => {
+      const files = [...readFileSync(document, 'utf8').matchAll(/\]\((LICEN[CS]E[^)]*)\)/g)].map(
+        ([, file]) => file ?? '',
+      );
+      expect(files.length).toBeGreaterThan(0);
+      expect(files.filter((file) => !existsSync(file))).toEqual([]);
+    },
+  );
 });

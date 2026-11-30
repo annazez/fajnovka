@@ -63,8 +63,8 @@ If a check fails, repair the cause. Do not make a check weaker to make it pass.
 
 You keep the copyright of your contribution. You give it to the project under the same licences as the rest of the repository.
 
-- Program code and documents: the European Union Public Licence 1.2 ([`LICENCE.md`](LICENCE.md)).
-- Content: CC BY-NC-ND 4.0, with the additional permission for the City of Ostrava ([`LICENCE-CONTENT.md`](LICENCE-CONTENT.md)).
+- Program code and documents: the European Union Public Licence 1.2 ([`LICENSE.md`](LICENSE.md)).
+- Content: CC BY-NC-ND 4.0, with the additional permission for the City of Ostrava ([`LICENSE-CONTENT.md`](LICENSE-CONTENT.md)).
 
 Contribute only work that you have the right to give. Name each source.
 

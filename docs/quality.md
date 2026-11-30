@@ -30,7 +30,7 @@ Vitest runs the files in `tests/unit/`. The coverage limit for `src/lib` is 100 
 | `agents`, `tools` | The files and tools for AI agents |
 | `occupancy`, `live` | The reading of DPO: the server function and the page |
 | `headers` | The security headers in `public/_headers` and the settings of the Worker in `wrangler.json` |
-| `ste`, `licences`, `need` | The checkers of the project itself |
+| `ste`, `licences`, `need` | The checkers of the project itself; the name of the licence file of the project |
 
 ## Browser tests
 
@@ -144,3 +144,4 @@ Each fault that a person or a scanner found has a gate now (AGENTS.md, rule 5 of
 | Firefox printed an empty page after each slide | The unit of the print form was 3.78 pixels. Firefox rounded it up, so each slide was higher than its page | `print.spec.ts` prints the deck in Firefox and counts the pages; a page is a whole number of pixels |
 | A test checked a slide that is gone | The id of the slide changed, and the test passed with no element | `navigation.spec.ts` checks the second slide |
 | The reading of DPO and each 404 went out without the HTTPS-only header | The site moved to Cloudflare. Its headers file is for files only, and the Worker sent its own headers | `headers.test.ts` compares each answer of the Worker with the headers file; the ZAP scan of each week |
+| The form of the OpenSSF badge found no licence | The file had the name `LICENCE.md`. The form looks only for a file with the name `LICENSE` or `COPYING` | `licences.test.ts`: the name of the file, and each link to it |
