@@ -177,4 +177,40 @@ test.describe('details of the slides', () => {
     await expect(sentence).toHaveText('About CZK 50 million a year less in fares after 10 years');
     await expect(sentence.locator('strong')).toHaveText('CZK 50 million');
   });
+
+  test('on slide 5, the line grows out of the main stop, and no stop is transparent', async ({ page }) => {
+    // The line once stood alone before the stops came, and it showed through a stop that faded in.
+    await openDeck(page, { slide: 4, motion: true });
+    const states = await page.evaluate(() => {
+      const list = document.querySelector('#trust .trust__list');
+      const stops = Array.from(document.querySelectorAll('#trust .trust__node'));
+      if (!list) throw new Error('Slide 5 has no line.');
+      const read = (): { sizes: number[]; opacity: string[]; line: string } => ({
+        sizes: stops.map((stop) => Math.round(stop.getBoundingClientRect().width)),
+        opacity: stops.map((stop) => getComputedStyle(stop).opacity),
+        line: getComputedStyle(list, '::before').transform,
+      });
+      document.querySelector<HTMLElement>('[data-action="next"]')?.click();
+      // The first read starts the transitions. Each later read is at one moment of all transitions.
+      const at = (time: number): ReturnType<typeof read> => {
+        for (const animation of document.getAnimations()) {
+          animation.pause();
+          animation.currentTime = time;
+        }
+        return read();
+      };
+      return { start: read(), early: at(400), middle: at(800), end: at(5000) };
+    });
+    const [main = 0] = states.end.sizes;
+    expect(states.end.sizes.every((size) => size > 0)).toBe(true);
+    // Before the main stop opens, the slide shows no stop and no line.
+    expect(states.early.sizes).toEqual([0, 0, 0]);
+    expect(states.early.line).toMatch(/^matrix\((0, 0, 0, 1|1, 0, 0, 0), 0, 0\)$/);
+    // Then the main stop is open, the line is on its way, and the last stop is still closed.
+    expect(states.middle.sizes[0]).toBeGreaterThan(main / 2);
+    expect(states.middle.sizes[2]).toBe(0);
+    expect(states.middle.line).not.toBe(states.early.line);
+    expect(states.middle.line).not.toBe(states.end.line);
+    for (const state of Object.values(states)) expect(state.opacity).toEqual(['1', '1', '1']);
+  });
 });
