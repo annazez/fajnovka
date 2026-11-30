@@ -144,11 +144,13 @@ The Worker runs only for `/api/occupancy` and for an address with no file, which
 
 A static host cannot make a header with hashes for each page, so the policy is in the page.
 
-The settings of the zone `annazez.eu` at Cloudflare are not in the repository. The zone always uses HTTPS, with TLS 1.2 at least. Browsers send no network error reports (NEL) to Cloudflare. Cloudflare adds no script to a page: Web Analytics, Bot Fight Mode and Zaraz are off. A browser keeps a file only as long as its own header permits (Browser Cache TTL: respect existing headers). The build of Cloudflare sets `WRANGLER_SEND_METRICS=false`.
+The settings of the zone `annazez.eu` at Cloudflare are not in the repository. The zone always uses HTTPS, with TLS 1.2 at least. Browsers send no network error reports (NEL) to Cloudflare. A browser keeps a file only as long as its own header permits (Browser Cache TTL: respect existing headers). The build of Cloudflare sets `WRANGLER_SEND_METRICS=false`.
+
+Cloudflare must change no page on its way to a visitor. So Web Analytics, Search for Agents, Bot Fight Mode and Zaraz stay off for this site: each of them adds elements to a page. A setting of the zone applies to each site of the domain, and the repository cannot see it. So the workflow `live.yml` builds the `main` branch once a week and compares each file with the live site (`pnpm run test:live`). A page with an added element fails the check.
 
 ## Build and deploy
 
-Workers Builds of Cloudflare builds each push to the `main` branch with `pnpm run build:cloudflare`, and then runs `pnpm run deploy`. A failed build does not change the live site. `wrangler.json` has the settings of the Worker:
+Workers Builds of Cloudflare builds each push to the `main` branch with `pnpm run build:cloudflare`, and then runs `pnpm run deploy`. A failed build does not change the live site. The build is reproducible: one commit gives the same files on each machine, byte for byte. The check of the live site shows it each week, because the builder of Cloudflare and the runner of GitHub are two machines. `wrangler.json` has the settings of the Worker:
 
 | Setting         | Value                        | Why                                                          |
 | --------------- | ---------------------------- | ------------------------------------------------------------ |

@@ -54,6 +54,8 @@ pnpm run test:unit  # tests of the pure code, the texts and the PDF files
 pnpm run build:test # the same site for the browser tests: it asks for live data, and each test gives the answer
 pnpm run test:e2e   # browser tests (Chromium, Firefox, WebKit); run build:test first
 pnpm run test:lighthouse # Lighthouse scores of each page, as a phone and as a desktop computer
+pnpm test           # all automated tests: test:unit, build:test and test:e2e
+pnpm run test:live  # after build:cloudflare: the live site gives each file of the build, byte for byte
 pnpm run manual:pdf # print the manual to public/manual/*.pdf
 pnpm run deck:pdf   # print the deck to public/deck/*.pdf, one page for each slide
 ```

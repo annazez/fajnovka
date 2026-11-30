@@ -28,9 +28,11 @@
     "manual:pdf": "node scripts/manual-pdf.ts",
     "deck:pdf": "node scripts/deck-pdf.ts",
     "share:image": "node scripts/share-image.ts",
+    "test": "pnpm run test:unit && pnpm run build:test && pnpm run test:e2e",
     "test:unit": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "test:lighthouse": "node scripts/lighthouse.ts"
+    "test:lighthouse": "node scripts/lighthouse.ts",
+    "test:live": "node scripts/live-site.ts"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",

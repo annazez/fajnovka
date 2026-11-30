@@ -12,6 +12,8 @@ Run these commands before you push. CI runs the same commands.
 | `pnpm run test:unit` | The pure code in `src/lib`: each line and each branch must run in a test |
 | `pnpm run build:test`, then `pnpm run test:e2e` | The pages in three browser engines, on a stage and on a phone |
 | `pnpm run test:lighthouse` | The Lighthouse scores of each page, as a phone and as a desktop computer |
+| `pnpm test` | All automated tests in one command: the unit tests, the test build and the browser tests |
+| `pnpm run build:cloudflare`, then `pnpm run test:live` | The live site: it gives each file of the build, byte for byte. CI runs this check each Monday |
 
 ## Unit tests
 
@@ -80,12 +82,15 @@ After a change of the design, draw the pictures again.
 | `security.yml` | Each push and pull request, and each Monday | CodeQL, OSV-Scanner, review of new dependencies, Semgrep, actionlint, zizmor, a list of software parts (SBOM). The job "Open alerts" fails while CodeQL or OSV-Scanner has an open finding. `security-ok` passes only if all pass. |
 | `scorecard.yml` | Each push to `main`, and each Monday | The OpenSSF Scorecard of the repository |
 | `zap.yml` | Each Monday | OWASP ZAP reads the live site and reports weak headers |
+| `live.yml` | Each Monday | Builds the `main` branch and compares each file with the live site |
 | `pictures.yml` | By hand | Draws the reference pictures again |
 | `dependabot-merge.yml` | A pull request of Dependabot | Turns on auto-merge for patch and minor versions |
 
 Each action has a full commit hash, each job has only the permissions that it needs, and no job keeps credentials without a reason. `actionlint` and `zizmor` check these rules.
 
 `.zap/rules.tsv` lists the findings of ZAP that are decisions of the project, each with its reason.
+
+The check of `live.yml` does two things. It finds a change that the host makes to a file, and it shows that the build is reproducible. The builder of Cloudflare and the runner of GitHub build the same commit, and the files must be the same.
 
 ## Dependencies
 
@@ -150,4 +155,5 @@ Each fault that a person or a scanner found has a gate now (AGENTS.md, rule 5 of
 | Firefox printed an empty page after each slide | The unit of the print form was 3.78 pixels. Firefox rounded it up, so each slide was higher than its page | `print.spec.ts` prints the deck in Firefox and counts the pages; a page is a whole number of pixels |
 | A test checked a slide that is gone | The id of the slide changed, and the test passed with no element | `navigation.spec.ts` checks the second slide |
 | The reading of DPO and each 404 went out without the HTTPS-only header | The site moved to Cloudflare. Its headers file is for files only, and the Worker sent its own headers | `headers.test.ts` compares each answer of the Worker with the headers file; the ZAP scan of each week |
+| Cloudflare added a script and four meta elements to each live page | Web Analytics and Search for Agents were on for the full domain. They change a page on its way to a visitor, and no test reads the live pages. The policy of the page stopped the script | `live.yml` compares each file of the live site with the build; `live-site.test.ts` |
 | The form of the OpenSSF badge found no licence | The file had the name `LICENCE.md`. The form looks only for a file with the name `LICENSE` or `COPYING` | `licences.test.ts`: the name of the file, and each link to it |
