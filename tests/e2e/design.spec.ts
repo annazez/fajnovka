@@ -44,13 +44,10 @@ test.describe('design rules', () => {
   test('each pictogram follows the drawing rules', async ({ page }, info) => {
     await openDeck(page);
     // A layout can leave a pictogram out, and a browser cannot measure a drawing that it does not draw.
-    // The stage draws each pictogram that is not hidden, so each one has its measurement there.
-    // Slide 7 hides the screens of the other stories: their pictograms are the ones of the shown screen and the tabs.
-    const { shown, drawn } = await page.locator('svg.icon').evaluateAll((list) => {
-      const visible = list.filter((icon) => !icon.closest('[hidden]'));
-      return { shown: visible.length, drawn: visible.filter((icon) => icon.getClientRects().length > 0).length };
-    });
-    if (!isPhone(info)) expect(drawn).toBe(shown);
+    // The stage draws each pictogram, so each one has its measurement there.
+    const all = page.locator('svg.icon');
+    const drawn = await all.evaluateAll((list) => list.filter((icon) => icon.getClientRects().length > 0).length);
+    if (!isPhone(info)) expect(drawn).toBe(await all.count());
 
     const icons = await page.evaluate(() =>
       Array.from(document.querySelectorAll<SVGSVGElement>('svg.icon'))
