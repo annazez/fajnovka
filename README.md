@@ -39,7 +39,7 @@ A program gets the same content as a person, in a form that it can read without 
 | What each page is (JSON-LD) | a `script` element of the type `application/ld+json` in each page |
 | Tools in the browser (WebMCP) | deck: `list_slides`, `go_to_slide`, `get_live_occupancy`; manual: `list_chapters`, `get_chapter` |
 
-A browser gives the tools to its agent only if it has WebMCP (`document.modelContext`). In November 2026, Chrome has WebMCP as an origin trial: a site needs a token from Google, sent in the `Origin-Trial` header. This site has no token yet. Without WebMCP, the pages work as before.
+A browser gives the tools to its agent only if it has WebMCP (`document.modelContext`). In November 2026, Chrome has WebMCP as an origin trial, from version 149 to version 162. A site needs a token from Google, and sends it in the `Origin-Trial` header. `public/_headers` has the token of this site. The token ends on 30 March 2027, with the trial. Without WebMCP, the pages work as before.
 
 ## Develop
 

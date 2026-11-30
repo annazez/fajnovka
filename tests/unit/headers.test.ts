@@ -27,6 +27,17 @@ const rules = rulesOf(readFileSync('public/_headers', 'utf8'));
 const sent = rules.get('/*') ?? new Map<string, string>();
 const directives = (value = ''): string[] => value.split(';').map((directive) => directive.trim());
 
+/**
+ * What Google wrote into the token of an origin trial. The token is Base64 of: one byte for the version,
+ * a signature of 64 bytes, the length of the text in 4 bytes, and then the text as JSON.
+ */
+function claimsOf(token = ''): { origin: string; feature: string; expiry: number } {
+  const text = Buffer.from(token, 'base64')
+    .subarray(1 + 64 + 4)
+    .toString('utf8');
+  return JSON.parse(text) as { origin: string; feature: string; expiry: number };
+}
+
 describe('the headers of the site (public/_headers)', () => {
   test('search engines do not list the site', () => {
     expect(sent.get('x-robots-tag')).toBe('noindex, nofollow');
@@ -67,6 +78,22 @@ describe('the headers of the site (public/_headers)', () => {
     for (const feature of features) expect(feature).toMatch(/^[a-z-]+=\(\)$/);
     // The deck needs the full screen and the wake lock. Tools for AI agents must stay possible.
     expect(sent.get('permissions-policy')).not.toMatch(/fullscreen|screen-wake-lock|tools/);
+  });
+
+  test('Chrome gets the token of the WebMCP origin trial, and the token is for the address of the site', () => {
+    const claims = claimsOf(sent.get('origin-trial'));
+    expect(claims.feature).toBe('WebMCP');
+    expect(claims.origin).toBe(`${new URL(SITE).origin}:443`);
+  });
+
+  test('the token has not ended: after its last day, get a new token or remove the header', () => {
+    expect(claimsOf(sent.get('origin-trial')).expiry * 1000).toBeGreaterThan(Date.now());
+  });
+
+  test('the README names the day on which the token ends', () => {
+    const end = new Date(claimsOf(sent.get('origin-trial')).expiry * 1000);
+    const day = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(end);
+    expect(readFileSync('README.md', 'utf8')).toContain(`The token ends on ${day}`);
   });
 
   test('a browser keeps a file of the build for one year, because its name changes with its content', () => {
