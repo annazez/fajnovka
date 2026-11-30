@@ -129,6 +129,31 @@ test.describe('stories of slide 7', () => {
     await expectSlide(page, 8);
   });
 
+  test('the card, the frame of the screen and the line keep their size and place from story to story', async ({
+    page,
+  }) => {
+    // The first reel changed the height of the frame with each screen, and the parts jumped.
+    await openDeck(page, { slide: 7 });
+    const parts = ['.stories__card', '.app__views', '.stories__line'].map((selector) =>
+      page.locator(`#stories ${selector}`),
+    );
+    const measure = () =>
+      Promise.all(
+        parts.map((part) =>
+          part.evaluate((node) => {
+            const { x, y, width, height } = node.getBoundingClientRect();
+            return { x, y, width, height };
+          }),
+        ),
+      );
+    const first = await measure();
+    for (let step = 1; step <= 6; step += 1) {
+      await button(page, 'next').click();
+      await expectStory(page, step);
+      expect(await measure()).toEqual(first);
+    }
+  });
+
   test('on a phone, a finger can touch each button', async ({ page }, info) => {
     test.skip(!isPhone(info), 'The phone layout has larger buttons.');
     await openDeck(page, { slide: 7 });

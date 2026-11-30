@@ -109,6 +109,13 @@ test.describe('design rules', () => {
           const boxes = texts.map((node) => ({ node, box: node.getBoundingClientRect() }));
           const bar = document.querySelector('.controls__bar')?.getBoundingClientRect();
           const source = slide.querySelector<HTMLElement>('.slide__source');
+          // The column of the slide: the slide without its padding. On a phone, the padding holds the gutter.
+          const area = slide.getBoundingClientRect();
+          const padding = getComputedStyle(slide);
+          const column = {
+            left: area.left + Number.parseFloat(padding.paddingLeft),
+            right: area.right - Number.parseFloat(padding.paddingRight),
+          };
 
           const shared: string[] = [];
           for (const [first, a] of boxes.entries()) {
@@ -130,6 +137,10 @@ test.describe('design rules', () => {
             pastSides: boxes
               .filter(({ box }) => box.left < -0.5 || box.right > innerWidth + 0.5)
               .map((item) => label(item.node)),
+            // The box of a text includes the space at the sides of its letters, so it can pass the column by one pixel.
+            pastColumn: boxes
+              .filter(({ box }) => box.left < column.left - 1 || box.right > column.right + 1)
+              .map((item) => label(item.node)),
             pastTop: boxes.filter(({ box }) => box.top < -0.5).map((item) => label(item.node)),
             underBar: boxes.filter(({ box }) => bar && box.bottom > bar.top + 0.5).map((item) => label(item.node)),
             sourceLines: source
@@ -145,6 +156,8 @@ test.describe('design rules', () => {
         const overlaps = layout.shared.filter((pair) => Number(pair.split(': ').at(-1)) > SHARED_STRIP);
         expect(overlaps).toEqual([]);
         expect(layout.pastSides).toEqual([]);
+        // On a phone, the screens of slide 7 once reached past the column, though not past the screen.
+        expect(layout.pastColumn).toEqual([]);
         expect(layout.widerThanScreen).toBe(0);
         // The stage shows a slide as one picture. A phone shows a column that scrolls.
         if (!isPhone(info)) {

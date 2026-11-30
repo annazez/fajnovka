@@ -89,6 +89,18 @@ test.describe('navigation', () => {
     expect(await page.evaluate(() => (window as unknown as { runs: string[] }).runs)).toEqual([]);
   });
 
+  test('on a phone, the bar changes its colour as slowly as the page', async ({ page }, info) => {
+    test.skip(!isPhone(info), 'The stage has no bar with a colour.');
+    // The bar once took the colour of the next slide at once: a gradient cannot change in a transition.
+    await openDeck(page, { slide: 2, motion: true });
+    await page.keyboard.press('ArrowRight');
+    await expectSlide(page, 3);
+    const changes = await page
+      .locator('.controls__bar')
+      .evaluate((bar) => bar.getAnimations().map((animation) => (animation as CSSTransition).transitionProperty));
+    expect(changes).toContain('--bar');
+  });
+
   test('if the script of the deck does not start, a link to a later slide still shows the page', async ({ page }) => {
     await page.route('**/_astro/Deck.astro*', (route) => route.abort());
     await page.goto('/#5');
