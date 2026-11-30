@@ -121,3 +121,22 @@ Do these checks before an important talk and after a large change.
 5. Turn on "reduce motion" in the system and look at each slide.
 6. Turn off the network after the first load and go through the deck.
 7. Print one PDF of the manual and read its contents page. Open one PDF of the deck and look at each page.
+
+## Faults and their gates
+
+Each fault that a person or a scanner found has a gate now (AGENTS.md, rule 5 of "How we decide"). The table keeps the lesson of each fault.
+
+| Fault | Cause | Gate |
+| --- | --- | --- |
+| Czech letters came from a font of the system | Two font families: a letter that the first family does not have went to its fallback | `fonts.spec.ts`; the font test of the PDF files in `pdf.test.ts` |
+| The card on slide 3 turned over | The script measured the turned card, so each frame turned it more | `tilt.test.ts` and `properties.test.ts`: a limit for each pointer and each box |
+| The bar of a phone blinked at each change of slide | A gradient cannot change in a transition | `navigation.spec.ts`: the colour of the bar is a registered property with a transition |
+| A link to a later slide showed the first slide for a moment | The script of the deck opened the slide of the link after the first paint | `navigation.spec.ts` and `opening.test.ts` |
+| The stories of slide 7 jumped | Each story rose from below, and the frame of the screen changed its height | `stories.spec.ts`: the frames keep their size and place |
+| Screens of slide 7 were wider than the column of a phone | A badge, a text and a button in one row | `design.spec.ts`: no text passes the column of a slide |
+| A reference picture showed an old slide | The comparison accepts a small number of pixels, and the workflow rewrote only the pictures that failed | `pictures.yml` draws each picture again |
+| Two findings of CodeQL stayed open for two weeks | A finding goes to the Security tab, and no check failed | The job "Open alerts" in `security.yml` |
+| Comments over several lines were text for the writing rules | The pattern for a comment did not match a line break | `ste.test.ts` |
+| A second one-letter word kept an ordinary space | The Czech rule took the space before the word | `typeset.test.ts` and `properties.test.ts`: a second run changes nothing |
+| A repair of a script made the PDF of the deck look old | The signature of the deck read the code of the scripts | `signature.ts` leaves the scripts out |
+| A test checked a slide that is gone | The id of the slide changed, and the test passed with no element | `navigation.spec.ts` checks the second slide |
