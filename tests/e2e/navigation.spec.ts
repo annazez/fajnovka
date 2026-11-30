@@ -7,7 +7,7 @@ test.describe('navigation', () => {
     await openDeck(page);
     await expect(page.locator('[data-slide]')).toHaveCount(SLIDES.length);
     await expect(page.locator('[data-slide]:not([inert])')).toHaveCount(1);
-    await expect(page.locator('#paradox')).toBeHidden();
+    await expect(page.locator('#problem')).toBeHidden();
   });
 
   test('keys of a keyboard and of a clicker move through the deck', async ({ page }, info) => {
