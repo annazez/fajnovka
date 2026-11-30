@@ -143,3 +143,4 @@ Each fault that a person or a scanner found has a gate now (AGENTS.md, rule 5 of
 | A repair of a script made the PDF of the deck look old | The signature of the deck read the code of the scripts | `signature.ts` leaves the scripts out |
 | Firefox printed an empty page after each slide | The unit of the print form was 3.78 pixels. Firefox rounded it up, so each slide was higher than its page | `print.spec.ts` prints the deck in Firefox and counts the pages; a page is a whole number of pixels |
 | A test checked a slide that is gone | The id of the slide changed, and the test passed with no element | `navigation.spec.ts` checks the second slide |
+| The reading of DPO and each 404 went out without the HTTPS-only header | The site moved to Cloudflare. Its headers file is for files only, and the Worker sent its own headers | `headers.test.ts` compares each answer of the Worker with the headers file; the ZAP scan of each week |

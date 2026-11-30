@@ -23,6 +23,14 @@ const TIMEOUT = 5000;
 const PATH = '/api/occupancy';
 /** How long Cloudflare keeps an answer, in seconds. */
 const KEEP = 60;
+/**
+ * The headers of each answer of the Worker. Cloudflare adds the headers of `public/_headers` to a file only,
+ * so the Worker sends the two that an answer without a page needs. A test compares the first with that file.
+ */
+const HEADERS = {
+  'strict-transport-security': 'max-age=63072000; includeSubDomains',
+  'x-content-type-options': 'nosniff',
+};
 
 async function read(): Promise<Occupancy> {
   const response = await fetch(FEED, {
@@ -41,7 +49,7 @@ export default {
     if (address.pathname !== PATH) {
       return new Response('Not found.', {
         status: 404,
-        headers: { 'content-type': 'text/plain; charset=utf-8', 'x-content-type-options': 'nosniff' },
+        headers: { ...HEADERS, 'content-type': 'text/plain; charset=utf-8' },
       });
     }
     // The Worker reads only the host and the path from the request. Each query and each method gets the same stored
@@ -58,8 +66,8 @@ export default {
     });
     const answer = Response.json(reading, {
       headers: {
+        ...HEADERS,
         'cache-control': `public, max-age=0, s-maxage=${KEEP}`,
-        'x-content-type-options': 'nosniff',
         'x-robots-tag': 'noindex, nofollow',
       },
     });

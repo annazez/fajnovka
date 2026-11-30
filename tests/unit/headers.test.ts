@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 
-import { describe, expect, test } from 'vitest';
+import { afterEach, describe, expect, test, vi } from 'vitest';
 
+import occupancy from '../../api/occupancy.ts';
 import { SITE } from '../../src/data/site.ts';
 import config from '../../wrangler.json' with { type: 'json' };
 
@@ -124,5 +125,21 @@ describe('the Worker of Cloudflare (wrangler.json)', () => {
       traces: { enabled: false, head_sampling_rate: 1, persist: true },
     });
     expect(config.send_metrics).toBe(false);
+  });
+});
+
+describe('an answer of the Worker (api/occupancy.ts)', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  // Cloudflare adds the headers of public/_headers to a file only. The reading and the 404 come from the Worker.
+  test.each(['/api/occupancy', '/no-page/'])('%s has the transport rule and the type rule of a file', async (path) => {
+    vi.stubGlobal('fetch', () => Promise.resolve(Response.json({ data: [] })));
+    vi.stubGlobal('caches', {
+      open: () => Promise.resolve({ match: () => Promise.resolve(undefined), put: () => Promise.resolve() }),
+    });
+    const response = await occupancy.fetch(new Request(new URL(path, SITE)));
+    expect(response.headers.get('strict-transport-security')).toBe(sent.get('strict-transport-security'));
+    expect(response.headers.get('x-content-type-options')).toBe(sent.get('x-content-type-options'));
+    expect(sent.get('strict-transport-security')).toMatch(/^max-age=\d{8}/);
   });
 });
