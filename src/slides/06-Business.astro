@@ -31,10 +31,10 @@ const layouts = {
   },
   flow: {
     width: 920,
-    height: 560,
-    plot: { left: 78, right: 760, top: 86, bottom: 470 },
+    height: 480,
+    plot: { left: 78, right: 760, top: 76, bottom: 416 },
     text: { small: 32, label: 38 },
-    with: { x: 2027, y: 2028, dy: -30 },
+    with: { x: 2027, y: 2028, dy: -26 },
     without: { x: 2025.4, y: 2030, dy: 62 },
   },
 } as const;
@@ -298,7 +298,7 @@ const whole = (value: number): string => String(Math.round(value));
     .business__body {
       display: flex;
       flex-direction: column;
-      gap: 5rem;
+      gap: 4rem;
       align-items: stretch;
       justify-content: space-evenly;
       margin: 0;
@@ -313,11 +313,11 @@ const whole = (value: number): string => String(Math.round(value));
     }
 
     .business__facts li {
-      padding: 2.8rem 0;
+      padding: 2.2rem 0;
     }
 
     .business__facts .t-hero {
-      font-size: 8.4rem;
+      font-size: 7.8rem;
     }
   }
 </style>
