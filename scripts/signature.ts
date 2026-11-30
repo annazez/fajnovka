@@ -27,7 +27,10 @@ export async function manualSignature(page: Page): Promise<string> {
  */
 export async function titleSignature(page: Page): Promise<string> {
   const content = await page.locator('#title').evaluate((slide) => {
-    const text = slide.textContent.replace(/\s+/g, ' ').trim();
+    // The code of a script is no text of the slide, as in the signature of the deck.
+    const copy = slide.cloneNode(true) as HTMLElement;
+    for (const script of copy.querySelectorAll('script')) script.remove();
+    const text = copy.textContent.replace(/\s+/g, ' ').trim();
     const names = ['d', 'x', 'y', 'width', 'height', 'cx', 'cy', 'r'];
     const shapes = [...slide.querySelectorAll('svg path, svg rect, svg circle')]
       .map((shape) => names.map((name) => shape.getAttribute(name) ?? '').join(' '))
@@ -41,12 +44,14 @@ export async function titleSignature(page: Page): Promise<string> {
 /**
  * The signature of the deck: one hash of the text and the shapes of all slides, as the print form shows them.
  * The controls and the speaker text are not in the print form, so they are not in the signature.
+ * The code of a script in a slide is no text of the print form either. When it was in the signature, a change of the
+ * code of the card on slide 3 made the PDF look old.
  * The trams and passengers of the first slide are not in it either: they follow the live data.
  */
 export async function deckSignature(page: Page): Promise<string> {
   const content = await page.locator('.stage').evaluate((stage) => {
     const copy = stage.cloneNode(true) as HTMLElement;
-    for (const part of copy.querySelectorAll('.controls, .control, .notes')) part.remove();
+    for (const part of copy.querySelectorAll('.controls, .control, .notes, script')) part.remove();
     const text = copy.textContent.replace(/\s+/g, ' ').trim();
     const names = ['d', 'x', 'y', 'width', 'height', 'cx', 'cy', 'r'];
     const shapes = [...copy.querySelectorAll('svg path, svg rect, svg circle')]
