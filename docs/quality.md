@@ -110,6 +110,12 @@ An administrator runs one command one time: `sh scripts/repository-settings.sh`.
 
 The owner approves each change of the files in `.github/CODEOWNERS`: the rules, the legal texts and these settings. An administrator can go past the rule of the `main` branch. `.github/rulesets/main.json` holds the rule.
 
+## The badge of OpenSSF Best Practices
+
+The project has the passing badge: <https://www.bestpractices.dev/projects/17324>. That page keeps the answers of the project to the 67 criteria of the badge. An answer names a fact of this repository: a file, a workflow or a limit. When such a fact changes, the owner changes the answer on that page.
+
+The form reads the list of files of the repository at each save. It finds a licence only in a file with the name `LICENSE` or `COPYING`.
+
 ## The checks that only a person can do
 
 Do these checks before an important talk and after a large change.

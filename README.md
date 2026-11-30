@@ -1,5 +1,7 @@
 # Fajnovka: pitch deck and manual
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17324/badge)](https://www.bestpractices.dev/projects/17324)
+
 Web presentation for the pitch of Fajnovka, a proposed public transport loyalty programme for Ostrava (MSIC LabZero 2026), and the full manual of the proposal.
 
 - Deck: <https://fajnovka.annazez.eu> (English), <https://fajnovka.annazez.eu/cs/> (Czech), each with a PDF
