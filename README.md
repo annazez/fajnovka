@@ -129,6 +129,7 @@ The rules that keep the deck simple are in [`AGENTS.md`](AGENTS.md).
 | [`docs/architecture.md`](docs/architecture.md)   | The parts of the site and how they work together            |
 | [`docs/content.md`](docs/content.md)             | The story, the sources and the materials                    |
 | [`docs/quality.md`](docs/quality.md)             | The tests, the workflows and the settings of the repository |
+| [`docs/security.md`](docs/security.md)           | What the site protects, the attacks and what stops them     |
 | [`docs/writing.md`](docs/writing.md)             | The writing rules for documents and commit messages         |
 
 ## Deploy

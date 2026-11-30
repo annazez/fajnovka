@@ -16,6 +16,7 @@ The documents in [`docs/`](docs/) give the details.
 | [`docs/architecture.md`](docs/architecture.md)   | The parts of the site and how they work together            |
 | [`docs/content.md`](docs/content.md)             | The story, the sources and the materials                    |
 | [`docs/quality.md`](docs/quality.md)             | The tests, the workflows and the settings of the repository |
+| [`docs/security.md`](docs/security.md)           | What the site protects, the attacks and what stops them     |
 | [`docs/writing.md`](docs/writing.md)             | The writing rules for documents and commit messages         |
 
 ## Set up
@@ -39,6 +40,19 @@ pnpm run dev
 6. Write each commit message as [`docs/writing.md`](docs/writing.md) tells you.
 7. Open a pull request and fill in its template.
 
+## Coding standards
+
+A contribution follows these standards. A program checks each of them, and `pnpm run check` runs all the programs.
+
+| Language | Standard | Program |
+| --- | --- | --- |
+| TypeScript | The sets `strictTypeChecked` and `stylisticTypeChecked` of [typescript-eslint](https://typescript-eslint.io/users/configs), and the strictest settings of the compiler | ESLint, TypeScript |
+| Astro | The recommended set of [eslint-plugin-astro](https://ota-meshi.github.io/eslint-plugin-astro/rules/) | ESLint |
+| CSS | [stylelint-config-standard](https://github.com/stylelint/stylelint-config-standard), and the design rules of [`AGENTS.md`](AGENTS.md) | Stylelint |
+| All files | The format of [Prettier](https://prettier.io), with the settings in `.prettierrc.json` | Prettier |
+| Documents and comments | The writing rules in [`docs/writing.md`](docs/writing.md) | `scripts/ste.ts` |
+| Commit messages | [Conventional Commits](https://www.conventionalcommits.org) | commitlint |
+
 ## Check your change
 
 ```sh
@@ -49,6 +63,8 @@ pnpm run test:e2e
 pnpm run test:lighthouse
 ```
 
+`pnpm test` runs all automated tests in one command: the unit tests, the test build and the browser tests.
+
 For a visible change, look at a screenshot of the stage at 1920 × 1080 and of a phone. For a change of the manual, run `pnpm run manual:pdf` and commit the PDF files.
 
 If a check fails, repair the cause. Do not make a check weaker to make it pass.
@@ -58,6 +74,24 @@ If a check fails, repair the cause. Do not make a check weaker to make it pass.
 - The checks `ci-ok` and `security-ok` must pass.
 - The owner of the project approves each change of the rules and of the legal texts. [`CODEOWNERS`](.github/CODEOWNERS) lists these files.
 - A maintainer merges the pull request as one commit. Its title becomes the commit message, so it follows Conventional Commits.
+
+## The review
+
+A maintainer reads each pull request before the merge. The review is on GitHub, in the pull request. A person reads each change of an AI agent in the same way.
+
+The reviewer checks these things:
+
+1. The change solves the problem that the pull request names, and it is the smallest change that does so.
+2. The change obeys each rule of [`AGENTS.md`](AGENTS.md).
+3. The change has the tests that the rules ask for, and a test fails without the change.
+4. The change takes no input without a check. It adds no request to another site and no secret.
+5. The project needs each new package, and the licence check accepts it.
+6. A visible change has correct screenshots. A change of a slide or of the manual has new PDF files.
+7. The documents tell the truth after the change.
+
+A change is acceptable when the two checks pass and the reviewer has no open comment. The reviewer writes each comment in the pull request. The author answers there or with a new commit.
+
+The project has one maintainer today. So a change of the maintainer has no second reviewer: the checks and the rules are its review.
 
 ## Licence of your contribution
 

@@ -135,6 +135,8 @@ The Worker runs only for `/api/occupancy` and for an address with no file, which
 
 ## Security and privacy
 
+[`docs/security.md`](security.md) gives the reasons why these measures are enough: the boundaries of trust, the attacks and what stops each of them.
+
 - The site sets no cookie, has no analytics and loads nothing from another site.
 - Each page has a content policy with a hash for each script and each style of the build. `astro.config.ts` sets it. The one inline script that the build does not make, the first script of a deck page, gets its hash from the same text.
 - `public/_headers` adds the headers that a page cannot set: no frames, HTTPS only, no referrer, no access to sensors. It also sends the token of the WebMCP origin trial of Chrome. The token is public, and it is valid for the address of the site only.
