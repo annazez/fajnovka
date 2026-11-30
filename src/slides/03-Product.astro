@@ -152,6 +152,19 @@ const points = [
     stroke-width: 4;
   }
 
+  /*
+   * On paper, the card is a flat drawing with an outline, as the phone of slide 7 is. A shine, a shadow and a lean in
+   * space are effects of a screen. Firefox also prints an element that leans in space as a blurred picture.
+   */
+  @media print {
+    .card {
+      border: 0.5em solid var(--fg);
+      background: var(--bg);
+      box-shadow: none;
+      transform: rotate(-3deg);
+    }
+  }
+
   @media (--flow) {
     .product__row {
       flex-direction: column-reverse;

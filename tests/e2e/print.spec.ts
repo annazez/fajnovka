@@ -1,13 +1,16 @@
 import { expect, test } from '@playwright/test';
+import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 
 import { deckSignature } from '../../scripts/signature.ts';
 import record from '../../src/data/deck-pdf.json' with { type: 'json' };
 import { SITE } from '../../src/data/site.ts';
 import { qrCode } from '../../src/lib/qr.ts';
+import { centimetres, printInFirefox } from './firefox-print.ts';
 import { LOCALES, SLIDES, deck, home, isPhone, openDeck } from './support.ts';
 
-/** 108 mm in CSS pixels: the height of one page of the print form. */
-const PAGE_HEIGHT = (108 / 25.4) * 96;
+/** One page of the print form in CSS pixels: 8 × 4.5 inches. */
+const PAGE = { width: 768, height: 432 };
+const PIXELS_IN_INCH = 96;
 
 test.describe('print form of the deck', () => {
   test('each slide is one page of the stage, in the white theme, without controls', async ({ page }) => {
@@ -16,14 +19,26 @@ test.describe('print form of the deck', () => {
     const slides = await page.locator('.slide').evaluateAll((list) =>
       list.map((slide) => {
         const { backgroundColor, opacity, visibility } = getComputedStyle(slide);
-        return { height: slide.getBoundingClientRect().height, backgroundColor, opacity, visibility };
+        const { width, height } = slide.getBoundingClientRect();
+        return { width, height, backgroundColor, opacity, visibility };
       }),
     );
     expect(slides).toHaveLength(SLIDES.length);
     for (const slide of slides) {
-      expect(slide.height).toBeCloseTo(PAGE_HEIGHT, 0);
-      expect(slide).toMatchObject({ backgroundColor: 'rgb(255, 255, 255)', opacity: '1', visibility: 'visible' });
+      // A slide is exactly as large as its page, in each engine. A slide that is a part of a pixel higher starts a second page.
+      expect(slide).toEqual({
+        ...PAGE,
+        backgroundColor: 'rgb(255, 255, 255)',
+        opacity: '1',
+        visibility: 'visible',
+      });
     }
+    // On paper, the card of slide 3 is a flat drawing: it has no shine, and it does not lean in space.
+    const card = await page.locator('#product .card').evaluate((node) => {
+      const { backgroundImage, transform } = getComputedStyle(node);
+      return { backgroundImage, leansInSpace: transform.startsWith('matrix3d') };
+    });
+    expect(card).toEqual({ backgroundImage: 'none', leansInSpace: false });
     await expect(page.locator('.controls')).toBeHidden();
     await expect(page.locator('.title__languages')).toBeHidden();
     // The last state: each element of each slide has entered.
@@ -31,6 +46,24 @@ test.describe('print form of the deck', () => {
       .locator('.slide [data-in]')
       .evaluateAll((list) => list.filter((node) => getComputedStyle(node).opacity !== '1').length);
     expect(waiting).toBe(0);
+  });
+
+  test('Firefox prints one page for each slide, and no empty page', async ({ baseURL }, info) => {
+    test.skip(info.project.name !== 'firefox', '`pnpm run deck:pdf` prints in Chromium. WebKit has no print here.');
+    // Each slide was once 0.4 pixels higher than its page in Firefox only, and an empty page came after each slide.
+    const pdf = await printInFirefox(`${baseURL ?? ''}/`, {
+      width: centimetres(PAGE.width / PIXELS_IN_INCH),
+      height: centimetres(PAGE.height / PIXELS_IN_INCH),
+      ready: "document.querySelector('.deck.is-live') !== null && document.fonts.status === 'loaded'",
+    });
+    const task = getDocument({ data: pdf, useSystemFonts: true });
+    const document = await task.promise;
+    expect(document.numPages).toBe(SLIDES.length);
+    for (let number = 1; number <= document.numPages; number += 1) {
+      const text = await (await document.getPage(number)).getTextContent();
+      expect(text.items.length, `text on page ${number}`).toBeGreaterThan(0);
+    }
+    await task.destroy();
   });
 
   test('the print button opens the print dialog of the browser and keeps no focus', async ({ page }, info) => {

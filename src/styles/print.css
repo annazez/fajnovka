@@ -1,18 +1,20 @@
 /*
  * The print form of the deck: a document with one page for each slide (AGENTS.md, design rule 12).
- * A page is 192 × 108 mm, so 1rem is 1mm and each slide keeps the layout of the stage.
+ * A page is 8 × 4.5 inches, which is 768 × 432 pixels. So 1rem is 4 pixels, and each slide keeps the layout of the stage.
+ * The unit is a whole number of pixels on purpose. On a page of 192 × 108 mm, 1rem was 3.78 pixels. Firefox made it
+ * 3.783 pixels, so each slide was 0.4 pixels higher than its page, and an empty page came after each slide.
  * Each slide takes the white theme and shows its last state. The controls, the speaker text and all motion stay out.
  * `pnpm run deck:pdf` prints this form in Chromium. Ctrl+P in a browser gives the same pages.
  */
 
 @page {
-  size: 192mm 108mm;
+  size: 8in 4.5in;
   margin: 0;
 }
 
 @media print {
   html {
-    font-size: 1mm;
+    font-size: 4px;
   }
 
   body {

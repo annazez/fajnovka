@@ -86,11 +86,11 @@ describe.each(locales)('PDF of the manual (%s)', (locale) => {
   });
 });
 
-/** The size of a page of the print form of the deck: 192 × 108 mm, in points. */
-const DECK_PAGE = { width: (192 / 25.4) * 72, height: (108 / 25.4) * 72 };
+/** The size of a page of the print form of the deck: 8 × 4.5 inches, in points. */
+const DECK_PAGE = { width: 8 * 72, height: 4.5 * 72 };
 
 describe.each(locales)('PDF of the deck (%s)', (locale) => {
-  test('the file has a title, a language, and one page of 192 × 108 mm for each slide', async () => {
+  test('the file has a title, a language, and one page of 8 × 4.5 inches for each slide', async () => {
     const data = new Uint8Array(readFileSync(join(process.cwd(), 'public', deckPdf(locale))));
     const task = getDocument({ data, useSystemFonts: true });
     const document = await task.promise;

@@ -3,7 +3,7 @@
  *
  * Usage: pnpm run deck:pdf
  *
- * The PDF is the print form of the deck in Chromium: one page of 192 × 108 mm for each slide (see src/styles/print.css).
+ * The PDF is the print form of the deck in Chromium: one page of 8 × 4.5 inches for each slide (see src/styles/print.css).
  * The deck shows the still picture that a person who asks for less motion sees.
  * The script also writes src/data/deck-pdf.json with the signature of the printed deck (see signature.ts).
  */
