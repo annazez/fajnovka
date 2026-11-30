@@ -13,13 +13,18 @@ Run these commands before you push. CI runs the same commands.
 | `pnpm run build:test`, then `pnpm run test:e2e` | The pages in three browser engines, on a stage and on a phone |
 | `pnpm run test:lighthouse` | The Lighthouse scores of each page, as a phone and as a desktop computer |
 | `pnpm test` | All automated tests in one command: the unit tests, the test build and the browser tests |
+| `pnpm run test:coverage` | The scripts of the pages: the browser tests must run 90 % of their statements and 80 % of their branches |
 | `pnpm run build:cloudflare`, then `pnpm run test:live` | The live site: it gives each file of the build, byte for byte. CI runs this check each Monday |
 
 ## Unit tests
 
 Vitest runs the files in `tests/unit/`. The coverage limit for `src/lib` and for `api` is 100 %: 727 statements and 309 branches on 30 November 2026.
 
-The scripts of the pages in `src/scripts` run in the browser tests, and the unit tests do not measure them. One measurement of 30 November 2026 used the coverage of Chromium in the projects `chromium` and `phone-chromium`. The tests ran 96.5 % of the bytes of the built scripts. No gate keeps this number yet.
+The scripts of the pages need a browser, so the unit tests do not measure them. `pnpm run test:coverage` does that. It builds the site without minified scripts and runs the browser tests in the projects `chromium` and `phone-chromium`. Chromium tells which code ran, and `scripts/coverage.ts` adds the result up for each source file.
+
+The limits are 90 % of the statements and 80 % of the branches. On 30 November 2026, the run of CI gave 526 of 544 statements (96.7 %) and 154 of 178 branches (86.5 %). A computer that skips the tests with reference pictures gets a few statements less.
+
+The measured files are the scripts in `src/scripts`, the script blocks of the components and the data that they import. The code in `src/lib` is not in this sum. The unit tests already hold it at 100 %, and a browser runs only a part of it.
 
 | File | What it keeps |
 | --- | --- |
@@ -80,7 +85,7 @@ After a change of the design, draw the pictures again.
 
 | Workflow | When | Jobs |
 | --- | --- | --- |
-| `ci.yml` | Each push and pull request | Static checks, unit tests, browser tests in six projects, Lighthouse. `ci-ok` passes only if all pass. |
+| `ci.yml` | Each push and pull request | Static checks, unit tests, browser tests in six projects, the coverage of the page scripts, Lighthouse. `ci-ok` passes only if all pass. |
 | `security.yml` | Each push and pull request, and each Monday | CodeQL, OSV-Scanner, review of new dependencies, Semgrep, actionlint, zizmor, a list of software parts (SBOM). The job "Open alerts" fails while CodeQL or OSV-Scanner has an open finding. `security-ok` passes only if all pass. |
 | `scorecard.yml` | Each push to `main`, and each Monday | The OpenSSF Scorecard of the repository |
 | `zap.yml` | Each Monday | OWASP ZAP reads the live site and reports weak headers |

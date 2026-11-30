@@ -1,6 +1,4 @@
-import { expect, test } from '@playwright/test';
-
-import { LOCALES, SLIDES, deck, openDeck } from './support.ts';
+import { deck, expect, LOCALES, openDeck, SLIDES, test } from './support.ts';
 
 /**
  * The picture of each slide, as a projector and a phone show it.

@@ -1,8 +1,6 @@
-import { expect, test } from '@playwright/test';
-
 import record from '../../src/data/manual-pdf.json' with { type: 'json' };
 import { manualSignature } from '../../scripts/signature.ts';
-import { LOCALES, home, isPhone, openDeck, watchPage, type Locale } from './support.ts';
+import { expect, home, isPhone, type Locale, LOCALES, openDeck, test, watchPage } from './support.ts';
 
 const CHAPTERS = 15;
 const CHARTS = 8;

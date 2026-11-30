@@ -1,6 +1,6 @@
-import { expect, test, type Page } from '@playwright/test';
+import { type Page } from '@playwright/test';
 
-import { LOCALES, home } from './support.ts';
+import { expect, home, LOCALES, test } from './support.ts';
 
 interface UsedFont {
   familyName: string;

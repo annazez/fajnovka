@@ -1,6 +1,6 @@
-import { expect, test, type Page } from '@playwright/test';
+import { type Page } from '@playwright/test';
 
-import { LIVE_DATA, USUAL_READING, openDeck, watchPage } from './support.ts';
+import { expect, LIVE_DATA, openDeck, test, USUAL_READING, watchPage } from './support.ts';
 
 const BUSY = { ...USUAL_READING, vehicles: 1150, passengers: 4700 };
 const QUIET = { ...USUAL_READING, vehicles: 31, passengers: 600 };

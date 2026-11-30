@@ -1,7 +1,7 @@
-import { expect, test, type Page } from '@playwright/test';
+import { type Page } from '@playwright/test';
 
 import { SITE } from '../../src/data/site.ts';
-import { SLIDES, active, deck, expectSlide, home, isPhone, openDeck } from './support.ts';
+import { active, deck, expect, expectSlide, home, isPhone, openDeck, SLIDES, test } from './support.ts';
 
 test.describe('motion switch', () => {
   test('the button and the key P pause and resume the animations', async ({ page }, info) => {

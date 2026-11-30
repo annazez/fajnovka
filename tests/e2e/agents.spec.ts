@@ -1,7 +1,18 @@
-import { expect, test, type Page } from '@playwright/test';
+import { type Page } from '@playwright/test';
 
 import { SITE } from '../../src/data/site.ts';
-import { LOCALES, SLIDES, USUAL_READING, expectSlide, home, openDeck, watchPage, type Locale } from './support.ts';
+import {
+  expect,
+  expectSlide,
+  home,
+  type Locale,
+  LOCALES,
+  openDeck,
+  SLIDES,
+  test,
+  USUAL_READING,
+  watchPage,
+} from './support.ts';
 
 const CHAPTERS = 15;
 const manual = (locale: Locale): string => `${home(locale)}manual/`;

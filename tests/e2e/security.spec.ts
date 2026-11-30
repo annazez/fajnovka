@@ -1,6 +1,4 @@
-import { expect, test } from '@playwright/test';
-
-import { LOCALES, SLIDES, expectSlide, home, openDeck, watchPage } from './support.ts';
+import { expect, expectSlide, home, LOCALES, openDeck, SLIDES, test, watchPage } from './support.ts';
 
 const POLICY = 'meta[http-equiv="content-security-policy"]';
 const pages = LOCALES.flatMap((locale) => [home(locale), `${home(locale)}manual/`]);

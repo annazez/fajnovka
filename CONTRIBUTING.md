@@ -65,6 +65,8 @@ pnpm run test:lighthouse
 
 `pnpm test` runs all automated tests in one command: the unit tests, the test build and the browser tests.
 
+CI also runs `pnpm run test:coverage`. It measures how much of the page scripts the browser tests run, and it has a limit. A test file imports `test` and `expect` from `tests/e2e/support.ts`, because that `test` records the measurement.
+
 For a visible change, look at a screenshot of the stage at 1920 × 1080 and of a phone. For a change of the manual, run `pnpm run manual:pdf` and commit the PDF files.
 
 If a check fails, repair the cause. Do not make a check weaker to make it pass.

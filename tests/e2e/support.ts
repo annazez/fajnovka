@@ -1,5 +1,38 @@
 /** Shared helpers of the end-to-end tests. */
-import { expect, type Locator, type Page, type TestInfo } from '@playwright/test';
+import { randomUUID } from 'node:crypto';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+
+import { expect, test as base, type Locator, type Page, type TestInfo } from '@playwright/test';
+
+export { expect };
+
+/**
+ * The `test` of each test file. In the coverage run (`pnpm run test:coverage`), a test in Chromium records which
+ * code of the page scripts ran, and writes one file. `scripts/coverage.ts` names the folder and adds the files up.
+ * In each other run, a test records nothing.
+ */
+export const test = base.extend<{ scriptCoverage: undefined }>({
+  scriptCoverage: [
+    async ({ page, browserName }, use) => {
+      const folder = process.env.COVERAGE_FOLDER;
+      if (folder === undefined || browserName !== 'chromium') {
+        await use(undefined);
+        return;
+      }
+      await page.coverage.startJSCoverage({ resetOnNavigation: false });
+      await use(undefined);
+      const scripts = await page.coverage.stopJSCoverage();
+      // Only a script of the build has a map to its source. The measurement needs no other script.
+      const built = scripts
+        .filter(({ source }) => source?.includes('sourceMappingURL=') === true)
+        .map(({ source, functions }) => ({ source, functions }));
+      await mkdir(folder, { recursive: true });
+      await writeFile(join(folder, `${randomUUID()}.json`), JSON.stringify(built));
+    },
+    { auto: true },
+  ],
+});
 
 export const SLIDES = ['title', 'problem', 'product', 'evidence', 'trust', 'business', 'stories', 'ask'] as const;
 export const LOCALES = ['en', 'cs'] as const;
