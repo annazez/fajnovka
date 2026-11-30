@@ -26,7 +26,8 @@ const reel = stories.map((story) => ({
   text: typeset(story[locale], locale),
   place: locale === 'cs' ? (story.placeCs ?? story.place) : story.place,
 }));
-// The still picture and the print form show the first story. Its sketch must show an offer.
+// The still picture shows the first story, and the print form shows the first three.
+// The sketch shows the first story in both, so it must show an offer.
 if (need(reel[0], 'The first story').screen.kind !== 'offer') throw new Error('The first story has no offer.');
 
 const points = (value: number): string => `${formatNumber(value, locale)} ${t.app.points}`;
@@ -95,8 +96,8 @@ const tabs = [
       <ul class="stories__list" id="stories-list" aria-label={t.list} aria-live="off">
         {reel.map((story, index) => (
           <li class:list={['story', { 'is-shown': index === 0 }]} data-story={story.id}>
-            <p class="t-body">{story.text}</p>
-            <p class="story__who t-body">
+            <p class="t-body t-paper-small">{story.text}</p>
+            <p class="story__who t-body t-paper-small">
               <strong>
                 {story.name}, {story.age}
               </strong>
@@ -531,6 +532,96 @@ const tabs = [
   :global(.deck[data-motion='running']) .app__tabs li,
   :global(.deck[data-motion='running']) .app__tabs li::after {
     transition: opacity var(--fade) var(--ease-in-out);
+  }
+
+  /*
+   * On paper, a story cannot change. So the page shows the first three stories, each one at its stop.
+   * The line stands upright and goes on below the last stop, because more stories follow. The sketch shows the first story.
+   */
+  @media print {
+    .stories__reel {
+      position: relative;
+      display: grid;
+      grid-template-columns: 30rem 1fr;
+      gap: 5.6rem 3rem;
+      align-content: center;
+    }
+
+    /* The card, its list and the line give their children to the grid: a place in the first column, its story in the second. */
+    .stories__card,
+    .stories__list,
+    .stories__line {
+      display: contents;
+    }
+
+    .stories__steps {
+      display: none;
+    }
+
+    .story {
+      grid-area: auto;
+      grid-column: 2;
+      gap: 0.8rem;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .story:nth-child(n + 4) {
+      display: none;
+    }
+
+    .story__who {
+      min-height: 0;
+    }
+
+    .stories__line li {
+      grid-column: 1;
+      align-content: start;
+      padding: 0 0 0 6.4rem;
+      font-weight: 800;
+      opacity: 1;
+    }
+
+    .story:nth-child(1),
+    .stories__line li:nth-child(1) {
+      grid-row: 1;
+    }
+
+    .story:nth-child(2),
+    .stories__line li:nth-child(2) {
+      grid-row: 2;
+    }
+
+    .story:nth-child(3),
+    .stories__line li:nth-child(3) {
+      grid-row: 3;
+    }
+
+    /* The stop stands at the first line of its place, over the line. */
+    .stories__line li::before {
+      top: 0;
+      z-index: 1;
+    }
+
+    .stories__line .is-current::before {
+      transform: none;
+    }
+
+    /* The upright line: each stop draws the part to the next stop, and the last part goes on below the last story. */
+    .stories__line::before {
+      display: none;
+    }
+
+    .stories__line li::after {
+      position: absolute;
+      top: 1.5rem;
+      left: 1.5rem;
+      width: var(--track);
+      height: calc(100% + 5.6rem);
+      margin-left: calc(var(--track) / -2);
+      background: var(--soft);
+      content: '';
+    }
   }
 
   /*
