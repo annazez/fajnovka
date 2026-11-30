@@ -73,10 +73,16 @@ interface Block {
   label: boolean;
 }
 
+/**
+ * An HTML comment, also over several lines. A browser also ends a comment at "--!>", so this pattern does too.
+ * Code scanning (CodeQL, js/bad-tag-filter) reports a pattern that misses such a comment.
+ */
+const COMMENT = /<!--[\s\S]*?--!?>/g;
+
 /** Text without Markdown: code, links and addresses become one word each, so they do not count as many words. */
 export function plain(text: string): string {
   return text
-    .replace(/<!--.*?-->/g, ' ')
+    .replace(COMMENT, ' ')
     .replace(/`[^`]*`/g, 'CODE')
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/<https?:[^>]*>|https?:\/\/\S+/g, 'LINK')
@@ -85,20 +91,24 @@ export function plain(text: string): string {
     .trim();
 }
 
-/** The blocks of a Markdown document: paragraphs, list items, headings and table cells. Code blocks are not text. */
+/**
+ * The blocks of a Markdown document: paragraphs, list items, headings and table cells.
+ * Code blocks and comments are not text. The lines of a comment keep their numbers, so each problem has its line.
+ */
 function blocks(markdown: string): Block[] {
   const result: Block[] = [];
   let fence = false;
   let paragraph: Block | undefined;
+  const text = markdown.replace(COMMENT, (comment) => comment.replace(/[^\n]/g, ''));
 
-  markdown.split('\n').forEach((raw, index) => {
+  text.split('\n').forEach((raw, index) => {
     const line = index + 1;
     if (/^\s*(```|~~~)/.test(raw)) {
       fence = !fence;
       paragraph = undefined;
       return;
     }
-    if (fence || raw.trim() === '' || /^\s*(<!--.*-->|---+|\|[\s|:-]+\|)\s*$/.test(raw)) {
+    if (fence || raw.trim() === '' || /^\s*(---+|\|[\s|:-]+\|)\s*$/.test(raw)) {
       paragraph = undefined;
       return;
     }

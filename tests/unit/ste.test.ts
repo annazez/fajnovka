@@ -146,6 +146,12 @@ describe('writing rules: what is not text', () => {
     expect(check(text.join('\n'))).toEqual([]);
   });
 
+  test('a comment is not text, also over several lines, and the lines after it keep their numbers', () => {
+    const text = ['<!--', 'You should not see this.', '-->', '', 'This text should change.', '<!-- one --!> Fine.'];
+    expect(check(text.join('\n'))).toMatchObject([{ line: 5, rule: 'word' }]);
+    expect(plain('Before <!-- a\ncomment --> after.')).toBe('Before after.');
+  });
+
   test('code in a line and the address of a link are not text', () => {
     expect(check('Run `should --allow very` and open [the page](https://example.com/should/very).')).toEqual([]);
     expect(check('A quote: > is no problem.\n\n> This quote should change.')).toMatchObject([
