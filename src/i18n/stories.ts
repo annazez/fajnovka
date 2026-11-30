@@ -1,8 +1,9 @@
 /**
  * The stories of slide 7: how the team sees Fajnovka in a few years.
  *
- * The people are inventions. The places and events are real, and none of them is a partner of the programme yet:
- * the slide says so. A story is an example as a whole, so its numbers live here and not in `src/data/numbers.ts`.
+ * The people are inventions. The places and events are real, and none of them is a partner of the programme yet.
+ * The slide says that the team imagines the stories. A story is an example as a whole, so its numbers live here
+ * and not in `src/data/numbers.ts`.
  *
  * Write a story as a person tells it to a friend: one moment, one place, and what Fajnovka or Fajnappka changed.
  * The first story is the one that a still picture and the print form show. Its sketch shows an offer.
