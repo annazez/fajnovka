@@ -33,6 +33,8 @@ function share(position: number, start: number, size: number): number {
   // Without a real box, there is no centre to lean from. A pointer without a position leans nowhere.
   if (!Number.isFinite(start) || !Number.isFinite(size) || size <= 0 || Number.isNaN(position)) return 0;
   const value = (position - (start + size / 2)) / (size / 2);
+  // A box so thin or so far away that the arithmetic breaks gives no lean either. A property test found such a box.
+  if (Number.isNaN(value)) return 0;
   return Math.min(Math.max(value, -1), 1);
 }
 

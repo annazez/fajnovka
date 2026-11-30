@@ -38,5 +38,9 @@ describe('tilt of the card', () => {
     expect(tilt(centre, { ...box, width: -400, height: Infinity })).toEqual({ x: 0, y: 0 });
     expect(tilt({ x: Number.NaN, y: Number.NaN }, box)).toEqual({ x: 0, y: 0 });
     expect(tilt(centre, { ...box, left: Number.NaN, top: Infinity })).toEqual({ x: 0, y: 0 });
+    // Half of the smallest number is zero, and the pointer at the edge then gives zero divided by zero.
+    expect(tilt({ x: 0, y: 0 }, { left: 0, top: 0, width: 0, height: Number.MIN_VALUE })).toEqual({ x: 0, y: 0 });
+    // The centre of a huge box far away is past the largest number, and the pointer there gives infinity minus infinity.
+    expect(tilt({ x: Infinity, y: 5 }, { left: 1e308, top: 0, width: 1.7e308, height: 10 })).toEqual({ x: 0, y: 0 });
   });
 });
