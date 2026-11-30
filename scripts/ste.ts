@@ -13,6 +13,7 @@ export const DOCUMENTS = [
   'README.md',
   'AGENTS.md',
   'CONTRIBUTING.md',
+  'GOVERNANCE.md',
   'SECURITY.md',
   'docs/**/*.md',
   '.github/pull_request_template.md',

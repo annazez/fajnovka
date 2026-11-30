@@ -35,7 +35,7 @@ pnpm run dev
 1. Make a branch from `main`.
 2. Make the smallest change that solves the problem.
 3. Write the texts in English and in Czech.
-4. Add or change a test if the change adds a rule or fixes a fault.
+4. Add a test if the change adds a function, adds a rule or fixes a fault. The test must fail without the change.
 5. Run the checks of the next section.
 6. Write each commit message as [`docs/writing.md`](docs/writing.md) tells you.
 7. Open a pull request and fill in its template.
@@ -73,6 +73,7 @@ If a check fails, repair the cause. Do not make a check weaker to make it pass.
 
 - The checks `ci-ok` and `security-ok` must pass.
 - The owner of the project approves each change of the rules and of the legal texts. [`CODEOWNERS`](.github/CODEOWNERS) lists these files.
+- [`GOVERNANCE.md`](GOVERNANCE.md) tells who the maintainers are and who decides.
 - A maintainer merges the pull request as one commit. Its title becomes the commit message, so it follows Conventional Commits.
 
 ## The review
@@ -91,7 +92,7 @@ The reviewer checks these things:
 
 A change is acceptable when the two checks pass and the reviewer has no open comment. The reviewer writes each comment in the pull request. The author answers there or with a new commit.
 
-The project has one maintainer today. So a change of the maintainer has no second reviewer: the checks and the rules are its review.
+The project has one maintainer today ([`GOVERNANCE.md`](GOVERNANCE.md)). So a change of the maintainer has no second reviewer: the checks and the rules are its review.
 
 ## Licence of your contribution
 

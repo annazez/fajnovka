@@ -125,6 +125,7 @@ The rules that keep the deck simple are in [`AGENTS.md`](AGENTS.md).
 | ------------------------------------------------ | ----------------------------------------------------------- |
 | [`AGENTS.md`](AGENTS.md)                         | The rules of the project, for people and AI agents          |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md)             | How to make a change                                        |
+| [`GOVERNANCE.md`](GOVERNANCE.md)                 | Who decides, who has which role                             |
 | [`docs/design-system.md`](docs/design-system.md) | Colours, type, layout, pictograms, motion                   |
 | [`docs/architecture.md`](docs/architecture.md)   | The parts of the site and how they work together            |
 | [`docs/content.md`](docs/content.md)             | The story, the sources and the materials                    |
