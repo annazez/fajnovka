@@ -9,7 +9,7 @@ Run these commands before you push. CI runs the same commands.
 | Command | What it checks |
 | --- | --- |
 | `pnpm run check` | Format (Prettier), types (TypeScript, strictest), code (ESLint), styles (Stylelint), writing rules, licences of the packages |
-| `pnpm run test:unit` | The pure code in `src/lib`: each line and each branch must run in a test |
+| `pnpm run test:unit` | The pure code in `src/lib` and the server function in `api`: each line and each branch must run in a test |
 | `pnpm run build:test`, then `pnpm run test:e2e` | The pages in three browser engines, on a stage and on a phone |
 | `pnpm run test:lighthouse` | The Lighthouse scores of each page, as a phone and as a desktop computer |
 | `pnpm test` | All automated tests in one command: the unit tests, the test build and the browser tests |
@@ -17,7 +17,9 @@ Run these commands before you push. CI runs the same commands.
 
 ## Unit tests
 
-Vitest runs the files in `tests/unit/`. The coverage limit for `src/lib` is 100 %.
+Vitest runs the files in `tests/unit/`. The coverage limit for `src/lib` and for `api` is 100 %: 727 statements and 309 branches on 30 November 2026.
+
+The scripts of the pages in `src/scripts` run in the browser tests, and the unit tests do not measure them. One measurement of 30 November 2026 used the coverage of Chromium in the projects `chromium` and `phone-chromium`. The tests ran 96.5 % of the bytes of the built scripts. No gate keeps this number yet.
 
 | File | What it keeps |
 | --- | --- |
