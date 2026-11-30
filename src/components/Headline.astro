@@ -1,14 +1,17 @@
 ---
 /**
  * The title of a slide: a sentence that gives the point. Each item of `lines` starts on a new line.
- * The last line gets the accent bar.
+ * The last line gets the accent bar. On a phone, a line can break, but its last word never stands alone.
  */
+import { keepLastWords } from '../lib/typeset.ts';
+
 interface Props {
   id: string;
   lines: readonly string[];
 }
 
-const { id, lines } = Astro.props;
+const { id } = Astro.props;
+const lines = Astro.props.lines.map(keepLastWords);
 const last = lines.length - 1;
 ---
 

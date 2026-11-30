@@ -1,11 +1,17 @@
 import { describe, expect, test } from 'vitest';
 
-import { typeset } from '../../src/lib/typeset.ts';
+import { keepLastWords, typeset } from '../../src/lib/typeset.ts';
 
 /** Shows each non-breaking space as a low line, so a person can read the expected text. */
 const shown = (text: string): string => text.replaceAll(' ', '_');
 
 describe('typography rules', () => {
+  test('a line of a title ends with two words that stay together', () => {
+    expect(shown(keepLastWords('Start investing in riders.'))).toBe('Start investing in_riders.');
+    expect(shown(keepLastWords('Investujme do cestujících.'))).toBe('Investujme do_cestujících.');
+    expect(keepLastWords('Fajnovka!')).toBe('Fajnovka!');
+  });
+
   test('a name stays with its year, in each language', () => {
     expect(shown(typeset('Bamberg 2006 and Thøgersen 2009', 'en'))).toBe('Bamberg_2006 and Thøgersen_2009');
     expect(shown(typeset('Výroční zpráva DPO 2025', 'cs'))).toBe('Výroční zpráva DPO_2025');

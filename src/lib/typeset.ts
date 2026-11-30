@@ -16,6 +16,14 @@ const THOUSANDS = /(\d) (?=\d{3}(?!\d))/g;
 const NUMBER_AND_UNIT = /(\d) (?=[\p{L}%])/gu;
 const SCALE_AND_CURRENCY = /(mil\.|tis\.|mld\.) (?=Kč)/g;
 
+/**
+ * A line of a title ends with two words, so its last word never stands alone on a narrow screen.
+ * The rule keeps a short word with its noun at the end, as in "in riders." and "do cestujících.".
+ */
+export function keepLastWords(line: string): string {
+  return line.replace(/ (?=\S+$)/u, NBSP);
+}
+
 export function typeset(text: string, locale: Locale): string {
   const shared = text.replace(NAME_AND_YEAR, `$1${NBSP}`).replace(CURRENCY_AND_AMOUNT, `$1${NBSP}`);
   if (locale !== 'cs') return shared.replace(AMOUNT_AND_SCALE, `$1${NBSP}`);
