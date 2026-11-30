@@ -169,3 +169,12 @@ test.describe('design rules', () => {
     }
   }
 });
+
+test.describe('details of the slides', () => {
+  test('on slide 2, the amount is the one strong part of its sentence', async ({ page }) => {
+    await openDeck(page, { slide: 2 });
+    const sentence = page.locator('#problem .problem__trend');
+    await expect(sentence).toHaveText('About CZK 50 million a year less in fares after 10 years');
+    await expect(sentence.locator('strong')).toHaveText('CZK 50 million');
+  });
+});

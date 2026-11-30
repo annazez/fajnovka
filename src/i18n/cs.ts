@@ -34,7 +34,7 @@ export const cs: Dictionary = {
     title: ['Zastávka je blízko.', 'Přesto vítězí auto.'],
     cars: 'automobilová doprava od roku {reportFrom:year}',
     riders: 'cestující MHD od roku {reportFrom:year}',
-    trend: 'Při tomto trendu za {trendYears} let asi o {fareLoss:mczk} ročně méně na jízdném.',
+    trend: 'Za {trendYears} let asi o *{fareLoss:mczk}* ročně méně na jízdném',
     source:
       'Celostátní sčítání dopravy ŘSD {reportFrom:year} a {reportTo:year} · Výroční zprávy DPO {reportFrom:year}–{reportTo:year} · odhad v cenách roku {reportTo:year}',
     notes:

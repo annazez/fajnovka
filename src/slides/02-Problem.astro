@@ -10,6 +10,9 @@ import { percentSign } from '../lib/format.ts';
 const locale = toLocale(Astro.currentLocale);
 const t = useDictionary(locale).problem;
 
+// The dictionary marks the strong part of the sentence, the amount, with two stars.
+const [before = '', amount = '', after = ''] = t.trend.split('*');
+
 // Two facts of the same years that go apart: more cars on the roads, fewer riders in public transport.
 const facts = [
   { icon: 'car', sign: '+', value: numbers.carTrafficGrowth.value, text: t.cars },
@@ -36,8 +39,9 @@ const facts = [
     ))}
   </div>
 
+  {/* The three parts are one expression: a line break between them in this file would be a space on the page. */}
   <p class="problem__trend t-body" data-in="9">
-    <strong>{t.trend}</strong>
+    {[before, <strong>{amount}</strong>, after]}
   </p>
 
   <p class="slide__source t-small" data-in="11">

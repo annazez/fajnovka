@@ -37,7 +37,8 @@ export const en = {
     title: lines('The stop is near.', 'Still, the car wins.'),
     cars: 'car traffic since {reportFrom:year}',
     riders: 'public transport riders since {reportFrom:year}',
-    trend: 'On this trend: about {fareLoss:mczk} a year less in fares after {trendYears} years.',
+    // The two stars mark the strong part of the sentence: the slide shows the amount in the heavy weight.
+    trend: 'About *{fareLoss:mczk}* a year less in fares after {trendYears} years',
     source:
       'ŘSD traffic census {reportFrom:year} and {reportTo:year} · DPO annual reports {reportFrom:year}–{reportTo:year} · estimate in prices of {reportTo:year}',
     notes:
