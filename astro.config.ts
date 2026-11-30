@@ -1,9 +1,15 @@
+import { createHash } from 'node:crypto';
+
 import { satteri } from '@astrojs/markdown-satteri';
 import { defineConfig, fontProviders } from 'astro/config';
 
 import { SITE } from './src/data/site.ts';
 import { defaultLocale, locales } from './src/i18n/locales.ts';
 import { manualMarkdown } from './src/lib/markdown.ts';
+import { OPENING_SCRIPT } from './src/lib/opening.ts';
+
+/** The hash with which the content policy allows an inline script that the build does not make. */
+const hashOf = (source: string): `sha256-${string}` => `sha256-${createHash('sha256').update(source).digest('base64')}`;
 
 type UnicodeRange = [string, ...string[]];
 
@@ -37,6 +43,8 @@ export default defineConfig({
         "base-uri 'none'",
         "form-action 'none'",
       ],
+      // The first script of a deck page is inline, so the build does not hash it. See `src/lib/opening.ts`.
+      scriptDirective: { hashes: [hashOf(OPENING_SCRIPT)] },
     },
   },
   // The manual has no code blocks. The default highlighter writes inline styles, and the content policy forbids them.

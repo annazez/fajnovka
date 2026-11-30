@@ -69,6 +69,34 @@ test.describe('navigation', () => {
     await expectSlide(page, 3);
   });
 
+  test('a link to a later slide opens it at once, without a fade from the first slide', async ({ page }) => {
+    // The page reports each transition of a slide and of the colours of the deck, from its first moment.
+    await page.addInitScript(() => {
+      const runs: string[] = [];
+      Object.assign(window, { runs });
+      addEventListener(
+        'transitionrun',
+        (event) => {
+          const target = event.target instanceof Element ? event.target : null;
+          if (target?.matches('.deck, .slide')) runs.push(`${target.className}: ${event.propertyName}`);
+        },
+        true,
+      );
+    });
+    await openDeck(page, { slide: 5, motion: true });
+    await expect(page.locator('html')).not.toHaveClass(/is-opening/);
+    await page.waitForTimeout(1000);
+    expect(await page.evaluate(() => (window as unknown as { runs: string[] }).runs)).toEqual([]);
+  });
+
+  test('if the script of the deck does not start, a link to a later slide still shows the page', async ({ page }) => {
+    await page.route('**/_astro/Deck.astro*', (route) => route.abort());
+    await page.goto('/#5');
+    await expect(page.locator('html')).toHaveClass(/is-opening/);
+    await expect(deck(page)).toHaveCSS('opacity', '1', { timeout: 5000 });
+    await expect(page.locator('html')).not.toHaveClass(/is-opening/);
+  });
+
   test('the route shows the position and each stop opens its slide', async ({ page }, info) => {
     test.skip(isPhone(info), 'On a phone the route shows progress only.');
     await openDeck(page);

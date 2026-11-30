@@ -109,6 +109,10 @@ export function createDeck(root: HTMLElement, canAnimate: () => boolean): Deck {
       const requested = Number.parseInt(location.hash.slice(1), 10);
       if (Number.isNaN(requested) || requested - 1 === current) sync(false);
       else go(requested - 1);
+      // A link to a later slide: the page shows itself now, with the slide of the link. The browser first takes the
+      // new state, while transitions are off, so the slide and the colours do not fade from the first slide.
+      root.getBoundingClientRect();
+      document.documentElement.classList.remove('is-opening');
 
       addEventListener('hashchange', () => {
         const target = Number.parseInt(location.hash.slice(1), 10);

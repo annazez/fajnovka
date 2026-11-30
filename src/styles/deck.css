@@ -54,6 +54,20 @@
     visibility 0s;
 }
 
+/*
+ * A link to a later slide: the page shows no slide until the script of the deck has opened that slide.
+ * Transitions are off in that moment, so the deck shows the slide of the link at once, in its own colours.
+ * The content of the slide then enters as on each visit.
+ */
+.is-opening .deck {
+  opacity: 0;
+}
+
+.is-opening .deck,
+.is-opening .deck * {
+  transition: none;
+}
+
 /* The quiet source line of a slide. */
 .slide__source {
   position: absolute;

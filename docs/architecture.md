@@ -49,6 +49,8 @@ All eight slides are in the page from the start. The first slide is visible in t
 
 A slide never calls the deck. It listens to events: `slide:enter` and `slide:leave` on the slide, `deck:change` and `deck:motion` on the deck. Thus the order of the scripts on the page does not matter.
 
+A link to a later slide, such as `/#5`, must not show the first slide for a moment. The first script of the page (`src/lib/opening.ts`) runs before the deck exists. It hides the deck until `deck.ts` has opened the slide of the link, with no transition. If the deck does not start, the page shows itself after 3 seconds. The page carries this script inline, and `astro.config.ts` adds its hash to the content policy.
+
 ## The tram scene
 
 The first slide shows two tram lines. The scene has three layers.
@@ -127,7 +129,7 @@ The Worker runs only for `/api/occupancy` and for an address with no file, which
 ## Security and privacy
 
 - The site sets no cookie, has no analytics and loads nothing from another site.
-- Each page has a content policy with a hash for each script and each style of the build. `astro.config.ts` sets it.
+- Each page has a content policy with a hash for each script and each style of the build. `astro.config.ts` sets it. The one inline script that the build does not make, the first script of a deck page, gets its hash from the same text.
 - `public/_headers` adds the headers that a page cannot set: no frames, HTTPS only, no referrer, no access to sensors.
 - People and programs can read each page, but the server tells search engines not to list the site.
 - Cloudflare keeps a log of each request to the Worker for a few days (Workers Logs, `observability` in `wrangler.json`). The log of a failed reading of DPO tells why it failed. The static files have no such log.

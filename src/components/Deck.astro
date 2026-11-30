@@ -8,6 +8,7 @@ import UiIcon from './UiIcon.astro';
 import { manualPdf } from '../data/manual.ts';
 import { useDictionary } from '../i18n/index.ts';
 import { toLocale } from '../i18n/locales.ts';
+import { OPENING_SCRIPT } from '../lib/opening.ts';
 import { hasPublicFile } from '../lib/site.ts';
 import Title from '../slides/01-Title.astro';
 import Problem from '../slides/02-Problem.astro';
@@ -27,6 +28,8 @@ const manual = manualPdf(locale);
 const hasManual = hasPublicFile(manual);
 ---
 
+{/* A link to a later slide shows no slide until the deck has opened that slide: see `src/lib/opening.ts`. */}
+<script is:inline set:html={OPENING_SCRIPT} />
 <main
   class="deck"
   data-deck
