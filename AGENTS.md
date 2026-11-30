@@ -41,7 +41,7 @@ The site also gives its content to programs: `llms.txt`, the manual as Markdown,
 
 1. One idea for each slide. The title is a sentence that gives the point, not a topic name.
 2. A slide uses one title, one hero size at most, body text, and one quiet source line. Do not add taglines, helper text, secondary labels or status displays. If a slide needs them to make sense, change the layout. A link to a different page goes in the control bar, not on a slide. The exceptions are the language switch on the first slide and the QR code on the last slide.
-3. Use the type classes from `global.css` only: `t-title`, `t-hero`, `t-body`, `t-small`. A slide can make its hero smaller. Text inside a mock-up (the card, the application) or a chart can have its own size.
+3. Use the type classes from `global.css` only: `t-title`, `t-hero`, `t-body`, `t-small`. A slide can make its hero smaller. Text inside a mock-up (the card, the application) or a chart can have its own size. On paper, body text can take the small size with `t-paper-small`.
 4. Use the colour roles `--bg`, `--fg`, `--accent` and `--soft` only. Do not add colours. White text on cyan is for large shapes only.
 5. Give all sizes in `rem`. The stage is 192 × 108 rem. A figure that scales as one piece can use `em` inside.
 6. There is one graphic device: the line with stops. Use it for progress, journeys and timelines. A shape that moves on a line has a ring in the colour `--bg`. The ring keeps the shape apart from a line of the same colour.
@@ -50,7 +50,7 @@ The site also gives its content to programs: `llms.txt`, the manual as Markdown,
 9. Decorative layers must have `pointer-events: none`.
 10. Design each slide two times: for the stage and for the phone. On a phone, the content fills the screen, and a finger can touch each control.
 11. Each letter comes from the font of the project, in English and in Czech. A letter in a font of the system is a fault.
-12. The print form is a document. It uses the white theme, shows the last state of each slide, and has no controls and no motion.
+12. The print form is a document. It uses the white theme, shows the last state of each slide, and has no controls and no motion. Two pages show more, because paper cannot show what the motion of their slides tells. The first page has one large tram pictogram, and the page of slide 7 has three stories.
 
 ## Content rules
 
@@ -78,6 +78,7 @@ The site also gives its content to programs: `llms.txt`, the manual as Markdown,
 5. Give each GitHub action a full commit hash. Give each job only the permissions that it needs.
 6. After a change of the design, draw the reference pictures again with the workflow "Update the pictures".
 7. After a change of a slide, run `pnpm run deck:pdf`. Commit the two PDF files and `src/data/deck-pdf.json` with your change. A test fails if the PDF is older than the deck.
+8. A change that gives the site or a script a new function also adds an automated test for that function. The test fails without the function.
 
 ## Checks before you finish
 
