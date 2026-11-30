@@ -138,4 +138,4 @@ Copyright © 2026 Anna Zezulka, Richard Albrecht and Jakub Dedek.
 - The program code and its documentation: Licensed under the EUPL (European Union Public Licence 1.2). See [`LICENCE.md`](LICENCE.md).
 - The content (texts, manual, charts, pictures, wordmark): CC BY-NC-ND 4.0, with a wider permission for the City of Ostrava. See [`LICENCE-CONTENT.md`](LICENCE-CONTENT.md).
 
-Report a security problem as [`SECURITY.md`](SECURITY.md) tells you. All persons who take part obey the [code of conduct](CODE_OF_CONDUCT.md).
+Report a problem or propose a change with an [issue form](https://github.com/annazez/fajnovka/issues/new/choose). Report a security problem as [`SECURITY.md`](SECURITY.md) tells you. All persons who take part obey the [code of conduct](CODE_OF_CONDUCT.md).
