@@ -48,6 +48,28 @@ test.describe('print form of the deck', () => {
     expect(waiting).toBe(0);
   });
 
+  test('on paper, one large tram stands on the line of the first slide', async ({ page }) => {
+    await openDeck(page);
+    const tram = page.locator('#title .title__tram');
+    // A screen has the moving trams of the scene, so it does not show this one.
+    await expect(tram).toBeHidden();
+    await page.emulateMedia({ media: 'print' });
+    await expect(tram).toBeVisible();
+    const [slide, icon] = await Promise.all([
+      page.locator('#title').boundingBox(),
+      tram.locator('.icon').boundingBox(),
+    ]);
+    if (!slide || !icon) throw new Error('The first slide or its tram has no box.');
+    // One rem is 4 pixels on paper. The light line is at 88rem, the first stop ends at 35.25rem and the curve starts at 56rem.
+    const rem = PAGE.width / 192;
+    const track = (icon.y - slide.y + icon.height * 0.93) / rem;
+    const left = (icon.x - slide.x + icon.width * 0.195) / rem;
+    const right = (icon.x - slide.x + icon.width * 0.805) / rem;
+    expect(track).toBeCloseTo(88, 1);
+    expect(left).toBeGreaterThan(35.25);
+    expect(right).toBeLessThan(56);
+  });
+
   test('Firefox prints one page for each slide, and no empty page', async ({ baseURL }, info) => {
     test.skip(info.project.name !== 'firefox', '`pnpm run deck:pdf` prints in Chromium. WebKit has no print here.');
     // Each slide was once 0.4 pixels higher than its page in Firefox only, and an empty page came after each slide.

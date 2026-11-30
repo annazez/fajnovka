@@ -36,22 +36,22 @@ Vitest runs the files in `tests/unit/`. The coverage limit for `src/lib` is 100 
 
 Playwright runs the files in `tests/e2e/` in six projects: Chromium, Firefox and WebKit, each on a stage of 1920 × 1080 and on a phone.
 
-| File            | What it keeps                                                        |
-| --------------- | -------------------------------------------------------------------- |
-| `navigation`    | Keys, clicker, swipe, the address, the two languages                 |
-| `controls`      | Pause, full screen, speaker text, reduced motion                     |
-| `scene`         | The tram scene: one passenger at a time, the ring, the still picture |
-| `live`          | The live data: one request, a safe fallback, no restart of the trams |
-| `manual`        | Contents, charts, tables, the PDF, print                             |
-| `stories`       | The reel of slide 7: the next story, the pause, a new visit          |
-| `print`         | The print form of the deck, the print button, the PDF, the QR code   |
-| `agents`        | The files and the browser tools for AI agents                        |
-| `share`         | The preview of a shared link: Open Graph data, the picture of today  |
-| `security`      | The content policy stops scripts and styles from outside the build   |
-| `accessibility` | WCAG 2.2, levels A and AA, with axe: each slide and the manual       |
-| `design`        | The wordmark, the pictograms and the layout of each slide            |
-| `fonts`         | Each letter comes from the font of the project (Chromium)            |
-| `visual`        | The picture of each slide in Chromium                                |
+| File            | What it keeps                                                                |
+| --------------- | ---------------------------------------------------------------------------- |
+| `navigation`    | Keys, clicker, swipe, the address, the two languages                         |
+| `controls`      | Pause, full screen, speaker text, reduced motion                             |
+| `scene`         | The tram scene: one passenger at a time, the ring, the still picture         |
+| `live`          | The live data: one request, a safe fallback, no restart of the trams         |
+| `manual`        | Contents, charts, tables, the PDF, print                                     |
+| `stories`       | The reel of slide 7: the next story, the pause, a new visit                  |
+| `print`         | The print form of the deck, its tram, the print button, the PDF, the QR code |
+| `agents`        | The files and the browser tools for AI agents                                |
+| `share`         | The preview of a shared link: Open Graph data, the picture of today          |
+| `security`      | The content policy stops scripts and styles from outside the build           |
+| `accessibility` | WCAG 2.2, levels A and AA, with axe: each slide and the manual               |
+| `design`        | The wordmark, the pictograms and the layout of each slide                    |
+| `fonts`         | Each letter comes from the font of the project (Chromium)                    |
+| `visual`        | The picture of each slide in Chromium                                        |
 
 ## Lighthouse
 

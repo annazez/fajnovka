@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import SceneLines from '../components/SceneLines.astro';
 import Slide from '../components/Slide.astro';
 import Wordmark from '../components/Wordmark.astro';
@@ -16,6 +17,11 @@ const layouts = ['stage', 'flow'] as const;
       <SceneLines layout={layout} />
     </div>
   ))}
+
+  {/* Paper has no motion, and the small trams of the scene do not tell a reader what they are. One large tram does. */}
+  <div class="title__tram" aria-hidden="true">
+    <Icon name="tram" />
+  </div>
 
   <nav class="title__languages t-small" aria-label={t.ui.language}>
     {locales.map((code) => (
@@ -195,6 +201,44 @@ const layouts = ['stage', 'flow'] as const;
   .scene :global(.scene__wait i) {
     width: 1.4em;
     height: 1.4em;
+  }
+
+  /*
+   * The tram of the print form: a tram pictogram on the light line, between the first stop and the curve.
+   * The line is at 88rem. The track of the pictogram is at 93 of its 100 units, and it is 61 units wide with its round ends.
+   * A screen has the moving trams, so it does not show this one. It keeps its box there, so a test can measure the drawing.
+   */
+  .title__tram {
+    --size: 26rem;
+
+    position: absolute;
+    top: calc(88rem - var(--size) * 0.93);
+    left: calc(45.6rem - var(--size) / 2);
+    width: var(--size);
+    height: var(--size);
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  /* The ring: a strip in the colour of the page cuts the line under the tram, as under each carriage of the scene. */
+  .title__tram::before {
+    position: absolute;
+    top: calc(var(--size) * 0.93 - 1rem);
+    left: calc(var(--size) * 0.195 - 0.5rem);
+    width: calc(var(--size) * 0.61 + 1rem);
+    height: 2rem;
+    background: var(--bg);
+    content: '';
+  }
+
+  .title__tram :global(.icon) {
+    position: relative;
+  }
+
+  @media print {
+    .title__tram {
+      visibility: visible;
+    }
   }
 
   @media (--flow) {

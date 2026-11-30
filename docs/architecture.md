@@ -89,6 +89,8 @@ While the reel runs, a screen reader does not read each new story. After a step 
 
 On paper, the card of slide 3 is a flat drawing with an outline. It has no shine and no shadow, and it does not lean in space.
 
+On paper, the first slide has one large tram pictogram on its light line. A still picture has no motion, and the small trams of the scene do not tell a reader what they are.
+
 1. The print button in the control bar opens the print dialog of the browser. Ctrl+P gives the same pages.
 2. `pnpm run deck:pdf` prints each language in Chromium to a PDF in `public/deck/`.
 3. The script stores a signature of the printed deck in `src/data/deck-pdf.json`. A browser test compares it with the deck of today.
