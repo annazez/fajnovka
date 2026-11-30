@@ -20,7 +20,7 @@ Run these commands before you push. CI runs the same commands.
 
 Vitest runs the files in `tests/unit/`. The coverage limit for `src/lib` and for `api` is 100 %: 727 statements and 309 branches on 30 November 2026.
 
-The scripts of the pages need a browser, so the unit tests do not measure them. `pnpm run test:coverage` does that. It builds the site without minified scripts and runs the browser tests in the projects `chromium` and `phone-chromium`. Chromium tells which code ran, and `scripts/coverage.ts` adds the result up for each source file. The limits are 90 % of the statements and 80 % of the branches. On 30 November 2026, the tests ran 523 of 544 statements (96.1 %) and 154 of 178 branches (86.5 %).
+The scripts of the pages need a browser, so the unit tests do not measure them. `pnpm run test:coverage` does that. It builds the site without minified scripts and runs the browser tests in the projects `chromium` and `phone-chromium`. Chromium tells which code ran, and `scripts/coverage.ts` adds the result up for each source file. The limits are 90 % of the statements and 80 % of the branches. On 30 November 2026, the run of CI gave 526 of 544 statements (96.7 %) and 154 of 178 branches (86.5 %). A computer that skips the tests with reference pictures gets a few statements less.
 
 The measured files are the scripts in `src/scripts`, the script blocks of the components and the data that they import. The code in `src/lib` is not in this sum. The unit tests already hold it at 100 %, and a browser runs only a part of it.
 
