@@ -168,7 +168,7 @@ describe('writing rules: the documents of the repository', () => {
   test('the list names the documents of the project, not the texts of other authors', () => {
     expect(DOCUMENTS).toContain('README.md');
     expect(DOCUMENTS).toContain('AGENTS.md');
-    expect(DOCUMENTS.join(' ')).not.toMatch(/LICENCE|CODE_OF_CONDUCT/);
+    expect(DOCUMENTS.join(' ')).not.toMatch(/LICEN[CS]E|CODE_OF_CONDUCT/);
   });
 
   test('each document obeys the rules', async () => {

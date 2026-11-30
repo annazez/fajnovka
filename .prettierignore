@@ -15,6 +15,6 @@ tests/e2e/__snapshots__
 public
 
 # Texts of other authors: they stay word for word
-LICENCE.md
-LICENCE-CONTENT.md
+LICENSE.md
+LICENSE-CONTENT.md
 CODE_OF_CONDUCT.md

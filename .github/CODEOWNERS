@@ -1,8 +1,8 @@
 # The owner of the project approves each change of its rules, its legal texts and the settings of the repository.
 /AGENTS.md @annazez
 /CLAUDE.md @annazez
-/LICENCE.md @annazez
-/LICENCE-CONTENT.md @annazez
+/LICENSE.md @annazez
+/LICENSE-CONTENT.md @annazez
 /CODE_OF_CONDUCT.md @annazez
 /SECURITY.md @annazez
 /.github/CODEOWNERS @annazez
