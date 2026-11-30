@@ -68,10 +68,16 @@ The trams are about as full as the real vehicles of DPO at this minute. The page
 Slide 7 shows one story at a time: a person, a place of Ostrava, and what Fajnovka or Fajnappka changed. The sketch of the application next to it shows the screen of the same story: an offer, an event, a ranking or a gift.
 
 1. `src/i18n/stories.ts` gives the stories in the two languages, with the values of their screens.
-2. `src/lib/stories.ts` says which story comes next and which places the line with stops shows.
-3. `src/scripts/scenes/stories.ts` shows the next story after `STORY_TIME`, while motion runs.
+2. `src/lib/stories.ts` says which story comes after a step and which places the line with stops shows.
+3. `src/scripts/scenes/stories.ts` shows the next story after `STORY_TIME`, while motion runs. The two buttons of the card step to the story before or after it. After a step, the reel waits until the play button starts it again.
 
-Without motion, and in the print form, the slide shows the first story. Each visit of the slide starts with it. All stories share one cell of a grid, so the card and the line keep their size when the next story comes.
+Without motion, and in the print form, the slide shows the first story. Each visit of the slide starts with it.
+
+The card, the frame of the screen and each stop of the line are stacks. The parts of a stack share one cell of a grid, and one part shows at a time. So the frames and the stops keep their size and their place.
+
+The script only says which part shows. While motion runs, the styles make the change. The old part goes out in `--fade`, and then the new part comes in at the same place. Nothing moves up or down.
+
+While the reel runs, a screen reader does not read each new story. After a step or a pause, the list of stories is a live region, so a screen reader reads the story that the person chose.
 
 ## The print form of the deck
 

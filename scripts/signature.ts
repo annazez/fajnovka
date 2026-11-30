@@ -46,7 +46,7 @@ export async function titleSignature(page: Page): Promise<string> {
 export async function deckSignature(page: Page): Promise<string> {
   const content = await page.locator('.stage').evaluate((stage) => {
     const copy = stage.cloneNode(true) as HTMLElement;
-    for (const part of copy.querySelectorAll('.controls, .notes')) part.remove();
+    for (const part of copy.querySelectorAll('.controls, .control, .notes')) part.remove();
     const text = copy.textContent.replace(/\s+/g, ' ').trim();
     const names = ['d', 'x', 'y', 'width', 'height', 'cx', 'cy', 'r'];
     const shapes = [...copy.querySelectorAll('svg path, svg rect, svg circle')]

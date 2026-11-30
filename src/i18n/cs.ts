@@ -114,6 +114,8 @@ export const cs: Dictionary = {
     title: ['Jak vidíme Fajnovku', 'za pár let.'],
     note: 'Příběhy, které si s Fajnovkou představujeme.',
     list: 'Příběhy cestujících',
+    previous: 'Předchozí příběh',
+    next: 'Další příběh',
     app: {
       name: 'Fajnappka',
       label: 'Náčrt aplikace Fajnappka',

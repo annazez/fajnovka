@@ -2,6 +2,7 @@
 import Headline from '../components/Headline.astro';
 import Icon from '../components/Icon.astro';
 import Slide from '../components/Slide.astro';
+import UiIcon from '../components/UiIcon.astro';
 import { useDictionary } from '../i18n/index.ts';
 import { toLocale } from '../i18n/locales.ts';
 import { stories, type Screen } from '../i18n/stories.ts';
@@ -89,23 +90,53 @@ const tabs = [
   <Headline id="stories-title" lines={t.title} />
 
   <div class="stories__reel">
-    <ul class="stories__list" aria-label={t.list} data-in="3">
-      {reel.map((story, index) => (
-        <li class="story" data-story={story.id} data-place={story.place} hidden={index > 0}>
-          <p class="t-body">{story.text}</p>
-          <p class="t-body">
-            <strong>
-              {story.name}, {story.age}
-            </strong>
-          </p>
-        </li>
-      ))}
-    </ul>
+    {/* The card keeps its frame. Only the story in it changes, and the two buttons step to the story before or after. */}
+    <div class="stories__card" data-in="3">
+      <ul class="stories__list" id="stories-list" aria-label={t.list} aria-live="off">
+        {reel.map((story, index) => (
+          <li class:list={['story', { 'is-shown': index === 0 }]} data-story={story.id}>
+            <p class="t-body">{story.text}</p>
+            <p class="story__who t-body">
+              <strong>
+                {story.name}, {story.age}
+              </strong>
+            </p>
+          </li>
+        ))}
+      </ul>
+      <div class="stories__steps">
+        <button
+          class="control stories__step"
+          type="button"
+          data-story-step="-1"
+          aria-label={t.previous}
+          aria-controls="stories-list"
+        >
+          <UiIcon name="previous" />
+        </button>
+        <button
+          class="control stories__step"
+          type="button"
+          data-story-step="1"
+          aria-label={t.next}
+          aria-controls="stories-list"
+        >
+          <UiIcon name="next" />
+        </button>
+      </div>
+    </div>
 
-    {/* The line with stops: the place of this story and of the next ones. The script moves it. */}
+    {/*
+      The line with stops: the place of this story and of the next ones.
+      Each stop has the names of all places in one cell, and the script shows one of them.
+    */}
     <ol class="stories__line t-small" aria-hidden="true" data-in="6">
-      {stopsFrom(0, reel.length, STOPS).map((index, slot) => (
-        <li class:list={{ 'is-current': slot === 0 }}>{reel[index]?.place}</li>
+      {stopsFrom(0, reel.length, STOPS).map((first, slot) => (
+        <li class:list={{ 'is-current': slot === 0 }}>
+          {reel.map((story, index) => (
+            <span class:list={{ 'is-shown': index === first }}>{story.place}</span>
+          ))}
+        </li>
       ))}
     </ol>
   </div>
@@ -123,12 +154,11 @@ const tabs = [
       <div class="app__views">
         {views.map((view, index) => (
           <div
-            class="app__view"
+            class:list={['app__view', { 'is-shown': index === 0 }]}
             data-story={view.id}
             data-kind={view.kind}
             data-tab={view.tab}
             data-label={view.label}
-            hidden={index > 0}
           >
             <span class="app__badge">
               <Icon name={view.icon} />
@@ -182,31 +212,84 @@ const tabs = [
   }
 
   /*
-   * All stories share one cell of a grid. The cell is as high as the longest story, so the card and the line under it
-   * keep their place when the next story comes. A hidden story keeps its space.
+   * The card keeps its frame. All stories share one cell of a grid, so the card is as high as the longest story, and
+   * the card and the line under it keep their place when the next story comes.
    */
-  .stories__list {
-    display: grid;
-  }
+  .stories__card {
+    --target: max(6rem, 24px);
 
-  .story {
+    position: relative;
     display: grid;
-    grid-area: 1 / 1;
-    gap: 2.4rem;
     min-height: 26rem;
     padding: 4.4rem 5.4rem;
     border: var(--line) solid var(--fg);
     border-radius: 4rem;
   }
 
-  .story[hidden] {
+  .stories__list {
     display: grid;
+  }
+
+  /* The text stands at the top of the card, and the name at the bottom, next to the buttons. */
+  .story {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 2.4rem;
+  }
+
+  /* The name is as high as the buttons next to it, so no story runs under the buttons. */
+  .story__who {
+    display: flex;
+    align-items: center;
+    min-height: var(--target);
+  }
+
+  /* The buttons sit in the corner of the card. Like the buttons of the control bar, they leave while nobody moves the pointer. */
+  .stories__steps {
+    position: absolute;
+    right: 5.4rem;
+    bottom: 4.4rem;
+    display: flex;
+    gap: 2rem;
+  }
+
+  .stories__step {
+    border: var(--line) solid var(--fg);
+    color: var(--fg);
+  }
+
+  @media (--hover) {
+    .stories__step:hover {
+      background: var(--fg);
+      color: var(--bg);
+    }
+  }
+
+  /* A stack: its parts share one cell of a grid, and one part shows at a time. */
+  .story,
+  .app__view,
+  .stories__line span {
+    grid-area: 1 / 1;
+    opacity: 0;
     visibility: hidden;
   }
 
-  /* The phone has a fixed size: a screen of the sketch can be shorter or longer, and the tabs stay at the bottom. */
-  .app__view[hidden] {
-    display: none;
+  .story.is-shown,
+  .app__view.is-shown,
+  .stories__line span.is-shown {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* While motion runs, the old part goes out first. Then the new part comes in at the same place. */
+  :global(.deck[data-motion='running']) :is(.story, .app__view, .stories__line span) {
+    transition:
+      opacity var(--fade) var(--ease-in-out),
+      visibility 0s var(--fade);
+  }
+
+  :global(.deck[data-motion='running']) :is(.story, .app__view, .stories__line span).is-shown {
+    transition-delay: var(--fade);
   }
 
   .stories__line {
@@ -229,6 +312,7 @@ const tabs = [
 
   .stories__line li {
     position: relative;
+    display: grid;
     padding-right: 2rem;
     opacity: 0.75;
   }
@@ -312,14 +396,20 @@ const tabs = [
     height: 1.5em;
   }
 
-  .app__view {
+  /* The frame of the screens keeps its size: all screens share one cell of a grid. */
+  .app__views {
     display: grid;
-    gap: 1.4em;
-    justify-items: start;
     margin-top: 3.4em;
     padding: 3.2em;
     border: 0.5em solid var(--fg);
     border-radius: 3.6em;
+  }
+
+  .app__view {
+    display: grid;
+    align-content: start;
+    gap: 1.4em;
+    justify-items: start;
   }
 
   /* A ranking: three bars, and the bar of the member in the accent colour. */
@@ -369,6 +459,12 @@ const tabs = [
     height: 5.6em;
   }
 
+  /* A line that breaks breaks in the middle, so no word stands alone on the second line. */
+  .app__place,
+  .app__small {
+    text-wrap: balance;
+  }
+
   .app__place {
     margin-top: 0.4em;
     font-size: 2.9em;
@@ -414,11 +510,7 @@ const tabs = [
     opacity: 0.55;
   }
 
-  .app__tabs .is-current {
-    opacity: 1;
-  }
-
-  .app__tabs .is-current::after {
+  .app__tabs li::after {
     position: absolute;
     bottom: -1.4em;
     left: 50%;
@@ -428,6 +520,17 @@ const tabs = [
     border-radius: 50%;
     background: var(--fg);
     content: '';
+    opacity: 0;
+  }
+
+  .app__tabs .is-current,
+  .app__tabs .is-current::after {
+    opacity: 1;
+  }
+
+  :global(.deck[data-motion='running']) .app__tabs li,
+  :global(.deck[data-motion='running']) .app__tabs li::after {
+    transition: opacity var(--fade) var(--ease-in-out);
   }
 
   /*
@@ -441,9 +544,21 @@ const tabs = [
       margin: 0;
     }
 
-    .story {
+    /* The buttons are large enough for a finger. The name row is as high as they are, so it needs no gap above it. */
+    .stories__card {
+      --target: max(11rem, 44px);
+
       min-height: 0;
-      padding: 4.4rem 5rem;
+      padding: 3.6rem 5rem;
+    }
+
+    .story {
+      gap: 0;
+    }
+
+    .stories__steps {
+      right: 5rem;
+      bottom: 3.6rem;
     }
 
     .stories__line,
@@ -477,22 +592,34 @@ const tabs = [
       margin-top: 0;
     }
 
-    .app__view {
-      grid-template-columns: auto 1fr auto;
-      gap: 0.4em 3em;
-      align-items: center;
+    .app__views {
       margin-top: 2.2em;
-      padding: 2.8em 3.2em;
+      padding: 2.4em 3.2em;
+    }
+
+    .app__big {
+      font-size: 7em;
+    }
+
+    /*
+     * The button or the bars stand at the right of the text, so each screen is three lines high and the page fits the
+     * phone. A phone has no room for the badge next to them: the name of the place says what the screen is about.
+     */
+    .app__view {
+      grid-template-columns: 1fr auto;
+      gap: 0.4em 3em;
+      align-content: center;
+      align-items: center;
     }
 
     .app__badge {
-      grid-row: span 3;
+      display: none;
     }
 
-    /* The button stands at the right of the card, next to the price. */
-    .app__button {
+    .app__button,
+    .app__bars {
       grid-row: 1 / span 3;
-      grid-column: 3;
+      grid-column: 2;
       margin: 0;
     }
   }

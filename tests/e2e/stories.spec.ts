@@ -2,12 +2,17 @@ import { expect, test, type Page } from '@playwright/test';
 
 import { stories } from '../../src/i18n/stories.ts';
 import { STORY_TIME } from '../../src/lib/stories.ts';
-import { deck, expectSlide, openDeck } from './support.ts';
+import { deck, expectSlide, isPhone, openDeck } from './support.ts';
 
-const story = (page: Page) => page.locator('#stories .story:not([hidden])');
-const screen = (page: Page) => page.locator('#stories .app__view:not([hidden])');
-const place = (page: Page) => page.locator('#stories .stories__line .is-current');
+const story = (page: Page) => page.locator('#stories .story.is-shown');
+const screen = (page: Page) => page.locator('#stories .app__view.is-shown');
+const place = (page: Page) => page.locator('#stories .stories__line .is-current .is-shown');
 const tab = (page: Page) => page.locator('#stories .app__tabs .is-current');
+const list = (page: Page) => page.locator('#stories .stories__list');
+const button = (page: Page, step: 'previous' | 'next') =>
+  page.locator(`#stories [data-story-step="${step === 'next' ? 1 : -1}"]`);
+/** A finger can touch a control of this size (AGENTS.md, design rule 10). */
+const FINGER = 44;
 
 /** The slide shows the story with this number of the reel, with its place on the line and its screen in the sketch. */
 async function expectStory(page: Page, index: number): Promise<void> {
@@ -15,6 +20,7 @@ async function expectStory(page: Page, index: number): Promise<void> {
   if (!expected) throw new Error(`The reel has no story ${index}.`);
   await expect(story(page)).toHaveCount(1);
   await expect(story(page)).toHaveAttribute('data-story', expected.id);
+  await expect(story(page)).toBeVisible();
   await expect(screen(page)).toHaveCount(1);
   await expect(screen(page)).toHaveAttribute('data-story', expected.id);
   await expect(place(page)).toHaveText(expected.place);
@@ -83,5 +89,53 @@ test.describe('stories of slide 7', () => {
     await page.clock.runFor(STORY_TIME);
     await page.keyboard.press('ArrowRight');
     await expectSlide(page, 8);
+  });
+
+  test('without motion, the buttons step to the next story and to the one before, and the reel goes round', async ({
+    page,
+  }) => {
+    await openDeck(page, { slide: 7 });
+    await button(page, 'next').click();
+    await expectStory(page, 1);
+    await button(page, 'previous').click();
+    await button(page, 'previous').click();
+    await expectStory(page, stories.length - 1);
+  });
+
+  test('after a step, the reel waits until the play button starts it again', async ({ page }) => {
+    await page.clock.install();
+    await openDeck(page, { slide: 7, motion: true });
+    await expect(list(page)).toHaveAttribute('aria-live', 'off');
+
+    await button(page, 'next').click();
+    await expectStory(page, 1);
+    // Now a person chooses the story, so a screen reader reads it.
+    await expect(list(page)).toHaveAttribute('aria-live', 'polite');
+    await page.clock.runFor(STORY_TIME * 2);
+    await expectStory(page, 1);
+
+    await page.keyboard.press('p');
+    await page.keyboard.press('p');
+    await expect(deck(page)).toHaveAttribute('data-motion', 'running');
+    await page.clock.runFor(STORY_TIME);
+    await expectStory(page, 2);
+  });
+
+  test('a click on a button keeps the arrow keys for the slides', async ({ page }) => {
+    await openDeck(page, { slide: 7 });
+    await button(page, 'next').click();
+    await expect(button(page, 'next')).not.toBeFocused();
+    await page.keyboard.press('ArrowRight');
+    await expectSlide(page, 8);
+  });
+
+  test('on a phone, a finger can touch each button', async ({ page }, info) => {
+    test.skip(!isPhone(info), 'The phone layout has larger buttons.');
+    await openDeck(page, { slide: 7 });
+    for (const step of ['previous', 'next'] as const) {
+      const box = await button(page, step).boundingBox();
+      expect(box?.width, step).toBeGreaterThanOrEqual(FINGER);
+      expect(box?.height, step).toBeGreaterThanOrEqual(FINGER);
+    }
   });
 });

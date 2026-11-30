@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 
 import { dictionaries } from '../../src/i18n/index.ts';
 import { stories } from '../../src/i18n/stories.ts';
-import { STORY_TIME, TAB_OF, nextStory, stopsFrom } from '../../src/lib/stories.ts';
+import { STORY_TIME, TAB_OF, stepStory, stopsFrom } from '../../src/lib/stories.ts';
 
 /** The stops that the line of slide 7 shows at one time (see 07-Stories.astro). */
 const STOPS = 3;
@@ -10,10 +10,12 @@ const STOPS = 3;
 const LONGEST = { en: 160, cs: 160 } as const;
 
 describe('the reel of slide 7', () => {
-  test('after the last story comes the first one again', () => {
-    expect(nextStory(0, 3)).toBe(1);
-    expect(nextStory(2, 3)).toBe(0);
-    expect(nextStory(0, 0)).toBe(0);
+  test('after the last story comes the first one again, and before the first story comes the last one', () => {
+    expect(stepStory(0, 3, 1)).toBe(1);
+    expect(stepStory(2, 3, 1)).toBe(0);
+    expect(stepStory(1, 3, -1)).toBe(0);
+    expect(stepStory(0, 3, -1)).toBe(2);
+    expect(stepStory(0, 0, 1)).toBe(0);
   });
 
   test('the line shows the current story first, then the next ones, and starts again after the last one', () => {
