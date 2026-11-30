@@ -44,6 +44,26 @@ export default defineConfig(
     languageOptions: { globals: globals.node },
   },
 
+  // A test file takes `test` and `expect` from the shared helpers. That `test` records the coverage of the page scripts.
+  {
+    files: ['tests/e2e/*.spec.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@playwright/test',
+              importNames: ['test', 'expect'],
+              message:
+                'Import `test` and `expect` from ./support.ts: its `test` records the coverage of the page scripts.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+
   // The parser of Astro files does not give types to the rules, so the rules that need types are off there.
   { files: ['**/*.astro', '**/*.js'], extends: [tseslint.configs.disableTypeChecked] },
   // Astro makes its types available with a reference line.

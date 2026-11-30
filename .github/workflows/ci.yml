@@ -109,6 +109,28 @@ jobs:
             test-results/
           retention-days: 7
 
+  coverage:
+    name: Coverage of the page scripts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install the browser
+        run: pnpm exec playwright install --with-deps chromium
+      # The unit tests hold the pure code at 100 per cent. This job measures the scripts that need a browser.
+      - name: Statements and branches of the page scripts that the browser tests run
+        run: pnpm run test:coverage
+
   lighthouse:
     name: Lighthouse
     runs-on: ubuntu-24.04
@@ -133,7 +155,7 @@ jobs:
   ci-ok:
     name: ci-ok
     if: ${{ always() }}
-    needs: [check, unit, e2e, lighthouse]
+    needs: [check, unit, e2e, coverage, lighthouse]
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:

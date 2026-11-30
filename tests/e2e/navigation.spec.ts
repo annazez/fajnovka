@@ -1,6 +1,4 @@
-import { expect, test } from '@playwright/test';
-
-import { active, deck, expectSlide, isPhone, openDeck, SLIDES } from './support.ts';
+import { active, deck, expect, expectSlide, isPhone, openDeck, SLIDES, test } from './support.ts';
 
 test.describe('navigation', () => {
   test('the first slide is visible before any input, the others are inert', async ({ page }) => {

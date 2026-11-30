@@ -1,4 +1,3 @@
-import { expect, test } from '@playwright/test';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 
 import { deckSignature } from '../../scripts/signature.ts';
@@ -7,7 +6,7 @@ import { SITE } from '../../src/data/site.ts';
 import { stories } from '../../src/i18n/stories.ts';
 import { qrCode } from '../../src/lib/qr.ts';
 import { centimetres, printInFirefox } from './firefox-print.ts';
-import { LOCALES, SLIDES, deck, home, isPhone, openDeck } from './support.ts';
+import { deck, expect, home, isPhone, LOCALES, openDeck, SLIDES, test } from './support.ts';
 
 /** One page of the print form in CSS pixels: 8 × 4.5 inches. */
 const PAGE = { width: 768, height: 432 };

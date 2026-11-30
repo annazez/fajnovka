@@ -1,7 +1,7 @@
-import { expect, test, type Page } from '@playwright/test';
+import { type Page } from '@playwright/test';
 
 import { CYCLE, scene as layouts } from '../../src/data/scene.ts';
-import { openDeck } from './support.ts';
+import { expect, openDeck, test } from './support.ts';
 
 /** One moment of the loop: where each tram is, and which seats and waiting places hold a passenger. */
 interface Frame {

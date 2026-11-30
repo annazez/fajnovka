@@ -1,8 +1,8 @@
-import { expect, test, type Page } from '@playwright/test';
+import { type Page } from '@playwright/test';
 
 import { stories } from '../../src/i18n/stories.ts';
 import { STORY_TIME } from '../../src/lib/stories.ts';
-import { deck, expectSlide, isPhone, openDeck } from './support.ts';
+import { deck, expect, expectSlide, isPhone, openDeck, test } from './support.ts';
 
 const story = (page: Page) => page.locator('#stories .story.is-shown');
 const screen = (page: Page) => page.locator('#stories .app__view.is-shown');

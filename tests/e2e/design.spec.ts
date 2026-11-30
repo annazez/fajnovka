@@ -1,6 +1,4 @@
-import { expect, test } from '@playwright/test';
-
-import { LOCALES, SLIDES, isPhone, openDeck } from './support.ts';
+import { expect, isPhone, LOCALES, openDeck, SLIDES, test } from './support.ts';
 
 /** The smallest space between two neighbours in the wordmark, in units of its drawing (1,162 units wide). */
 const LETTER_GAP = 6;

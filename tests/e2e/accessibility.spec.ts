@@ -1,7 +1,7 @@
 import { AxeBuilder } from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { type Page } from '@playwright/test';
 
-import { LOCALES, SLIDES, home, openDeck } from './support.ts';
+import { expect, home, LOCALES, openDeck, SLIDES, test } from './support.ts';
 
 /** WCAG 2.2, levels A and AA, with the rules of the older versions. */
 const RULES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];

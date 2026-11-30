@@ -1,9 +1,9 @@
-import { expect, test, type Page } from '@playwright/test';
+import { type Page } from '@playwright/test';
 
 import { titleSignature } from '../../scripts/signature.ts';
 import record from '../../src/data/share-image.json' with { type: 'json' };
 import { SHARE, SITE } from '../../src/data/site.ts';
-import { LOCALES, home, openDeck } from './support.ts';
+import { expect, home, LOCALES, openDeck, test } from './support.ts';
 
 const PAGES = LOCALES.flatMap((locale) => [home(locale), `${home(locale)}manual/`].map((path) => ({ locale, path })));
 const TERRITORY = { en: 'en_GB', cs: 'cs_CZ' } as const;

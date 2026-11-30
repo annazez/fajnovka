@@ -11,6 +11,9 @@ import { OPENING_SCRIPT } from './src/lib/opening.ts';
 /** The hash with which the content policy allows an inline script that the build does not make. */
 const hashOf = (source: string): `sha256-${string}` => `sha256-${createHash('sha256').update(source).digest('base64')}`;
 
+/** `pnpm run test:coverage` sets this: the build is then for the measurement of the page scripts. */
+const COVERAGE = process.env.COVERAGE === '1';
+
 type UnicodeRange = [string, ...string[]];
 
 /**
@@ -104,6 +107,8 @@ export default defineConfig({
       transformer: 'lightningcss',
       lightningcss: { drafts: { customMedia: true } },
     },
-    build: { cssMinify: 'lightningcss' },
+    // The coverage run reads the page scripts as their source. So the build does not minify them there,
+    // and it writes a map from each built script to its source.
+    build: { cssMinify: 'lightningcss', sourcemap: COVERAGE, ...(COVERAGE ? { minify: false } : {}) },
   },
 });
