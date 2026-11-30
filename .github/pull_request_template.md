@@ -9,6 +9,7 @@
 ## Checks
 
 - [ ] The change obeys the rules in `AGENTS.md`.
+- [ ] A new function has an automated test, and the test fails without the function.
 - [ ] `pnpm run check`, `pnpm run build` and `pnpm run test:unit` are successful.
 - [ ] `pnpm run build:test` and then `pnpm run test:e2e` are successful.
 - [ ] For a change of a page, a style or a script: `pnpm run test:lighthouse` is successful.

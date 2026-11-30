@@ -93,6 +93,6 @@ The table goes through the OWASP Top 10 of 2021.
 
 ## What is left
 
-- One person maintains the project. The accounts of that person at GitHub and at Cloudflare are the way into the project. No second person reviews a change of the owner.
+- One person maintains the project ([`GOVERNANCE.md`](../GOVERNANCE.md)). The accounts of that person at GitHub and at Cloudflare are the way into the project. No second person reviews a change of the owner.
 - The settings of the domain at Cloudflare are not in the repository. The checks of the live site see their effect on a file and on a header, and no more.
 - The project trusts GitHub, Cloudflare and the packages that the lockfile names.

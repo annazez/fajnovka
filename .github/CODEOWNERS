@@ -1,9 +1,10 @@
-# The owner of the project approves each change of its rules, its legal texts and the settings of the repository.
+# The owner of the project approves each change of its rules, its roles, its legal texts and the settings of the repository.
 /AGENTS.md @annazez
 /CLAUDE.md @annazez
 /LICENSE.md @annazez
 /LICENSE-CONTENT.md @annazez
 /CODE_OF_CONDUCT.md @annazez
+/GOVERNANCE.md @annazez
 /SECURITY.md @annazez
 /.github/CODEOWNERS @annazez
 /.github/rulesets/ @annazez
