@@ -48,7 +48,7 @@ Data crosses a boundary at each row of this table. The site does not trust what 
 
 | Attack | What stops it |
 | --- | --- |
-| A script of an attacker runs in a page | No text of a visitor or of another site becomes HTML. No script reads HTML from a string, and each `set:html` in a component takes a constant of the build. The content policy stops a script without a hash: `security.spec.ts` tries one. CodeQL and Semgrep read each change |
+| A script of an attacker runs in a page | No text of a visitor or of another site becomes HTML. No script reads HTML from a string, and each `set:html` in a component takes a constant of the build. The content policy stops a script without a hash, and it takes no HTML and no script from a string (Trusted Types): `security.spec.ts` tries each of them. CodeQL and Semgrep read each change |
 | Another site puts a page in a frame and takes a click | `frame-ancestors 'none'` and `X-Frame-Options: DENY` |
 | A person in the network reads or changes the traffic | HTTPS only, with TLS 1.2 at least. The browser keeps the HTTPS rule for two years. The ZAP scan of each week reads the headers of the live site |
 | A request makes the server function ask a host of the attacker | The address of the dashboard is a constant, and the function uses no part of the request for it. The flag `global_fetch_strictly_public` in `wrangler.json` stops a request to a private address |
@@ -82,7 +82,7 @@ The table goes through the OWASP Top 10 of 2021.
 | --- | --- |
 | Broken access control | The site has no private content and no roles |
 | Cryptographic failures | The code does no cryptography. Cloudflare gives HTTPS, and the headers file keeps a browser on it |
-| Injection | No database and no shell. No input becomes HTML, and the content policy stops a script without a hash |
+| Injection | No database and no shell. No input becomes HTML. The content policy stops a script without a hash, and it takes no HTML from a string |
 | Insecure design | This document. The site takes one input from a visitor: an address |
 | Security misconfiguration | The headers are in one file with a test for each header. ZAP reads the live site each week |
 | Vulnerable and outdated components | Dependabot, OSV-Scanner and the review of new packages. The job "Open alerts" fails while a finding is open |

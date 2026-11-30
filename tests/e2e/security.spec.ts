@@ -27,6 +27,7 @@ test.describe('content policy', () => {
       expect(directives.get('default-src')).toEqual(["'none'"]);
       expect(directives.get('base-uri')).toEqual(["'none'"]);
       expect(directives.get('form-action')).toEqual(["'none'"]);
+      expect(directives.get('require-trusted-types-for')).toEqual(["'script'"]);
       for (const name of ['img-src', 'font-src', 'connect-src']) expect(directives.get(name), name).toEqual(["'self'"]);
       // A script or a style comes from the site itself, or the build knows its hash.
       for (const name of ['script-src', 'style-src']) {
@@ -58,14 +59,45 @@ test.describe('content policy', () => {
   });
 
   test('the policy stops a script that the build did not make', async ({ page }) => {
-    await page.goto('/');
-    const ran = await page.evaluate(() => {
-      const script = document.createElement('script');
-      script.textContent = 'document.documentElement.dataset.foreign = "ran"';
-      document.head.append(script);
-      return document.documentElement.dataset.foreign === 'ran';
+    // A host can add a script to a page on its way to a visitor. Cloudflare did so one time.
+    await page.route('/', async (route) => {
+      const answer = await route.fetch();
+      const added = '<script>document.documentElement.dataset.foreign = "ran"</script>';
+      await route.fulfill({ response: answer, body: (await answer.text()).replace('</body>', `${added}</body>`) });
     });
-    expect(ran).toBe(false);
+    await page.goto('/');
+    const script = await page.evaluate(() => ({
+      inPage: [...document.scripts].some(({ text }) => text.includes('dataset.foreign')),
+      ran: document.documentElement.dataset.foreign === 'ran',
+    }));
+    expect(script).toEqual({ inPage: true, ran: false });
+  });
+
+  test('the policy takes no HTML and no script from a string', async ({ page }) => {
+    await page.goto('/');
+    const refused = await page.evaluate(() => {
+      const refuses = (sink: () => void): boolean => {
+        try {
+          sink();
+        } catch {
+          return true;
+        }
+        return false;
+      };
+      const script = document.createElement('script');
+      return {
+        html: refuses(() => {
+          document.createElement('div').innerHTML = '<b>text</b>';
+        }),
+        textOfScript: refuses(() => {
+          script.textContent = 'document.documentElement.dataset.foreign = "ran"';
+        }),
+        addressOfScript: refuses(() => {
+          script.src = '/foreign.js';
+        }),
+      };
+    });
+    expect(refused).toEqual({ html: true, textOfScript: true, addressOfScript: true });
   });
 
   test('the policy stops a style that the build did not make', async ({ page }) => {

@@ -143,6 +143,7 @@ The Worker runs only for `/api/occupancy` and for an address with no file, which
 
 - The site sets no cookie, has no analytics and loads nothing from another site.
 - Each page has a content policy with a hash for each script and each style of the build. `astro.config.ts` sets it. The one inline script that the build does not make, the first script of a deck page, gets its hash from the same text.
+- The same policy asks for Trusted Types: a script cannot make HTML or a script from a string without a policy for it. The site has no such policy.
 - `public/_headers` adds the headers that a page cannot set: no frames, HTTPS only, no referrer, no access to sensors. It also sends the token of the WebMCP origin trial of Chrome. The token is public, and it is valid for the address of the site only.
 - Cloudflare uses that file for a file only. The Worker sends the HTTPS rule and the content type rule with each of its answers, and a test compares them with the file.
 - People and programs can read each page, and search engines can list the site.
