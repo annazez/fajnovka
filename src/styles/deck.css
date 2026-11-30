@@ -1,5 +1,12 @@
 /* Deck, stage, slides and the controls. */
 
+/* The colour of the bar on a phone. A registered colour can change in a transition. */
+@property --bar {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
 /* The deck fills the window and cuts what leaves it. Its colours follow the active slide. */
 .deck {
   position: fixed;
@@ -293,12 +300,18 @@
     padding: 0;
   }
 
+  /*
+   * The bar takes the colour of the new slide as slowly as the page does. A gradient cannot change in a transition,
+   * so the colour of the gradient is a registered property, and the property changes.
+   */
   .controls__bar {
+    --bar: var(--bg);
+
     gap: 0;
     height: calc(var(--target) + 5rem + env(safe-area-inset-bottom));
     padding: 1rem calc(var(--gutter) + 3rem) calc(4rem + env(safe-area-inset-bottom));
-    background: linear-gradient(transparent, var(--bg) 3rem);
-    transition: background 0.7s var(--ease);
+    background: linear-gradient(transparent, var(--bar) 3rem);
+    transition: --bar 0.7s var(--ease);
   }
 
   .control--step {
