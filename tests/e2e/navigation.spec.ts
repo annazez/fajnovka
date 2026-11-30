@@ -70,7 +70,7 @@ test.describe('navigation', () => {
   });
 
   test('a link to a later slide opens it at once, without a fade from the first slide', async ({ page }) => {
-    // The page reports each transition of a slide and of the colours of the deck, from its first moment.
+    // The page reports each transition of a slide, of the colours of the deck and of the bar, from its first moment.
     await page.addInitScript(() => {
       const runs: string[] = [];
       Object.assign(window, { runs });
@@ -78,7 +78,8 @@ test.describe('navigation', () => {
         'transitionrun',
         (event) => {
           const target = event.target instanceof Element ? event.target : null;
-          if (target?.matches('.deck, .slide')) runs.push(`${target.className}: ${event.propertyName}`);
+          // A transition of the bar of a phone is a transition of its `::before` part: the event comes from the bar.
+          if (target?.matches('.deck, .slide, .controls__bar')) runs.push(`${target.className}: ${event.propertyName}`);
         },
         true,
       );
@@ -89,16 +90,37 @@ test.describe('navigation', () => {
     expect(await page.evaluate(() => (window as unknown as { runs: string[] }).runs)).toEqual([]);
   });
 
-  test('on a phone, the bar changes its colour as slowly as the page', async ({ page }, info) => {
+  test('on a phone, the bar has the colour of the page in the middle of a change of slide', async ({ page }, info) => {
     test.skip(!isPhone(info), 'The stage has no bar with a colour.');
-    // The bar once took the colour of the next slide at once: a gradient cannot change in a transition.
+    // The bar once took the colour of the next slide at once, while the page changed slowly. A person saw two colours.
     await openDeck(page, { slide: 2, motion: true });
-    await page.keyboard.press('ArrowRight');
+    const colours = await page.evaluate(() => {
+      const deck = document.querySelector('.deck');
+      const bar = document.querySelector('.controls__bar');
+      if (!deck || !bar) throw new Error('The deck has no bar.');
+      const read = (): { page: string; bar: string } => ({
+        page: getComputedStyle(deck).backgroundColor,
+        bar: getComputedStyle(bar, '::before').backgroundColor,
+      });
+      document.querySelector<HTMLElement>('[data-action="next"]')?.click();
+      // The first read starts the transitions. Then all of them stop at the same moment in the middle of the change.
+      const start = read();
+      const transitions = document.getAnimations().filter((animation) => animation instanceof CSSTransition);
+      for (const transition of transitions) {
+        transition.pause();
+        transition.currentTime = 300;
+      }
+      const middle = read();
+      for (const transition of transitions) transition.finish();
+      return { start, middle, end: read() };
+    });
     await expectSlide(page, 3);
-    const changes = await page
-      .locator('.controls__bar')
-      .evaluate((bar) => bar.getAnimations().map((animation) => (animation as CSSTransition).transitionProperty));
-    expect(changes).toContain('--bar');
+    expect(colours.start.bar).toBe(colours.start.page);
+    expect(colours.middle.bar).toBe(colours.middle.page);
+    expect(colours.end.bar).toBe(colours.end.page);
+    // The middle is a moment of the change: its colour is not the colour of slide 2 and not the colour of slide 3.
+    expect(colours.middle.page).not.toBe(colours.start.page);
+    expect(colours.middle.page).not.toBe(colours.end.page);
   });
 
   test('if the script of the deck does not start, a link to a later slide still shows the page', async ({ page }) => {

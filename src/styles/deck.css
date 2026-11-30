@@ -1,12 +1,5 @@
 /* Deck, stage, slides and the controls. */
 
-/* The colour of the bar on a phone. A registered colour can change in a transition. */
-@property --bar {
-  syntax: '<color>';
-  inherits: false;
-  initial-value: transparent;
-}
-
 /*
  * The deck fills the window and cuts what leaves it. Its colours follow the active slide.
  * A finger that moves to the side is a swipe for the script: the browser takes only the moves up and down (a scroll)
@@ -69,7 +62,9 @@
 }
 
 .is-opening .deck,
-.is-opening .deck * {
+.is-opening .deck *,
+.is-opening .deck *::before,
+.is-opening .deck *::after {
   transition: none;
 }
 
@@ -319,18 +314,26 @@
     padding: 0;
   }
 
-  /*
-   * The bar takes the colour of the new slide as slowly as the page does. A gradient cannot change in a transition,
-   * so the colour of the gradient is a registered property, and the property changes.
-   */
   .controls__bar {
-    --bar: var(--bg);
-
+    position: relative;
     gap: 0;
     height: calc(var(--target) + 5rem + env(safe-area-inset-bottom));
     padding: 1rem calc(var(--gutter) + 3rem) calc(4rem + env(safe-area-inset-bottom));
-    background: linear-gradient(transparent, var(--bar) 3rem);
-    transition: --bar 0.7s var(--ease);
+  }
+
+  /*
+   * The bar hides the text that scrolls under it. Its colour is the colour of the page, and it changes exactly as the
+   * colour of the deck does: the same property, the same time, the same curve. A gradient cannot change in
+   * a transition, so the bar has one flat colour, and a mask gives it the soft upper edge.
+   */
+  .controls__bar::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--bg);
+    content: '';
+    mask-image: linear-gradient(transparent, var(--fg) 3rem);
+    transition: background-color 0.7s var(--ease);
   }
 
   .control--step {
