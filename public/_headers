@@ -13,8 +13,8 @@
   Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
   # The token of the origin trial of WebMCP in Chrome. It is public: Chrome reads it, and then gives the tools of a page
   # to its agent. Google signed it for this address only. It ends on 30 March 2027, and a test fails after that day.
-  # A new token: https://developer.chrome.com/origintrials/#/register_trial/4163014905550602241
-  Origin-Trial: AtCjapgLBmqAvEMimKHSqE/EFtKRD76xG5lTSxSwHw26lxYSKi+cX0uLerRbYxYz/BOc7yAGCwmV875HnmgboQUAAABTeyJvcmlnaW4iOiJodHRwczovL2Zham5vdmthLmFubmF6ZXouZXU6NDQzIiwiZmVhdHVyZSI6IldlYk1DUCIsImV4cGlyeSI6MTgwNjM2NDgwMH0=
+  # A new token, without third-party matching: https://developer.chrome.com/origintrials/#/register_trial/4163014905550602241
+  Origin-Trial: AvpU7mgh9xXy4Jx51+leV4Akj1aCgK9Qawm+qwYJFUPGoMwx0MmgiJaKobWh5uZrwQvKMdvgDojblao6/kFKzw8AAABUeyJvcmlnaW4iOiJodHRwczovL2Zham5vdmthLmFubmF6ZXouY29tOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE4MDYzNjQ4MDB9
 
 # The name of each file in /_astro/ contains a hash of its content, so a browser can keep it for one year.
 /_astro/*

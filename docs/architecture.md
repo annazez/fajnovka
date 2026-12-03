@@ -151,7 +151,7 @@ The Worker runs only for `/api/occupancy` and for an address with no file, which
 
 A static host cannot make a header with hashes for each page, so the policy is in the page.
 
-The settings of the zone `annazez.eu` at Cloudflare are not in the repository. The zone always uses HTTPS, with TLS 1.2 at least. Browsers send no network error reports (NEL) to Cloudflare. A browser keeps a file only as long as its own header permits (Browser Cache TTL: respect existing headers). The build of Cloudflare sets `WRANGLER_SEND_METRICS=false`.
+The settings of the zone `annazez.com` at Cloudflare are not in the repository. The zone always uses HTTPS, with TLS 1.2 at least. Browsers send no network error reports (NEL) to Cloudflare. A browser keeps a file only as long as its own header permits (Browser Cache TTL: respect existing headers). The build of Cloudflare sets `WRANGLER_SEND_METRICS=false`.
 
 Cloudflare must change no page on its way to a visitor. So Web Analytics, Search for Agents, Bot Fight Mode and Zaraz stay off for this site: each of them adds elements to a page. A setting of the zone applies to each site of the domain, and the repository cannot see it. So the workflow `live.yml` builds the `main` branch once a week and compares each file with the live site (`pnpm run test:live`). A page with an added element fails the check.
 
@@ -161,12 +161,14 @@ Workers Builds of Cloudflare builds each push to the `main` branch with `pnpm ru
 
 | Setting         | Value                        | Why                                                          |
 | --------------- | ---------------------------- | ------------------------------------------------------------ |
-| `routes`        | `fajnovka.annazez.eu`        | The one address of the site                                  |
+| `routes`        | `fajnovka.annazez.com`       | The one address of the site                                  |
 | `workers_dev`   | `false`                      | No second address on `workers.dev`                           |
 | `assets`        | `./dist`, Worker for the API | The static files go out without code                         |
 | `placement`     | `aws:eu-central-1`           | The server function runs near Frankfurt, in the EU           |
 | `observability` | logs on, traces off          | The errors of the server function are visible for a few days |
 | `send_metrics`  | `false`                      | The deploy tool sends no usage data to Cloudflare            |
+
+The old address of the site is `fajnovka.annazez.eu`. A redirect rule of the zone `annazez.eu` sends each request for it to the same path and query at the new address (status 301). So an old link or a printed QR code still opens the site.
 
 `.env.cloudflare` sets `PUBLIC_LIVE_DATA` for this build, so the deck on the live site asks the server function. A build without this setting makes a deck that uses the stored reading only.
 

@@ -32,11 +32,11 @@ const directives = (value = ''): string[] => value.split(';').map((directive) =>
  * What Google wrote into the token of an origin trial. The token is Base64 of: one byte for the version,
  * a signature of 64 bytes, the length of the text in 4 bytes, and then the text as JSON.
  */
-function claimsOf(token = ''): { origin: string; feature: string; expiry: number } {
+function claimsOf(token = ''): { origin: string; feature: string; expiry: number; isThirdParty?: boolean } {
   const text = Buffer.from(token, 'base64')
     .subarray(1 + 64 + 4)
     .toString('utf8');
-  return JSON.parse(text) as { origin: string; feature: string; expiry: number };
+  return JSON.parse(text) as { origin: string; feature: string; expiry: number; isThirdParty?: boolean };
 }
 
 describe('the headers of the site (public/_headers)', () => {
@@ -85,6 +85,11 @@ describe('the headers of the site (public/_headers)', () => {
     const claims = claimsOf(sent.get('origin-trial'));
     expect(claims.feature).toBe('WebMCP');
     expect(claims.origin).toBe(`${new URL(SITE).origin}:443`);
+  });
+
+  test('the token is for the site itself: Chrome refuses a token for third-party matching in a header', () => {
+    // Such a token works only in a script that the token origin gives to a page of another site.
+    expect(claimsOf(sent.get('origin-trial')).isThirdParty).not.toBe(true);
   });
 
   test('the token has not ended: after its last day, get a new token or remove the header', () => {

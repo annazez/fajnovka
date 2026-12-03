@@ -4,8 +4,8 @@
 
 Web presentation for the pitch of Fajnovka, a proposed public transport loyalty programme for Ostrava (MSIC LabZero 2026), and the full manual of the proposal.
 
-- Deck: <https://fajnovka.annazez.eu> (English), <https://fajnovka.annazez.eu/cs/> (Czech), each with a PDF
-- Manual: <https://fajnovka.annazez.eu/manual/> (English), <https://fajnovka.annazez.eu/cs/manual/> (Czech), each with a PDF
+- Deck: <https://fajnovka.annazez.com> (English), <https://fajnovka.annazez.com/cs/> (Czech), each with a PDF
+- Manual: <https://fajnovka.annazez.com/manual/> (English), <https://fajnovka.annazez.com/cs/manual/> (Czech), each with a PDF
 
 This is a proposal by a student team. It is not an official product of the City of Ostrava, DPO or KODIS.
 
