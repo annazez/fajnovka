@@ -2,6 +2,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import occupancy from '../../api/occupancy.ts';
 import { snapshot } from '../../src/data/occupancy.ts';
+import { SITE } from '../../src/data/site.ts';
 import { demandOf, isOccupancy, shareOf, summarise, type Occupancy } from '../../src/lib/occupancy.ts';
 
 const vehicle = (inside: unknown, technicalCapacity: unknown, apc: unknown = true) => ({
@@ -87,7 +88,7 @@ describe('how busy the scene is', () => {
 describe('GET /api/occupancy', () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  const ADDRESS = 'https://fajnovka.annazez.eu/api/occupancy';
+  const ADDRESS = `${SITE}/api/occupancy`;
 
   /** The Worker with a feed that gives this answer, and with an empty store of Cloudflare. */
   const worker = (answer: () => Promise<Response>) => {
@@ -129,7 +130,7 @@ describe('GET /api/occupancy', () => {
     '%s has no file and gets 404 without a request to the feed',
     async (path) => {
       const { feed } = worker(good);
-      const response = await occupancy.fetch(new Request(`https://fajnovka.annazez.eu${path}`));
+      const response = await occupancy.fetch(new Request(`${SITE}${path}`));
       expect(response.status).toBe(404);
       expect(response.headers.get('content-type')).toContain('text/plain');
       expect(feed).not.toHaveBeenCalled();

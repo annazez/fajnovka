@@ -21,7 +21,7 @@ body:
       label: Steps
       description: The steps that show the problem. Give the address, and the number of the slide or the chapter.
       placeholder: |
-        1. Open https://fajnovka.annazez.eu/#4
+        1. Open https://fajnovka.annazez.com/#4
         2. Press the right arrow
     validations:
       required: true

@@ -5,7 +5,7 @@
   "compatibility_flags": ["global_fetch_strictly_public"],
   "routes": [
     {
-      "pattern": "fajnovka.annazez.eu",
+      "pattern": "fajnovka.annazez.com",
       "custom_domain": true
     }
   ],
