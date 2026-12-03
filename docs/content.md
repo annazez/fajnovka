@@ -45,7 +45,7 @@ Fajnappka is the application that goes with the card. In it, a person finds even
 
 ## The sources
 
-The last chapter of the manual, [Sources](https://fajnovka.annazez.eu/manual/#sources), is the one list of sources. Each link in a chapter is also in that list: a test checks it. Do not keep a second list.
+The last chapter of the manual, [Sources](https://fajnovka.annazez.com/manual/#sources), is the one list of sources. Each link in a chapter is also in that list: a test checks it. Do not keep a second list.
 
 | Kind | Examples |
 | --- | --- |

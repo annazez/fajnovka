@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the newest version on the `main` branch gets fixes. The site <https://fajnovka.annazez.eu> always runs that version.
+Only the newest version on the `main` branch gets fixes. The site <https://fajnovka.annazez.com> always runs that version.
 
 ## Report a vulnerability
 
@@ -28,7 +28,7 @@ The maintainers are volunteers. They try to answer in 7 days. They tell you when
 In the scope:
 
 - the code in this repository,
-- the site <https://fajnovka.annazez.eu>, with its server function `/api/occupancy`.
+- the site <https://fajnovka.annazez.com>, with its server function `/api/occupancy`.
 
 Not in the scope:
 
